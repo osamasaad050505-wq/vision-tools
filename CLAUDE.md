@@ -40,7 +40,8 @@ Pages are 1-based PDF pages of the owner's files (Wills 9th: ch1 p40, ch2 50, ch
 1. Edit, `node --check` every js file, run a Playwright smoke test (open every T id; walk all lesson tabs).
 2. Bump APP_VER/NOTES in core.js and the sw.js cache.
 3. Publish artifact (list_files first, then publish_files with base_version).
-4. GitHub: shell cannot push. Use the Composio workbench: fetch current files, apply a unified diff
-   (send as xz+base64), commit with GITHUB_COMMIT_MULTIPLE_FILES, then compare blob SHAs with local `git hash-object`.
-   Don't pass `\u` escapes inside tool-argument text (they get converted); xz+base64 avoids that.
+4. GitHub: push directly from the shell. If the repo isn't attached, call add_repo (owner osamasaad050505-wq, repo vision-tools, access push),
+   clone with `git clone --depth 1` into a separate folder (e.g. /home/claude/vt-git), copy changed files, commit, then
+   `git -c push.negotiate=true push origin HEAD`. Check builds with `gh run list -R osamasaad050505-wq/vision-tools`.
+   Do NOT use the old Composio/xz+base64 method (it wastes tokens).
 5. Check Actions: "Android APK" and "pages build and deployment" succeed.
