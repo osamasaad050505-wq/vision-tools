@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أدوات النظر</title>
-<meta name="claude:search" content="A personal pocket toolkit of about fifty vision tests, photo measurements and eye-care calculators, in Arabic. It has screen-calibrated Sloan-letter acuity charts (ETDRS, HOTV, Tumbling E, Landolt C), near cards, Amsler grid, stereo and color arrangement tests, visual field screening, photo, video and live-camera PD, pupil, MRD and Hirschberg measurements, a slow-motion cover test video player, a two-device remote control for the chart, and optics calculators. Clean white clinical look with blue and red accents, like a phone ophthalmology app, with favorites and a local results log.">
+<meta name="claude:search" content="A personal pocket toolkit of about fifty vision tests, photo measurements and eye-care calculators, in Arabic. It has screen-calibrated Sloan-letter acuity charts (ETDRS, HOTV, Tumbling E, Landolt C), near cards, Amsler grid, stereo and color arrangement tests, visual field screening, photo, video and live-camera PD, pupil, MRD and Hirschberg measurements, a slow-motion cover test video player, a two-device remote control for the chart (with QR pairing and Bluetooth clicker support), ETDRS letter scoring, CSV/PDF export, backup, and optics calculators. Clean white clinical look with blue and red accents, like a phone ophthalmology app, with favorites and a local results log.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#0a5cff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -106,6 +106,13 @@ th{font-size:13px;color:var(--mute)}
 .fb{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer}.fb.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
 .rprev{display:flex;gap:14px;justify-content:center;align-items:center;min-height:90px;background:#fff;border-radius:16px;padding:14px;direction:ltr}
 .rprev .off{opacity:.2}
+#upd{position:fixed;top:10px;inset-inline:10px;margin:auto;max-width:520px;background:var(--blue);color:#fff;padding:12px 14px;border-radius:14px;z-index:11;display:none;gap:10px;align-items:center;justify-content:space-between}
+#upd button{background:#fff;color:#0a5cff;border:0}
+.rprev span.ok{outline:3px solid var(--green);outline-offset:4px;border-radius:6px}.rprev span.no{outline:3px solid var(--red);outline-offset:4px;border-radius:6px}
+.qr{background:#fff;padding:12px;border-radius:16px;display:inline-block;line-height:0}.qr svg{width:min(60vw,240px);height:auto}
+.big{font:800 40px/1 Figtree,sans-serif;letter-spacing:.15em;direction:ltr}
+#print{display:none}
+@media print{body>*{display:none!important}#print{display:block!important;color:#000;font:12pt/1.4 "IBM Plex Sans Arabic",sans-serif}#print table{font-size:10pt}#print td,#print th{border:1px solid #999}}
 #toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#10131a;color:#fff;padding:10px 16px;border-radius:12px;z-index:10;display:none}
 </style>
 <section id="tv" aria-live="polite">
@@ -118,6 +125,8 @@ th{font-size:13px;color:var(--mute)}
   <div class="row"><button data-e="OD">OD يمين</button><button data-e="OS">OS شمال</button><button data-e="OU">OU</button><button data-e="">بدون</button><button id="shx">إلغاء</button></div>
 </div>
 <div id="toast"></div>
+<div id="upd" role="status"><span id="updt"></span><button id="updx">تمام</button></div>
+<div id="print"></div>
 
 <script>
 {
@@ -153,7 +162,11 @@ const nearest=(a,x)=>a.reduce((p,c)=>Math.abs(c-x)<Math.abs(p-x)?c:p);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const pick=(a,n)=>{const o=[];let g=0;while(o.length<n&&g++<500){const c=rnd(a);if(o[o.length-1]!==c&&(!o.includes(c)||a.length<n))o.push(c)}return o};
 const fit=el=>Math.min(el.clientWidth,el.clientHeight);
-let ro=null,raf=0,keys=null,snap=null,TM=[],ac=null,stream=null,rec=null,pendingImg=null,remoteApply=null,rUI=null;
+let ro=null,raf=0,keys=null,snap=null,TM=[],ac=null,stream=null,rec=null,pendingImg=null,remoteApply=null,rUI=null,acts=null,learnCb=null,keySpy=null;
+const APP_VER='1.3',NOTES='ريموت بين جهازين في النسخة المستقلة (بكود أو QR)، دعم ريموت البلوتوث والكيبورد والدراع، تسجيل إجابات ETDRS من الريموت، تصدير CSV وPDF، ونسخة احتياطية.';
+const STANDALONE=/github\.io$/.test(location.hostname)||location.protocol==='file:'||location.hostname==='localhost';
+const loadJS=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const dl=(name,text,type)=>{if(STANDALONE){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();return}catch(e){}}navigator.clipboard.writeText(text).then(()=>toast('التنزيل مش متاح هنا، فاتنسخ النص بدل الملف'),()=>toast('مش قادر أنزّل أو أنسخ هنا'))};
 const later=(f,ms)=>{const t=setTimeout(f,ms);TM.push(t);return t};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',1800)};
 const beep=(f=880,d=.12)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
@@ -173,19 +186,37 @@ function rBadge(){const b=$('#rb');b.hidden=!R.room;if(!R.room)return;b.textCont
 const rSend=()=>{if(R.room&&R.role==='remote'&&R.st)R.room.emit('va',R.st).catch(()=>{})};
 const rNav=id=>{if(R.room)R.room.emit('nav',{id}).catch(()=>{})};
 async function rLeave(){try{if(R.room)await R.room.leave()}catch(e){}Object.assign(R,{room:null,role:'',peers:0,shown:null});rBadge()}
+async function peerRoom(role,code){
+  if(!window.Peer){try{await loadJS('https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js')}catch(e){return null}}
+  const id='vtools-'+code;
+  return new Promise(res=>{
+    const hs={},ph=[],conns=new Set();let done=false,iv=0,pObj;
+    try{pObj=role==='display'?new Peer(id):new Peer()}catch(e){res(null);return}
+    const list=()=>[...conns].filter(c=>c.open).map(c=>({peer:c.peer,sameTab:false,presence:{role:role==='display'?'remote':'display'}}));
+    const fire=j=>{const p=list();ph.forEach(f=>f({peers:p,joined:j?p:[]}))};
+    const wire=c=>{c.on('open',()=>{conns.add(c);fire(1)});c.on('data',m=>{if(m&&typeof m==='object'&&typeof m.t==='string')(hs[m.t]||[]).forEach(f=>f({data:m.d,sameTab:false}))});const gone=()=>{conns.delete(c);fire(0)};c.on('close',gone);c.on('error',gone)};
+    const dial=()=>{if(role==='remote'&&![...conns].some(c=>c.open))wire(pObj.connect(id,{reliable:true}))};
+    const api={presence:async()=>{},onPeers:f=>{ph.push(f)},on:(t,f)=>{(hs[t]=hs[t]||[]).push(f)},emit:async(t,d)=>{conns.forEach(c=>{if(c.open)try{c.send({t,d})}catch(e){}})},leave:async()=>{clearInterval(iv);try{pObj.destroy()}catch(e){}}};
+    pObj.on('open',()=>{if(role==='display')pObj.on('connection',wire);else{dial();iv=setInterval(dial,5000)}if(!done){done=true;res(api)}});
+    pObj.on('disconnected',()=>{try{pObj.reconnect()}catch(e){}});
+    pObj.on('error',e=>{if(!done){done=true;res(e&&e.type==='unavailable-id'?'taken':null)}});
+    setTimeout(()=>{if(!done){done=true;try{pObj.destroy()}catch(e){}res(null)}},15000);
+  });
+}
 async function rJoin(role,code){
-  let base=null;try{base=window.claude&&window.claude.use?await window.claude.use('room'):null}catch(e){}
-  if(!base){toast('الريموت محتاج التطبيق مفتوح من Claude على الجهازين');return false}
-  await rLeave();let room;
-  try{room=await base.join('vt-'+code)}catch(e){toast('مقدرتش أتصل، جرّب تاني');return false}
+  await rLeave();let room=null;
+  if(STANDALONE){toast('بيتوصل…');const r=await peerRoom(role,code);if(r==='taken'){toast('الكود ده شغال على شاشة تانية، غيّره');return false}if(!r){toast('مقدرتش أتصل، اتأكد من النت وجرّب تاني');return false}room=r}
+  else{let base=null;try{base=window.claude&&window.claude.use?await window.claude.use('room'):null}catch(e){}
+    if(!base){toast('الريموت محتاج التطبيق مفتوح من Claude على الجهازين');return false}
+    try{room=await base.join('vt-'+code)}catch(e){toast('مقدرتش أتصل، جرّب تاني');return false}}
   Object.assign(R,{room,role,code,peers:0,shown:null});
   room.presence({role}).catch(()=>{});
   room.onPeers(ch=>{R.peers=ch.peers.filter(p=>!p.sameTab&&p.presence&&p.presence.role&&p.presence.role!==role).length;
-    if(role==='remote'&&ch.joined.some(p=>!p.sameTab))rSend();rBadge();if(rUI)rUI()});
+    if(role==='remote'&&ch.joined.some(p=>!p.sameTab))rSend();if(role==='display'&&R.peers&&location.hash==='#rmt')location.hash='va';rBadge();if(rUI)rUI()});
   room.on('nav',m=>{if(R.role!=='display'||m.sameTab)return;const id=m.data&&m.data.id;if(RT.some(r=>r[0]===id)&&location.hash.slice(1)!==id)location.hash=id});
   room.on('va',m=>{if(R.role!=='display'||m.sameTab)return;const s=cleanVA(m.data);if(!s)return;R.st=s;if(remoteApply)remoteApply(s);else location.hash='va'});
   room.on('shown',m=>{if(R.role!=='remote'||m.sameTab)return;const d=m.data||{};R.shown={n:Math.max(1,Math.min(5,parseInt(d.n)||1))};if(rUI)rUI()});
-  rBadge();return true}
+  rBadge();if(rUI)rUI();return true}
 
 /* ---------- optotypes ---------- */
 const SLOAN='CDHKNORSVZ'.split(''),HOTV='HOTV'.split(''),DIG='2345679'.split(''),KIDS=['star','tri','moon','cross'],ARL='ب ج د ر س ص ط ع ق ك م ن ه و'.split(' ');
@@ -233,7 +264,7 @@ function vaTool(el,preset){
   $('#sg').onclick=e=>{single=!single;e.target.classList.toggle('on',single);draw(1)};
   $('#duo').onclick=e=>{duo=!duo;e.target.classList.toggle('on',duo);draw()};
   $('#mir').onclick=e=>{S.mirror=!S.mirror;save();e.target.classList.toggle('on',S.mirror);draw()};
-  keys=e=>{if(e.key==='ArrowUp')$('#up').click();else if(e.key==='ArrowDown')$('#dn').click();else if(e.key===' '){e.preventDefault();draw(1)}};
+  acts={up:()=>$('#up').click(),dn:()=>$('#dn').click(),nx:()=>$('#nx').click(),sg:()=>$('#sg').click(),duo:()=>$('#duo').click()};
   ro=new ResizeObserver(()=>draw());ro.observe(ch);
   if(R.role==='display'&&R.st)remoteApply(R.st);
 }
@@ -244,7 +275,7 @@ function pyramid(el,dmm,lab,note){
     for(let lm=1;lm>-.35;lm-=.1){lm=+lm.toFixed(1);const h=hFor(lm,dmm);
       s+=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:${Math.max(h*.8,8)}px"><span style="font:600 11px/1.2 Figtree;color:#0a5cff;width:58px;flex:none;text-align:right">${lab(lm,h)}</span><div style="display:flex;gap:${h}px;flex:none">${row(t,5).map(([c,d])=>opt(t,c,h,d)).join('')}</div></div>`}
     $('#pc').innerHTML=s};
-  $('#ot').onchange=draw;$('#nx').onclick=draw;draw();
+  $('#ot').onchange=draw;$('#nx').onclick=draw;acts={nx:draw};draw();
 }
 const etdrsTool=el=>pyramid(el,S.dist*1000,lm=>`${lm.toFixed(1)}<br>${vaLabel(lm).split(' · ')[0]}`,`كل سطر 5 رموز، المسافة بين الرموز = عرض رمز، والمسافة بين السطور على قد السطر اللي تحته. مقاسها على ${S.dist} م، والسطور الكبيرة محتاجة تابلت أو مسافة أقصر.`);
 const nearLogTool=el=>pyramid(el,S.near*10,(lm,h)=>`${lm.toFixed(1)}<br>${(h/S.pxmm/1.454).toFixed(2)}M`,`على بعد ${S.near} سم. M = ارتفاع الحرف بالمللي ÷ 1.454 (1M تقريبًا = N8).`);
@@ -285,6 +316,7 @@ function contrastTool(el){
     c.style.gap=h*.5+'px';c.innerHTML=cur.map(x=>opt('L',x,h,0,col)).join('');
     $('#lb').innerHTML=`<b>logCS ${lcs.toFixed(2)}</b><span>contrast ${(C*100).toFixed(C<.1?1:0)}%</span>`;snap=()=>`logCS ${lcs.toFixed(2)}`};
   $('#up').onclick=()=>{i=Math.max(0,i-1);cur=pick(SLOAN,3);draw()};$('#dn').onclick=()=>{i=Math.min(N-1,i+1);cur=pick(SLOAN,3);draw()};$('#nx').onclick=()=>{cur=pick(SLOAN,3);draw()};
+  acts={up:()=>$('#up').click(),dn:()=>$('#dn').click(),nx:()=>$('#nx').click()};
   ro=new ResizeObserver(draw);ro.observe($('#cc'));
 }
 
@@ -564,25 +596,35 @@ function remoteTool(el){
   if(!R.st)R.st={t:'L',lm:.3,duo:false,single:false,mirror:false,cur:row('L',5)};
   const draw=()=>{
     if(!R.room){const code=ls.get('rcode',String(1000+Math.floor(Math.random()*9000)));
-      el.innerHTML=`<div class="pad"><p style="margin-top:0">افتح التطبيق على جهازين بنفس حسابك على Claude. اكتب نفس الكود على الاتنين، واختار مين الشاشة ومين الريموت.</p><div class="form"><label>كود الاتصال (4 لـ 6 أرقام)<input id="cd" inputmode="numeric" maxlength="6" value="${esc(code)}"></label></div><div class="ctl" style="border:0;justify-content:flex-start;padding:12px 0"><button id="bd" class="on">الجهاز ده شاشة العرض</button><button id="br">الجهاز ده ريموت</button></div><p class="note">الشاشة (تابلت أو لابتوب) بتتحط على المسافة اللي عايرتها، والريموت في إيدك. الريموت بيوريك الحروف اللي ظاهرة قدام المريض عشان تصحح عليها. لازم الجهازين يكونوا فاتحين التطبيق ده في نفس الوقت.</p></div>`;
-      const go=async role=>{const c=$('#cd').value.trim();if(!/^[0-9]{4,6}$/.test(c)){toast('الكود لازم 4 لـ 6 أرقام');return}ls.set('rcode',c);if(await rJoin(role,c)){if(role==='display')location.hash='va';else draw()}};
+      el.innerHTML=`<div class="pad"><p style="margin-top:0">${STANDALONE?'افتح التطبيق على الجهازين (لازم نت، والأحسن يكونوا على نفس الـ Wi-Fi). على الشاشة دوس «شاشة العرض» وهيظهر QR تصوّره بكاميرا الموبايل، أو اكتب نفس الكود على الموبايل ودوس «ريموت».':'افتح التطبيق على جهازين بنفس حسابك على Claude. اكتب نفس الكود على الاتنين، واختار مين الشاشة ومين الريموت.'}</p><div class="form"><label>كود الاتصال (4 لـ 6 أرقام)<input id="cd" inputmode="numeric" maxlength="6" value="${esc(code)}"></label></div><div class="ctl" style="border:0;justify-content:flex-start;padding:12px 0"><button id="bd" class="on">الجهاز ده شاشة العرض</button><button id="br">الجهاز ده ريموت</button></div><p class="note">الشاشة (تابلت أو لابتوب) بتتحط على المسافة اللي عايرتها، والريموت في إيدك. الريموت بيوريك الحروف اللي ظاهرة قدام المريض عشان تصحح عليها. لازم الجهازين يكونوا فاتحين التطبيق ده في نفس الوقت.</p></div>`;
+      const go=async role=>{const c=$('#cd').value.trim();if(!/^[0-9]{4,6}$/.test(c)){toast('الكود لازم 4 لـ 6 أرقام');return}ls.set('rcode',c);if(await rJoin(role,c))draw()};
       $('#bd').onclick=()=>go('display');$('#br').onclick=()=>go('remote');return}
-    if(R.role==='display'){el.innerHTML=`<div class="pad"><p style="margin-top:0">الجهاز ده شاشة عرض بالكود <b class="en">${esc(R.code)}</b>. ${R.peers?'الريموت متوصل.':'مستني الريموت يدخل بنفس الكود.'}</p><div class="ctl" style="border:0;justify-content:flex-start;padding:0"><button id="op" class="on">افتح اللوحة</button><button id="lv">قطع الاتصال</button></div></div>`;
+    if(R.role==='display'){const link=`${location.origin}${location.pathname}#pair-${R.code}`;
+      el.innerHTML=`<div class="pad" style="text-align:center"><p style="margin-top:0">الجهاز ده شاشة عرض. ${R.peers?'الريموت متوصل.':'مستني الريموت…'}</p><div class="big">${esc(R.code)}</div>${STANDALONE?`<p class="note">أو صوّر الكود ده بكاميرا الموبايل:</p><div class="qr" id="qr"></div>`:''}<div class="ctl" style="border:0;padding:16px 0 0"><button id="op" class="on">افتح اللوحة</button><button id="lv">قطع الاتصال</button></div></div>`;
+      if(STANDALONE)(window.qrcode?Promise.resolve():loadJS('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js')).then(()=>{const q=qrcode(0,'M');q.addData(link);q.make();const b=$('#qr');if(b)b.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}).catch(()=>{const b=$('#qr');if(b)b.textContent='QR محتاج نت أول مرة'});
       $('#op').onclick=()=>location.hash='va';$('#lv').onclick=async()=>{await rLeave();draw()};return}
-    const s=R.st,n=R.shown?R.shown.n:5;
+    const s=R.st,n=R.shown?R.shown.n:5,SC=R.sc||(R.sc={on:false,lines:[],mk:[]});
+    const est=()=>{const L=[...SC.lines];if(SC.mk.length)L.push({lm:s.lm,n,c:SC.mk.filter((v,i)=>v&&i<n).length});if(!L.length)return null;const top=Math.max(...L.map(l=>l.lm));return +(top+.1-L.reduce((a,l)=>a+l.c/l.n*.1,0)).toFixed(2)};
+    const e=est();
     el.innerHTML=`<div class="pad"><p style="margin:0 0 10px;color:var(--mute)">ريموت · كود <b class="en">${esc(R.code)}</b> · ${R.peers?'<span style="color:var(--green)">الشاشة متوصلة</span>':'مستني الشاشة'}</p>
-    <div class="rprev">${s.cur.map(([c,d],i)=>`<span class="${i<n?'':'off'}">${opt(s.t,c,52,d)}</span>`).join('')}</div>
+    <div class="rprev">${s.cur.map(([c,d],i)=>`<span data-i="${i}" class="${i<n?(SC.on?(SC.mk[i]===true?'ok':SC.mk[i]===false?'no':''):''):'off'}">${opt(s.t,c,52,d)}</span>`).join('')}</div>
     <div class="lbl" style="margin:10px auto"><b>${vaLabel(s.lm)}</b><span>logMAR ${s.lm.toFixed(1)} · الشاشة عارضة ${n} رموز</span></div>
+    <div class="ctl" style="border:0;padding:0 0 6px">${SC.on?`<span class="lbl"><b>${e==null?'—':e.toFixed(2)}</b><span>logMAR بالحروف${e==null?'':' · '+Math.round(85-50*e)+' ETDRS'}</span></span><button id="sdone" class="on">إنهاء وحفظ</button><button id="sx">إلغاء</button>`:`<button id="son">تسجيل الإجابات حرف بحرف</button>`}</div>
+    ${SC.on?'<p class="note" style="text-align:center;margin:0 0 6px">المس الحرف مرة = صح، مرتين = غلط. «أصغر» بيسجّل السطر وينزل.</p>':''}
     <div class="ctl" style="border:0"><button id="up">▲ أكبر</button><button id="dn">▼ أصغر</button><button id="nx" class="on">تبديل</button></div>
     <div class="ctl" style="border:0">${optSel(s.t)}<button id="sg" class="${s.single?'on':''}">رمز واحد</button><button id="du" class="${s.duo?'on':''}">Duochrome</button><button id="mi" class="${s.mirror?'on':''}">مراية</button></div>
     <h3 style="font-size:16px;margin:16px 0 8px">افتح على الشاشة</h3><div style="display:flex;flex-wrap:wrap;gap:8px">${RT.map(([k,nm])=>`<button data-n="${k}">${nm}</button>`).join('')}</div>
     <div class="ctl" style="border:0;justify-content:flex-start;padding:16px 0 0"><button id="lv">قطع الاتصال</button></div></div>`;
-    const up=(ch,fresh)=>{Object.assign(s,ch);if(fresh)s.cur=row(s.t,5);rSend();draw()};
+    const up=(ch,fresh)=>{if(SC.on&&ch.lm!==undefined&&ch.lm<s.lm){SC.lines.push({lm:s.lm,n,c:SC.mk.filter((v,i)=>v&&i<n).length})}if(fresh)SC.mk=[];Object.assign(s,ch);if(fresh)s.cur=row(s.t,5);rSend();draw()};
+    el.querySelectorAll('.rprev [data-i]').forEach(sp=>sp.onclick=()=>{if(!SC.on)return;const i=+sp.dataset.i;SC.mk[i]=SC.mk[i]===true?false:SC.mk[i]===false?undefined:true;draw()});
+    if($('#son'))$('#son').onclick=()=>{Object.assign(SC,{on:true,lines:[],mk:[]});draw()};
+    if($('#sx'))$('#sx').onclick=()=>{SC.on=false;draw()};
+    if($('#sdone'))$('#sdone').onclick=()=>{const v=est();SC.on=false;if(v==null){draw();return}snap=()=>`ETDRS-scored logMAR ${v.toFixed(2)} (${Math.round(85-50*v)} letters) · ${OPTS.find(o=>o[0]===s.t)[1]} @ ${S.dist} m`;logAs=T.find(t=>t[0]==='va');$('#sv').click();draw()};
     $('#up').onclick=()=>up({lm:Math.min(1,+(s.lm+.1).toFixed(1))},1);$('#dn').onclick=()=>up({lm:Math.max(-.3,+(s.lm-.1).toFixed(1))},1);$('#nx').onclick=()=>up({},1);
     $('#ot').onchange=e=>up({t:e.target.value},1);$('#sg').onclick=()=>up({single:!s.single});$('#du').onclick=()=>up({duo:!s.duo});$('#mi').onclick=()=>up({mirror:!s.mirror});
     el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='va')rSend();rNav(b.dataset.n);toast('اتفتحت على الشاشة')});
     $('#lv').onclick=async()=>{await rLeave();draw()};
-    keys=e=>{if(e.key==='ArrowUp')$('#up').click();else if(e.key==='ArrowDown')$('#dn').click();else if(e.key===' '){e.preventDefault();$('#nx').click()}};
+    acts={up:()=>$('#up').click(),dn:()=>$('#dn').click(),nx:()=>$('#nx').click(),sg:()=>$('#sg').click(),duo:()=>$('#du').click()};
   };
   rUI=draw;draw();
 }
@@ -602,11 +644,46 @@ function calTool(el){
 }
 function logTool(el){
   let L=ls.get('log',[]),armed=false;
-  const draw=()=>{el.innerHTML=`<div class="pad"><div class="ctl" style="border:0;padding:0;justify-content:flex-start"><button id="cp">نسخ الكل</button><button id="cl">${armed?'متأكد؟ امسح':'مسح السجل'}</button></div>${L.length?`<div style="display:grid;gap:8px;margin-top:14px">${L.slice().reverse().map(e=>`<div style="background:var(--card);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center"><div><b class="en" style="display:block;text-align:right">${esc(e.n)}${e.e?` · ${esc(e.e)}`:''}</b><span class="en" style="display:block;text-align:right">${esc(e.v)}</span>${e.o?`<span style="color:var(--mute);font-size:14px">${esc(e.o)}</span>`:''}<span style="color:var(--mute);font-size:13px;display:block">${new Date(e.t).toLocaleString('ar-EG')}</span></div><button data-t="${e.t}" aria-label="حذف">✕</button></div>`).join('')}</div>`:'<p class="note">لسه مفيش نتايج. افتح أي اختبار ودوس «حفظ» فوق.</p>'}<p class="note">السجل محفوظ على الجهاز ده بس، في المتصفح. لو مسحت بيانات المتصفح هيتمسح.</p></div>`;
+  const draw=()=>{el.innerHTML=`<div class="pad"><div class="ctl" style="border:0;padding:0;justify-content:flex-start"><button id="cp">نسخ الكل</button><button id="csv">CSV</button>${STANDALONE?'<button id="pdf">تقرير PDF</button>':''}<button id="cl">${armed?'متأكد؟ امسح':'مسح السجل'}</button></div>${L.length?`<div style="display:grid;gap:8px;margin-top:14px">${L.slice().reverse().map(e=>`<div style="background:var(--card);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center"><div><b class="en" style="display:block;text-align:right">${esc(e.n)}${e.e?` · ${esc(e.e)}`:''}</b><span class="en" style="display:block;text-align:right">${esc(e.v)}</span>${e.o?`<span style="color:var(--mute);font-size:14px">${esc(e.o)}</span>`:''}<span style="color:var(--mute);font-size:13px;display:block">${new Date(e.t).toLocaleString('ar-EG')}</span></div><button data-t="${e.t}" aria-label="حذف">✕</button></div>`).join('')}</div>`:'<p class="note">لسه مفيش نتايج. افتح أي اختبار ودوس «حفظ» فوق.</p>'}<p class="note">السجل محفوظ على الجهاز ده بس، في المتصفح. لو مسحت بيانات المتصفح هيتمسح.</p></div>`;
     $('#cp').onclick=async()=>{const t=L.map(e=>`${new Date(e.t).toLocaleString()}\t${e.n}\t${e.e||''}\t${e.v}\t${e.o||''}`).join('\n');try{await navigator.clipboard.writeText(t);toast('اتنسخ')}catch(x){toast('النسخ مش متاح هنا')}};
+    const rows=()=>L.map(e=>[new Date(e.t).toLocaleString('en-GB'),e.n,e.e||'',e.v,e.o||'']);
+    $('#csv').onclick=()=>dl(`vision-tools-log-${new Date().toISOString().slice(0,10)}.csv`,'﻿'+[['Date','Test','Eye','Result','Note'],...rows()].map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
+    if($('#pdf'))$('#pdf').onclick=()=>{$('#print').innerHTML=`<h2>تقرير نتايج — أدوات النظر</h2><p>${esc(new Date().toLocaleString('ar-EG'))}</p><table><tr><th>التاريخ</th><th>الاختبار</th><th>العين</th><th>النتيجة</th><th>ملاحظة</th></tr>${rows().map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table><p style="font-size:9pt">أدوات فحص مبدئي، مش بديل عن كشف طبي.</p>`;try{window.print()}catch(e){toast('الطباعة مش متاحة هنا')}};
     $('#cl').onclick=()=>{if(!armed){armed=true;draw();later(()=>{armed=false;draw()},3000)}else{L=[];ls.set('log',L);armed=false;draw()}};
     el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{L=L.filter(e=>e.t!==+b.dataset.t);ls.set('log',L);draw()})};
   draw();
+}
+
+const ACTS=[['up','سطر أكبر / تباين أعلى'],['dn','سطر أصغر / تباين أقل'],['nx','تبديل الحروف'],['sg','رمز واحد'],['duo','Duochrome']];
+const DEFK={'k:ArrowUp':'up','k:PageUp':'up','k:AudioVolumeUp':'up','k:ArrowDown':'dn','k:PageDown':'dn','k:AudioVolumeDown':'dn','k:ArrowRight':'nx','k:ArrowLeft':'nx','k:Enter':'nx','k: ':'nx','k:b':'sg','k:.':'sg','g:12':'up','g:13':'dn','g:14':'nx','g:15':'nx','g:0':'nx','g:1':'sg','g:2':'duo'};
+const keyMap=()=>({...DEFK,...ls.get('bt',{})});
+const keyName=k=>k.startsWith('g:')?'دراع زرار '+k.slice(2):({'k: ':'Space','k:AudioVolumeUp':'صوت +','k:AudioVolumeDown':'صوت −'}[k]||k.slice(2));
+function btTool(el){
+  const draw=()=>{const m=keyMap();
+    el.innerHTML=`<div class="pad"><p style="margin-top:0">البلوتوث المباشر بين موبايل وموبايل مش متاح في أي متصفح. لكن أي ريموت بلوتوث بيتوصل بالجهاز كأزرار يقدر يتحكم في اللوحة: <b>ريموت عروض (presentation clicker)</b>، <b>زرار سيلفي</b>، <b>كيبورد بلوتوث</b>، أو <b>دراع ألعاب</b>.</p>
+    <p class="note">1) وصّل الريموت من إعدادات البلوتوث في التابلت أو الموبايل اللي عليه اللوحة. 2) دوس أي زرار وشوف التطبيق شايفه تحت. 3) لو عايز تغيّر وظيفة زرار، دوس «علّمه» وبعدين دوس الزرار على الريموت.</p>
+    <div class="res"><div><span>آخر زرار اتداس</span><b id="kl">—</b></div></div>
+    <table><tr><th>الوظيفة</th><th>الأزرار</th><th></th></tr>${ACTS.map(([a,n])=>`<tr><td style="font-family:inherit">${n}</td><td>${Object.keys(m).filter(k=>m[k]===a).map(keyName).map(esc).join('، ')||'—'}</td><td><button data-a="${a}">علّمه</button></td></tr>`).join('')}</table>
+    <div class="ctl" style="border:0;justify-content:flex-start;padding:14px 0 0"><button id="rsk">رجّع الافتراضي</button></div>
+    <p class="note">زرار السيلفي غالبًا بيبعت «صوت +»، وبعض الموبايلات بتغيّر الصوت ومش بتوصّله للصفحة، فجرّبه هنا الأول. دراع الألعاب بيشتغل في النسخة المستقلة على Chrome.</p></div>`;
+    el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{b.textContent='دوس الزرار…';b.classList.add('on');learnCb=k=>{learnCb=null;const bt=ls.get('bt',{});bt[k]=b.dataset.a;ls.set('bt',bt);toast(keyName(k)+' ← '+ACTS.find(x=>x[0]===b.dataset.a)[1]);draw()}});
+    $('#rsk').onclick=()=>{ls.set('bt',{});draw()}};
+  keySpy=k=>{const e=$('#kl');if(e)e.textContent=keyName(k)};draw();
+}
+function bakTool(el){
+  let armed=false;
+  const dump=()=>{const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('vt_'))d[k]=localStorage.getItem(k)}return JSON.stringify({app:'vision-tools',ver:APP_VER,at:new Date().toISOString(),data:d})};
+  const restore=txt=>{let o;try{o=JSON.parse(txt)}catch(e){toast('الملف مش سليم');return}if(!o||o.app!=='vision-tools'||typeof o.data!=='object'){toast('ده مش ملف نسخة احتياطية من التطبيق');return}
+    if(!armed){armed=true;$('#rmsg').textContent='هيستبدل الإعدادات والسجل اللي هنا. دوس «استرجاع» تاني للتأكيد.';later(()=>{armed=false},6000);restore.p=txt;return}
+    try{Object.keys(o.data).forEach(k=>{if(k.startsWith('vt_')&&typeof o.data[k]==='string'&&o.data[k].length<300000)localStorage.setItem(k,o.data[k])});toast('اترجعت، بيعيد التشغيل…');setTimeout(()=>location.reload(),900)}catch(e){toast('مقدرتش أحفظ هنا')}};
+  el.innerHTML=`<div class="pad"><p style="margin-top:0">انقل المعايرة والسجل والمفضلة وأزرار الريموت بين الأجهزة أو بين نسخة Claude ونسخة الموبايل.</p>
+  <h3 style="font-size:17px;margin:14px 0 8px">حفظ</h3><div class="ctl" style="border:0;justify-content:flex-start;padding:0"><button id="bx" class="on">${STANDALONE?'نزّل ملف النسخة':'انسخ النسخة كنص'}</button></div>
+  <h3 style="font-size:17px;margin:18px 0 8px">استرجاع</h3><div class="ctl" style="border:0;justify-content:flex-start;padding:0">${fbtn('bf','اختار ملف','.json,application/json,text/plain')}</div>
+  <textarea id="bt" rows="4" style="width:100%;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:10px;font:14px monospace" placeholder="أو الصق النص هنا"></textarea>
+  <div class="ctl" style="border:0;justify-content:flex-start;padding:8px 0 0"><button id="br2">استرجاع</button></div><p class="note" id="rmsg"></p></div>`;
+  $('#bx').onclick=()=>dl(`vision-tools-backup-${new Date().toISOString().slice(0,10)}.json`,dump(),'application/json');
+  $('#bf').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$('#bt').value=t;armed=false;restore(t)})};
+  $('#br2').onclick=()=>restore($('#bt').value.trim());
 }
 
 /* ================= CALCULATORS ================= */
@@ -679,6 +756,8 @@ const ic={
   rsp:()=>`<g fill="#10131a"><rect x="8" y="12" width="32" height="3"/><rect x="8" y="19" width="28" height="3"/><rect x="8" y="26" width="30" height="3"/></g><circle cx="36" cy="36" r="7" fill="#ffb400"/>`,
   cam:t=>`<rect x="6" y="14" width="36" height="24" rx="5" fill="#10131a"/><rect x="17" y="10" width="14" height="6" rx="2" fill="#10131a"/><circle cx="24" cy="26" r="7" fill="#fff"/><text x="24" y="29" font-size="7" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#0a5cff">${t}</text>`,
   rmt:()=>`<rect x="6" y="10" width="20" height="28" rx="3" fill="none" stroke="#10131a" stroke-width="2"/><rect x="30" y="16" width="12" height="22" rx="3" fill="#0a5cff"/><path d="M33 12a7 7 0 0 1 6 0" stroke="#0a5cff" stroke-width="2" fill="none"/>`,
+  btr:()=>`<rect x="15" y="6" width="18" height="36" rx="9" fill="#10131a"/><circle cx="24" cy="16" r="4" fill="#0a5cff"/><rect x="21" y="26" width="6" height="10" rx="3" fill="#fff"/>`,
+  bak:()=>`<path d="M24 8v20M16 20l8 8 8-8" stroke="#10131a" stroke-width="3" fill="none"/><rect x="10" y="34" width="28" height="5" rx="2" fill="#00a05a"/>`,
   cal:()=>`<rect x="6" y="13" width="36" height="22" rx="3" fill="none" stroke="#0a5cff" stroke-width="2.5"/><rect x="10" y="19" width="8" height="6" rx="1" fill="#ffb400"/>`,
   log:()=>`<g fill="#10131a"><rect x="10" y="10" width="28" height="4" rx="1"/><rect x="10" y="20" width="28" height="4" rx="1"/><rect x="10" y="30" width="20" height="4" rx="1"/></g>`,
   calc:t=>`<text x="24" y="30" font-size="${t.length>3?10:14}" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#00a05a">${t}</text>`
@@ -740,12 +819,14 @@ const T=[
  ['vog','calc','Vogel base curve','الـ base curve المقترح',null,'calc:BC'],
  ['dfl','calc','Diopter ↔ focal','القوة والبعد البؤري',null,'calc:D'],
  ['rmt','set','Remote control','تحكّم في اللوحة من موبايل تاني',remoteTool,'rmt'],
+ ['btr','set','Bluetooth remote','ريموت بلوتوث أو كيبورد أو دراع',btTool,'btr'],
+ ['bak','set','Backup & restore','نقل الإعدادات والسجل',bakTool,'bak'],
  ['cal','set','Screen calibration','معايرة الشاشة والمسافات',calTool,'cal'],
  ['log','set','Results log','سجل النتايج المحفوظة',logTool,'log']
 ];
 const icon=t=>{const[k,a]=t[5].split(':');return ic[k](a)};
 
-let favs=ls.get('favs',[]),cur=null;
+let favs=ls.get('favs',[]),cur=null,logAs=null;
 function renderHome(q=''){
   const cal=$('#cal');cal.className=S.cal?'ok':'';
   cal.innerHTML=S.cal?`<div><b>الشاشة متعايرة</b><span class="en">${S.pxmm.toFixed(2)} px/mm · ${S.dist} m · ${S.near} cm</span></div><a href="#cal">تعديل</a>`:`<div><b>عاير الشاشة الأول</b><span>من غيرها مقاسات اللوحات مش هتبقى مضبوطة</span></div><a href="#cal"><button class="on">معايرة بكارت بنكي</button></a>`;
@@ -753,9 +834,11 @@ function renderHome(q=''){
   $('#groups').innerHTML=G.map(([g,n,c])=>{const ts=(g==='fav'?favs.map(f=>T.find(t=>t[0]===f)).filter(Boolean):T.filter(t=>t[1]===g)).filter(t=>!ql||(t[2]+' '+t[3]).toLowerCase().includes(ql));
     return ts.length?`<section class="grp"><h2><i style="background:${c}"></i>${n}</h2><div class="tiles">${ts.map(t=>`<a class="tile" href="#${t[0]}"><svg viewBox="0 0 48 48" aria-hidden="true">${icon(t)}</svg><div><b>${t[2]}</b><span>${t[3]}</span></div></a>`).join('')}</div></section>`:''}).join('')||'<p class="note">مفيش نتايج.</p>';
 }
-function stop(){if(rec){try{rec.stop()}catch(e){}rec=null}stopStream();remoteApply=null;rUI=null;if(ro){ro.disconnect();ro=null}cancelAnimationFrame(raf);TM.forEach(clearTimeout);TM=[];keys=null;snap=null;$('#sheet').classList.remove('show')}
+function stop(){if(rec){try{rec.stop()}catch(e){}rec=null}stopStream();remoteApply=null;rUI=null;acts=null;learnCb=null;keySpy=null;if(ro){ro.disconnect();ro=null}cancelAnimationFrame(raf);TM.forEach(clearTimeout);TM=[];keys=null;snap=null;$('#sheet').classList.remove('show')}
 function route(){
-  stop();const id=location.hash.slice(1),t=T.find(x=>x[0]===id);cur=t;
+  stop();const id=location.hash.slice(1),pm=/^pair-([0-9]{4,6})$/.exec(id);
+  if(pm){ls.set('rcode',pm[1]);rJoin('remote',pm[1]).then(()=>{location.hash='rmt'});location.hash='rmt';return}
+  const t=T.find(x=>x[0]===id);cur=t;
   if(!t){$('#tv').classList.remove('show');document.title='أدوات النظر';renderHome($('#q').value);return}
   $('#tt').innerHTML=`${t[2]}<small>${t[3]}</small>`;document.title=t[2];$('#fav').classList.toggle('on',favs.includes(id));$('#sv').hidden=t[1]==='set';
   const b=$('#body');b.innerHTML='';b.oninput=b.onclick=null;b.scrollTop=0;$('#tv').classList.add('show');
@@ -765,14 +848,22 @@ function route(){
 $('#back').onclick=()=>{location.hash=''};
 $('#fav').onclick=()=>{const id=cur[0];favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];ls.set('favs',favs);$('#fav').classList.toggle('on',favs.includes(id));toast(favs.includes(id)?'اتضافت للمفضلة':'اتشالت من المفضلة')};
 $('#sv').onclick=()=>{if(!snap){toast('مفيش نتيجة لسه في الأداة دي');return}$('#shv').textContent=snap();$('#shn').value='';$('#sheet').classList.add('show')};
-$('#shx').onclick=()=>$('#sheet').classList.remove('show');
-document.querySelectorAll('#sheet [data-e]').forEach(b=>b.onclick=()=>{const L=ls.get('log',[]);L.push({t:Date.now(),id:cur[0],n:cur[2],e:b.dataset.e,v:snap(),o:$('#shn').value.trim()});ls.set('log',L);$('#sheet').classList.remove('show');toast('اتحفظت في السجل')});
+$('#shx').onclick=()=>{logAs=null;$('#sheet').classList.remove('show')};
+document.querySelectorAll('#sheet [data-e]').forEach(b=>b.onclick=()=>{const L=ls.get('log',[]),lc=logAs||cur;logAs=null;L.push({t:Date.now(),id:lc[0],n:lc[2],e:b.dataset.e,v:snap(),o:$('#shn').value.trim()});ls.set('log',L);$('#sheet').classList.remove('show');toast('اتحفظت في السجل')});
 $('#q').oninput=e=>renderHome(e.target.value);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash)location.hash='';else if(keys)keys(e)});
+addEventListener('keydown',e=>{const k='k:'+e.key;if(keySpy)keySpy(k);
+  if(learnCb){e.preventDefault();learnCb(k);return}
+  if(e.key==='Escape'&&location.hash){location.hash='';return}
+  const tg=document.activeElement&&document.activeElement.tagName,a=keyMap()[k];
+  if(a&&acts&&acts[a]&&!/^(INPUT|SELECT|TEXTAREA)$/.test(tg)){e.preventDefault();acts[a]();return}
+  if(keys)keys(e)});
+const gpPrev={};function gpLoop(){try{for(const g of (navigator.getGamepads?navigator.getGamepads():[])){if(!g)continue;g.buttons.forEach((b,i)=>{const id=g.index+':'+i,p=b.pressed;if(p&&!gpPrev[id]){const k='g:'+i;if(keySpy)keySpy(k);if(learnCb)learnCb(k);else{const a=keyMap()[k];if(a&&acts&&acts[a])acts[a]()}}gpPrev[id]=p})}}catch(e){}requestAnimationFrame(gpLoop)}
+addEventListener('gamepadconnected',()=>{if(!gpLoop.on){gpLoop.on=1;gpLoop()}toast('دراع اتوصل')});
 addEventListener('hashchange',route);
 $('#eye').innerHTML=[[52,'E'],[34,'FP'],[22,'TOZ'],[14,'LPED'],[9,'PECFD']].map(([h,s])=>`<div style="gap:${h*.6}px">${s.split('').map(c=>opt('L',c,h)).join('')}</div>`).join('')+'<small>6/6 · 20/20 · logMAR 0.0</small>';
 route();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+{const seen=ls.get('ver',null);if(seen&&seen!==APP_VER){$('#updt').textContent='اتحدّث التطبيق لنسخة '+APP_VER+': '+NOTES;$('#upd').style.display='flex'}ls.set('ver',APP_VER);$('#updx').onclick=()=>$('#upd').style.display='none'}
+if(STANDALONE&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').then(r=>{r.onupdatefound=()=>{const w=r.installing;if(w)w.onstatechange=()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){$('#updt').textContent='فيه نسخة جديدة من التطبيق.';$('#updx').textContent='حدّث';$('#updx').onclick=()=>location.reload();$('#upd').style.display='flex'}}}}).catch(()=>{});
 }
 </script>
 </body>
