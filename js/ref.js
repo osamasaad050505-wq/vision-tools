@@ -173,7 +173,7 @@ function kbTool(el){
   el.querySelectorAll('#all [data-i]').forEach(b=>b.onclick=()=>{$('#ans').innerHTML=kbCard(KB[+b.dataset.i]);$('#ans').scrollIntoView({block:'nearest'})});
 }
 function srcTool(el){
-  el.innerHTML=`<div class="pad"><p style="margin-top:0">المراجع اللي أرقام الأدوات والإجابات جاية منها. لما ينزل إصدار أحدث من أي مرجع، القديم بيتشال والجديد ياخد مكانه.</p>
-  ${Object.entries(SRC).map(([k,s])=>`<div style="background:var(--card);border-radius:14px;padding:12px 14px;margin-top:8px"><b class="en" style="display:block;text-align:right">${s.n}</b><span style="color:var(--mute);font-size:14px">${s.d}</span></div>`).join('')}
+  el.innerHTML=`<div class="pad"><p style="margin-top:0">المراجع اللي أرقام الأدوات والإجابات جاية منها. لما تضيف إصدار أحدث من أي مرجع في «المكتبة»، التطبيق بيسألك: تمسح القديم ولا تحتفظ بالاتنين.</p>
+  ${Object.entries(SRC).map(([k,s])=>`<div style="background:var(--card);border-radius:14px;padding:12px 14px;margin-top:8px"><b class="en" style="display:block;text-align:right">${s.n}</b>${s.u?`<a href="${s.u}" target="_blank" rel="noopener" style="font-size:14px">الرابط الرسمي</a><br>`:''}<span style="color:var(--mute);font-size:14px">${s.d}</span></div>`).join('')}
   <p class="note">ملف AAO «Diagnose This» مش مستخدم كمصدر، لأنه حالات وأسئلة بصور مرضى ومن غير جداول.</p></div>`;
 }
