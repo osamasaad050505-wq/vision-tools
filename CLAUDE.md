@@ -1,0 +1,43 @@
+# Vision Tools — notes for future sessions
+
+Personal-use eye-care app (Arabic RTL, Egyptian dialect), like "Vision Tools by OcuHub".
+Owner: an Egyptian ophthalmologist. Reply to him in Egyptian Arabic, short (mobile).
+
+## Owner's standing rules
+- Propose first, build only after he approves ("عرفني قبل ما تنفذ أي حاجة").
+- Before deleting an old reference version, ask him (in the app: «امسح القديمة / احتفظ بالاتنين» + second confirmation).
+- No copying copyrighted text or patient images. Lessons/cases are paraphrased, cited, cases marked «حالة معاد صياغتها للتعليم».
+- Never publish book text or OCR text in this public repo. Reference PDFs stay on his device only.
+- Save tokens: small targeted edits, patch only what changed.
+
+## Where it lives
+- GitHub: osamasaad050505-wq/vision-tools (public). Files at repo root. Pages: https://osamasaad050505-wq.github.io/vision-tools/
+- APK: built by .github/workflows/android.yml on every push → release tag `android-latest`, file vision-tools.apk.
+- Claude artifact slug 1d5797a7-b79e-4380-a137-88deb8cd3d4a (multi-file, same files).
+
+## Structure (classic scripts, shared globals, load order matters)
+index.html loads: js/core.js, charts.js, camera.js, calc.js, ext.js, ref.js, learn.js, learn-peds.js, learn-optics.js, main.js (last).
+- core.js: helpers ($, esc, ls = localStorage wrapper with `vt_` prefix, toast, beep, later, fbtn), APP_VER + NOTES (what's new).
+- main.js: registry `T` = [id, group, nameEN, descAR, fn, icon]; groups G (fav, charts, tests, cam, clin, learn, calc, set); route() by location.hash.
+- ext.js: EN translations (EN, DESC_EN) and specialty home lists (SPT).
+- ref.js: SRC (sources), clinical tools from references (stq, ect, prx, scz, scr, ibs), KB search (kb), norm/toks/STOP, tbl().
+- learn.js: library (IndexedDB vt_lib + pdf.js 4.10.38 from jsdelivr), lesson UI (lrn), quiz engine, flashcards (Leitner, ls 'fcbox'), matching, cases, exam (exm), openRef(key,page).
+- learn-peds.js / learn-optics.js: course data. Last line of learn-optics.js: `const COURSES=[PEDS,OPTICS];` (add new courses there).
+- sw.js: cache name vt-vN — bump on every release and list new js files.
+
+## Adding a lesson
+Lesson object in a course's `lessons`:
+{id, t (title), k (search keywords), src:[ref...], tool (optional T id), body (HTML), keys (optional table rows),
+ mcq:[{q,o:[...],a:index,why,src}], fc:[[front,back,src?]], tf:[[statement,bool,why,src?]],
+ num:[{q,a,tol,unit,src}], match:{title,pairs:[[l,r]...],src}, cases:[{t,stem,steps:[{q,o,a,why}],src:[...]}]}
+Ref helpers (learn-peds.js): W(section,page)=Wills, PP=Peds PPP, AM=Amblyopia PPP, EX=Eso/Exo PPP, NA=Al-Nashar.
+Pages are 1-based PDF pages of the owner's files (Wills 9th: ch1 p40, ch2 50, ch3 65, ch4 161, ch5 298, ch6 369, ch7 412, ch8 472, ch9 532, ch10 614, ch11 719, ch12 872, ch13 975, ch14 1020, appendices 1051).
+
+## Release checklist
+1. Edit, `node --check` every js file, run a Playwright smoke test (open every T id; walk all lesson tabs).
+2. Bump APP_VER/NOTES in core.js and the sw.js cache.
+3. Publish artifact (list_files first, then publish_files with base_version).
+4. GitHub: shell cannot push. Use the Composio workbench: fetch current files, apply a unified diff
+   (send as xz+base64), commit with GITHUB_COMMIT_MULTIPLE_FILES, then compare blob SHAs with local `git hash-object`.
+   Don't pass `\u` escapes inside tool-argument text (they get converted); xz+base64 avoids that.
+5. Check Actions: "Android APK" and "pages build and deployment" succeed.
