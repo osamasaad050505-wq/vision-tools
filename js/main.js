@@ -45,6 +45,8 @@ const ic={
   prk:()=>`<text x="24" y="30" font-size="13" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#e6261f">3-S</text>`,
   edu:()=>`<circle cx="24" cy="24" r="15" fill="#fff" stroke="#10131a" stroke-width="2.5"/><circle cx="24" cy="24" r="7" fill="#0a5cff"/><circle cx="24" cy="24" r="3" fill="#10131a"/>`,
   cal:()=>`<rect x="6" y="13" width="36" height="22" rx="3" fill="none" stroke="#0a5cff" stroke-width="2.5"/><rect x="10" y="19" width="8" height="6" rx="1" fill="#ffb400"/>`,
+  ava:()=>`<rect width="48" height="48" fill="#eef2ff"/><path d="M14 12h20v5H20v4h12v5H20v4h14v5H14z" fill="#4f46e5"/><path d="M36 30q4 3 0 7M39 27q7 6 0 13" stroke="#f59e0b" stroke-width="2.5" fill="none"/>`,
+  hlp:()=>`<circle cx="24" cy="24" r="17" fill="#0a5cff"/><path d="M19 19a5 5 0 1 1 7 4.6c-1.4.7-2 1.6-2 3.2" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="24" cy="33" r="2.2" fill="#fff"/>`,
   stg:()=>`<circle cx="24" cy="24" r="13" fill="none" stroke="#10131a" stroke-width="5" stroke-dasharray="5 4"/><circle cx="24" cy="24" r="6" fill="#0a5cff"/>`,
   log:()=>`<g fill="#10131a"><rect x="10" y="10" width="28" height="4" rx="1"/><rect x="10" y="20" width="28" height="4" rx="1"/><rect x="10" y="30" width="20" height="4" rx="1"/></g>`,
   ref:t=>`<rect x="9" y="7" width="30" height="34" rx="3" fill="none" stroke="#c1121f" stroke-width="2.5"/><text x="24" y="30" font-size="${t.length>3?9:12}" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#c1121f">${t}</text>`,
@@ -55,6 +57,7 @@ const G=[['fav','المفضلة','var(--amber)'],['charts','لوحات النظ�
 /* [id, group, name, desc, fn, icon] */
 const T=[
  ['va','charts','Distance acuity','لوحة البعيد Sloan و E و C ورمز واحد',el=>vaTool(el),'va'],
+ ['ava','charts','Auto VA (voice)','قياس نظر تلقائي والمريض بيجاوب بصوته',avaTool,'ava'],
  ['etd','charts','ETDRS chart','لوحة logMAR كاملة 5 رموز في السطر',etdrsTool,'etd'],
  ['hotv','charts','HOTV','لوحة أطفال بأربع حروف',el=>vaTool(el,'H'),'hotv'],
  ['kids','charts','Kids shapes','أشكال للأطفال الصغيرين',el=>vaTool(el,'P'),'kids'],
@@ -136,6 +139,7 @@ const T=[
  ['bak','set','Backup & restore','نقل الإعدادات والسجل',bakTool,'bak'],
  ['cal','set','Screen calibration','معايرة الشاشة والمسافات',calTool,'cal'],
  ['log','set','Results log','سجل النتايج المحفوظة',logTool,'log'],
+ ['hlp','set','How to use','شرح كل اختبار: ليه وإزاي',hlpTool,'hlp'],
  ['stg','set','Settings & about','اللغة والمظهر ورقم النسخة',stgTool,'stg']
 ];
 const icon=t=>{const[k,a]=t[5].split(':');return ic[k](a)};
@@ -146,8 +150,8 @@ function renderHome(q=''){
   cal.innerHTML=S.cal?`<div><b>الشاشة متعايرة</b><span class="en">${S.pxmm.toFixed(2)} px/mm · ${S.dist} m · ${S.near} cm</span></div><a href="#cal">تعديل</a>`:`<div><b>عاير الشاشة الأول</b><span>من غيرها مقاسات اللوحات مش هتبقى مضبوطة</span></div><a href="#cal"><button class="on">معايرة بكارت بنكي</button></a>`;
   const ql=q.trim().toLowerCase(),sp=ls.get('spec','all'),dsc=t=>LANG==='en'&&DESC_EN[t[0]]?DESC_EN[t[0]]:t[3];
   const chips=`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px"><span style="color:var(--mute);font-size:14px">${tr('تخصصك:')}</span>${SPEC.map(([k,a,e])=>`<button data-sp="${k}" class="${sp===k?'on':''}" style="min-height:38px;border-radius:99px">${LANG==='en'?e:a}</button>`).join('')}</div>`;
-  const GG=sp!=='all'&&SPT[sp]?[['you',tr('ليك'),'var(--blue)'],...G]:G;
-  $('#groups').innerHTML=chips+(GG.map(([g,n,c])=>{const ts=(g==='you'?SPT[sp].map(f=>T.find(t=>t[0]===f)).filter(Boolean):g==='fav'?favs.map(f=>T.find(t=>t[0]===f)).filter(Boolean):T.filter(t=>t[1]===g)).filter(t=>!ql||(t[2]+' '+t[3]+' '+(DESC_EN[t[0]]||'')).toLowerCase().includes(ql));
+  const RC=ls.get('recent',[]).filter(id=>T.some(t=>t[0]===id));const GG=[...(RC.length?[['rec',tr('آخر حاجات فتحتها'),'var(--mute)']]:[]),...(sp!=='all'&&SPT[sp]?[['you',tr('ليك'),'var(--blue)'],...G]:G)];
+  $('#groups').innerHTML=chips+(GG.map(([g,n,c])=>{const ts=(g==='rec'?RC.map(f=>T.find(t=>t[0]===f)):g==='you'?SPT[sp].map(f=>T.find(t=>t[0]===f)).filter(Boolean):g==='fav'?favs.map(f=>T.find(t=>t[0]===f)).filter(Boolean):T.filter(t=>t[1]===g)).filter(t=>!ql||(t[2]+' '+t[3]+' '+(DESC_EN[t[0]]||'')).toLowerCase().includes(ql));
     return ts.length?`<section class="grp"><h2><i style="background:${c}"></i>${tr(n)}</h2><div class="tiles">${ts.map(t=>`<a class="tile" href="#${t[0]}"><svg viewBox="0 0 48 48" aria-hidden="true">${icon(t)}</svg><div><b>${t[2]}</b><span>${dsc(t)}</span></div></a>`).join('')}</div></section>`:''}).join('')||'<p class="note">مفيش نتايج.</p>');
   $('#groups').querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{ls.set('spec',b.dataset.sp);renderHome($('#q').value)});
 }
@@ -160,6 +164,7 @@ function route(){
   $('#tt').innerHTML=`<span class="en">${t[2]}</span><small>${LANG==='en'&&DESC_EN[t[0]]?DESC_EN[t[0]]:t[3]}</small>`;document.title=t[2];$('#fav').classList.toggle('on',favs.includes(id));$('#sv').hidden=t[1]==='set';
   const b=$('#body');b.innerHTML='';b.oninput=b.onclick=b.onchange=null;b.scrollTop=0;$('#tv').classList.add('show');
   if(t[4])t[4](b);else calcTool(b,t[0]);
+  ls.set('recent',[id,...ls.get('recent',[]).filter(x=>x!==id)].slice(0,6));toolTip(t);
   rBadge();
 }
 $('#back').onclick=()=>{location.hash=''};

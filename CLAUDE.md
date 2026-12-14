@@ -18,7 +18,7 @@ Owner: an Egyptian ophthalmologist. Reply to him in Egyptian Arabic, short (mobi
 - Claude artifact slug 1d5797a7-b79e-4380-a137-88deb8cd3d4a (multi-file, same files).
 
 ## Structure (classic scripts, shared globals, load order matters)
-index.html loads: js/core.js, charts.js, camera.js, calc.js, ext.js, ref.js, learn.js, learn-peds.js, learn-optics.js, learn-glc.js, learn-cor.js, main.js (last).
+index.html loads: js/core.js, charts.js, camera.js, calc.js, ext.js, ref.js, plus.js (overrides/extends tools: swipe, kids, color keypad, g9 video, Auto VA voice), guide.js (GD why/how per tool id, hlpTool, toolTip), learn.js, learn-peds.js, learn-optics.js, learn-glc.js, learn-cor.js, main.js (last).
 - core.js: helpers ($, esc, ls = localStorage wrapper with `vt_` prefix, toast, beep, later, fbtn), APP_VER + NOTES (what's new).
 - main.js: registry `T` = [id, group, nameEN, descAR, fn, icon]; groups G (fav, charts, tests, cam, clin, learn, calc, set); route() by location.hash.
 - ext.js: EN translations (EN, DESC_EN) and specialty home lists (SPT).
@@ -26,6 +26,7 @@ index.html loads: js/core.js, charts.js, camera.js, calc.js, ext.js, ref.js, lea
 - learn.js: library (IndexedDB vt_lib + pdf.js 4.10.38 from jsdelivr), lesson UI (lrn), quiz engine, flashcards (Leitner, ls 'fcbox'), matching, cases, exam (exm), openRef(key,page).
 - learn-peds.js / learn-optics.js: course data. Last line of learn-optics.js: `const COURSES=[PEDS,OPTICS];` (later courses do COURSES.push(X) in their own file, loaded after learn-optics.js).
 Done (v2.0): Peds, Optics, Glaucoma (+POAG/PACD PPPs), Cornea (+BK/DE/Ectasia), Retina ch11 (+AMD/DR/RVO/MH PPPs), Neuro ch10 (no free PPP), Trauma ch3, Conjunctiva ch5 (+Conjunctivitis/Blepharitis PPPs), Eyelid ch6 + Orbit ch7 (learn-lid.js), Uveitis ch12, General ch13 (+Cataract PPP). Failed PPP downloads: Corneal Edema (403), POAG Suspect, PVD/Breaks, ERM/VMT. Not yet covered: Wills ch1-2, ch14 (optional).
+- New tool ids need a GD entry in guide.js. Voice uses Capacitor plugins @capacitor-community/speech-recognition + text-to-speech (package.json), web fallback = Web Speech API.
 - sw.js: cache name vt-vN — bump on every release and list new js files.
 
 ## Adding a lesson

@@ -32,7 +32,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const pick=(a,n)=>{const o=[];let g=0;while(o.length<n&&g++<500){const c=rnd(a);if(o[o.length-1]!==c&&(!o.includes(c)||a.length<n))o.push(c)}return o};
 const fit=el=>Math.min(el.clientWidth,el.clientHeight);
 let ro=null,raf=0,keys=null,snap=null,TM=[],ac=null,stream=null,rec=null,pendingImg=null,remoteApply=null,rUI=null,acts=null,learnCb=null,keySpy=null,CL=[];
-const APP_VER='2.1',NOTES='خانة «الإعدادات وحول التطبيق» في آخر الشاشة الرئيسية: اللغة، والمظهر (فاتح أو غامق)، وروابط باقي الإعدادات، ورقم النسخة والجديد فيها. وزرار الرجوع في Android بقى بيرجع للشاشة السابقة بدل ما يقفل التطبيق. ومن 2.0: كل فصول Wills بقت كورسات (105 درس) مع PPPs من الأكاديمية الأمريكية.';
+const APP_VER='2.2',NOTES='جديد: Auto VA (قياس نظر تلقائي والمريض بيجاوب بصوته أو بالزراير)، ودليل «How to use» فيه شرح ليه وإزاي لكل اختبار، ونصيحة سريعة أول مرة تفتح أي أداة. وكمان سحب على اللوحات لتغيير الرموز والمقاس، ورسومات متحركة بصوت للأطفال، ولوحات ألوان بأزرار أرقام ونتيجة، وصور الـ 9 gazes من فيديو مع إطار للعينين، و«آخر حاجات فتحتها» في الشاشة الرئيسية.';
 const STANDALONE=/github\.io$/.test(location.hostname)||location.protocol==='file:'||location.hostname==='localhost';
 const loadJS=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const dl=(name,text,type)=>{if(STANDALONE){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();return}catch(e){}}navigator.clipboard.writeText(text).then(()=>toast('التنزيل مش متاح هنا، فاتنسخ النص بدل الملف'),()=>toast('مش قادر أنزّل أو أنسخ هنا'))};
