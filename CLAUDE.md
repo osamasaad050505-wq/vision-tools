@@ -25,7 +25,7 @@ index.html loads: js/core.js, charts.js, camera.js, calc.js, ext.js, ref.js, lea
 - ref.js: SRC (sources), clinical tools from references (stq, ect, prx, scz, scr, ibs), KB search (kb), norm/toks/STOP, tbl().
 - learn.js: library (IndexedDB vt_lib + pdf.js 4.10.38 from jsdelivr), lesson UI (lrn), quiz engine, flashcards (Leitner, ls 'fcbox'), matching, cases, exam (exm), openRef(key,page).
 - learn-peds.js / learn-optics.js: course data. Last line of learn-optics.js: `const COURSES=[PEDS,OPTICS];` (later courses do COURSES.push(X) in their own file, loaded after learn-optics.js).
-Done: Peds (Wills ch8 + PPPs), Optics (Al-Nashar), Glaucoma (Wills ch9), Cornea (Wills ch4 + BK/Dry Eye/Ectasia PPPs). Corneal Edema PPP: journal PDF returned 403. Next order: Retina ch11, Neuro ch10, then 3,5,6,7,12,13.
+Done (v2.0): Peds, Optics, Glaucoma (+POAG/PACD PPPs), Cornea (+BK/DE/Ectasia), Retina ch11 (+AMD/DR/RVO/MH PPPs), Neuro ch10 (no free PPP), Trauma ch3, Conjunctiva ch5 (+Conjunctivitis/Blepharitis PPPs), Eyelid ch6 + Orbit ch7 (learn-lid.js), Uveitis ch12, General ch13 (+Cataract PPP). Failed PPP downloads: Corneal Edema (403), POAG Suspect, PVD/Breaks, ERM/VMT. Not yet covered: Wills ch1-2, ch14 (optional).
 - sw.js: cache name vt-vN — bump on every release and list new js files.
 
 ## Adding a lesson

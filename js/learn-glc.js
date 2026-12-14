@@ -1,7 +1,14 @@
 'use strict';
 /* Glaucoma course — paraphrased from Wills Eye Manual 9th ed., chapter 9 (pages = full-book PDF pages) */
+Object.assign(SRC,{
+  poagp:{n:'AAO Primary Open-Angle Glaucoma PPP (2026)',d:'AAO Glaucoma Panel. مجاني على aao.org/ppp.',u:'https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp'},
+  pacdp:{n:'AAO Primary Angle-Closure Disease PPP',d:'AAO Glaucoma Panel. مجاني على aao.org/ppp.',u:'https://www.aao.org/preferred-practice-pattern/primary-angle-closure-disease-ppp'}
+});
+LIBKEYS.push('poagp','pacdp');
+const PG=(s,p)=>({k:'poagp',s,p}),PA=(s,p)=>({k:'pacdp',s,p});
+const DIFF=(t)=>`<div style="background:color-mix(in srgb,var(--amber) 14%,transparent);border-radius:12px;padding:10px 12px;margin-top:12px"><b>اختلاف بين المصادر:</b> ${t}</div>`;
 const GLC={id:'glc',t:'Glaucoma',lessons:[
-{id:'g-poag1',t:'POAG: التشخيص والفحص',k:'poag open angle glaucoma cupping ddls visual field cct oct',src:[W('9.1',532),W('9.1 Workup',537)],tool:'iop',
+{id:'g-poag1',t:'POAG: التشخيص والفحص',k:'poag open angle glaucoma cupping ddls visual field cct oct',src:[W('9.1',532),W('9.1 Workup',537),PG('Highlights',11)],tool:'iop',
  body:`<p>غالبًا من غير أعراض لحد مراحل متأخرة، وفي العينين بس ممكن يبقى مش متماثل.</p>
  <p><b>الضغط:</b> الطبيعي من 10 لـ 21 mmHg، بس تقريبًا <b>نص</b> المرضى بيطلع ضغطهم 21 أو أقل في أي قياس واحد. فالضغط الطبيعي مش بينفي التشخيص.</p>
  <p><b>الـ gonioscopy:</b> الزاوية مفتوحة لحد الـ scleral spur، ومفيش PAS.</p>
@@ -9,6 +16,7 @@ const GLC={id:'glc',t:'Glaucoma',lessons:[
  <p><b>المجال البصري:</b> nasal step، وparacentral scotoma، وarcuate، وaltitudinal. الـ defects بتحترم الخط الأفقي. والـ temporal wedge نادر.</p>
  <p><b>الفحص الأساسي لأي حد مشكوك فيه:</b> VA، وRAPD، وفيلد (24-2، و10-2 لو الـ defect قريب من المركز أو المرض متقدم)، وapplanation، وgonioscopy، وفحص عصب موسّع، وتوثيق العصب (صور أو OCT أو HRT)، و<b>CCT</b>.</p>
  <p><b>الـ CCT:</b> المتوسط 535–545 ميكرون. القرنية الرقيقة بتقلل قراءة الضغط، والسميكة بتزوّدها، والرقيقة نفسها عامل خطر مستقل. وعمليات LASIK وPRK وSMILE بتقلل الـ CCT فبتقلل القراءة.</p>
+ <p><b>عوامل الخطر (POAG PPP 2026):</b> الضغط العالي، والسن، والعائلة، والأصول الأفريقية أو اللاتينية، والسكر، وضغط الدم الواطي وضغط الـ perfusion القليل، والـ myopia، والقرنية الرقيقة، و<b>corneal hysteresis</b> قليلة، ونزيف الديسك، وC/D كبير، وPSD عالي في الفيلد. والـ PPP بيأكد إن OCT للـ RNFL والـ ganglion cell layer مع الفيلد بيكمّلوا بعض في المتابعة، وإن تغيير برنامج الفيلد (30 و24 و10 درجة) وحجم الهدف (III وV) بيساعد.</p>
  <p><b>علامات تخليك تدوّر على سبب تاني:</b> شحوب العصب أكتر من الـ cupping، أو فيلد أسوأ من المتوقع، أو defect بيحترم الخط الرأسي، أو تدهور في عين واحدة رغم ضغط متساوي، أو VA أو ألوان قليلة. ساعتها ممكن تحاليل وMRI.</p>`,
  keys:[['الضغط الطبيعي','10–21 mmHg'],['فرق C/D مريب','> 0.2'],['متوسط CCT','535–545 µm'],['الفيلد الأساسي','24-2 (و10-2 للمتقدم)']],
  mcq:[{q:'نسبة مرضى POAG اللي ضغطهم 21 أو أقل في قياس واحد تقريبًا:',o:['5%','ربع','نص','90%'],a:2,src:W('9.1',532)},
@@ -21,10 +29,12 @@ const GLC={id:'glc',t:'Glaucoma',lessons:[
  num:[{q:'فرق C/D بين العينين اللي يعتبر مريب من غير سبب (أكبر من):',a:0.2,tol:0,unit:'',src:W('9.1',532)}],
  match:{title:'وصّل العلامة بمعناها',pairs:[['Drance hemorrhage','مرض نشط'],['Nasal step','Field defect جلوكوما'],['Pallor أكتر من cupping','دوّر على سبب تاني'],['Thin CCT','عامل خطر وقراءة أقل']],src:W('9.1',532)}},
 
-{id:'g-poag2',t:'POAG: العلاج والمتابعة',k:'target iop prostaglandin timolol brimonidine dorzolamide netarsudil slt light trabeculectomy migs',src:[W('9.1 Treatment',540),W('9.1 Meds',542),W('9.1 Follow-up',544)],tool:'iop',
+{id:'g-poag2',t:'POAG: العلاج والمتابعة',k:'target iop prostaglandin timolol brimonidine dorzolamide netarsudil slt light trabeculectomy migs',src:[W('9.1 Treatment',540),W('9.1 Meds',542),W('9.1 Follow-up',544),PG('Highlights',11),PG('Initial therapy',46)],tool:'iop',
  body:`<p><b>نعالج مين؟</b> لو فيه ضرر واضح (rim رقيق أو notching، أو فيلد مميز، أو NFL، أو DDLS أكبر من 5). ونفكر في العلاج حتى من غير ضرر لو الضغط أكبر من 30 أو الفرق بين العينين أكبر من 6 mmHg.</p>
  <p><b>الهدف:</b> تقليل الضغط هو الطريقة الوحيدة المثبتة. خفض <b>30% على الأقل</b> بيدّي أحسن فرصة، وأكتر لو الضرر شديد أو بيتدهور.</p>
- <p><b>البداية:</b> قطرة واحدة أو SLT. تجربة <b>LiGHT</b> بتقول إن الـ SLT كبداية ممكن يقلل التدهور والحاجة لجراحة، وحوالي 70% فضلوا تحت الهدف بالـ SLT لوحده. وممكن يتعاد. والجراحة من الأول لو الضرر متقدم أو التدهور سريع.</p>
+ ${DIFF('<b>الـ target IOP:</b> Wills بيقول خفض <b>30% على الأقل</b> بيدّي أحسن فرصة، وأكتر لو الضرر شديد. أما الـ POAG PPP 2026 فبيقول إن هدف مبدئي معقول هو خفض <b>20–30%</b> من الـ baseline، وبعدين نزوّد أو نقلل حسب الشدة والتطور.')}
+ <p><b>البداية:</b> قطرة واحدة أو SLT. والـ POAG PPP 2026 بيعتبر الـ SLT علاج أول، وكفاءته قريبة من الـ prostaglandins. ولو المرض متقدم، الـ trabeculectomy كبداية ممكن تدّي ضغط أقل وتدهور أقل من الأدوية (CIGTS وMoorfields وTAGS).</p>
+ <p> تجربة <b>LiGHT</b> بتقول إن الـ SLT كبداية ممكن يقلل التدهور والحاجة لجراحة، وحوالي 70% فضلوا تحت الهدف بالـ SLT لوحده. وممكن يتعاد. والجراحة من الأول لو الضرر متقدم أو التدهور سريع.</p>
  <p><b>القطرات وأهم المحاذير:</b></p><ul>
  <li><b>Prostaglandins</b> (latanoprost بالليل): بحذر مع uveitis نشط أو CME أو تاريخ HSV، وممنوعة في الحمل. بتغيّر لون القزحية (خصوصًا العيون العسلي والرمادي) وبتطوّل الرموش.</li>
  <li><b>β-blockers</b> (timolol): نتجنبها مع الربو وCOPD وheart block والـ bradycardia وheart failure غير مستقر والاكتئاب والـ myasthenia.</li>
@@ -39,6 +49,7 @@ const GLC={id:'glc',t:'Glaucoma',lessons:[
  mcq:[{q:'مريض عنده ربو وPOAG جديد. أنسب أول قطرة من دول:',o:['Timolol','Latanoprost','Levobunolol','Carteolol'],a:1,src:W('9.1 Meds',542)},
   {q:'قطرة جلوكوما ممنوعة مع مريض بياخد MAOI:',o:['Latanoprost','Brimonidine','Dorzolamide','Netarsudil'],a:1,src:W('9.1 Meds',542)},
   {q:'حسب Wills، خفض الضغط بنسبة كام بيدّي أحسن فرصة لوقف الضرر؟',o:['10%','20%','30% على الأقل','50% دايمًا'],a:2,src:W('9.1 Treatment',540)},
+  {q:'حسب الـ POAG PPP 2026، هدف خفض الضغط المبدئي المعقول:',o:['10%','20–30% من الـ baseline','50% دايمًا','لحد 10 mmHg'],a:1,src:PG('Highlights',11)},
   {q:'إيه اللي تجربة LiGHT بتقوله؟',o:['القطرة أحسن من الـ SLT دايمًا','الـ SLT كبداية ممكن يقلل التدهور والحاجة للجراحة','الـ SLT ممنوع في OAG','الجراحة لازم تبقى الأول'],a:1,src:W('9.1 Treatment',541)},
   {q:'أنهي عيون أكتر عرضة لتغيير لون القزحية مع الـ prostaglandins؟',o:['الزرقا','البني الغامق','العسلي والرمادي','كلهم بنفس الدرجة'],a:2,src:W('9.1 Meds',542)},
   {q:'مريض مستقر بقطرة. أول خطوة لو الفيلد اتدهور؟',o:['نزوّد قطرة فورًا','نتأكد إنه ملتزم بالقطرة','جراحة','نوقف كل القطرات'],a:1,src:W('9.1 Follow-up',545)}],
@@ -62,7 +73,7 @@ const GLC={id:'glc',t:'Glaucoma',lessons:[
  tf:[['نزيف الديسك أكتر في الـ NTG، وبيدل على تدهور.',true,'',W('9.2',548)],['تعديل عوامل الخطر القلبية ثبت إنه بيحسّن الجلوكوما.',false,'مفيد لصحته عمومًا، بس ما ثبتش إنه بيفيد الجلوكوما.',W('9.2',547)]],
  num:[{q:'تعريف OHT: الضغط أكبر من كام mmHg؟',a:21,tol:0,unit:'mmHg'}]},
 
-{id:'g-aac',t:'Acute angle closure attack',k:'acute angle closure pupillary block mannitol acetazolamide iridotomy topiramate',src:[W('9.4',549),W('9.4 Treatment',554)],
+{id:'g-aac',t:'Acute angle closure attack',k:'acute angle closure pupillary block mannitol acetazolamide iridotomy topiramate',src:[W('9.4',549),W('9.4 Treatment',554),PA('Highlights',11)],
  body:`<p><b>الأعراض:</b> ألم، وزغللة، وهالات ملونة حوالين النور، وصداع أمامي، وغثيان وترجيع.</p>
  <p><b>العلامات:</b> زاوية مقفولة، وضغط عالي فجأة، وmicrocystic corneal edema، وحدقة ثابتة في النص، واحمرار. والعين التانية زاويتها ضيقة في الـ primary.</p>
  <p><b>الآلية الأساسية (pupillary block):</b> العين القصيرة، والعدسة السميكة، والزاوية الضيقة. عوامل الخطر: السن، وأصل شرق آسيوي، والستات، والـ hyperopia، والعائلة. والمحفزات: القطرات الموسعة، وأدوية anticholinergic، والقراية، والضلمة.</p>
@@ -75,7 +86,7 @@ const GLC={id:'glc',t:'Glaucoma',lessons:[
  <li>نقيس بعد ساعة. ولو مفيش استجابة: mannitol وريدي (ممنوع مع heart failure والفشل الكلوي والنزيف في المخ).</li>
  <li>Paracentesis بينزّل الضغط فورًا.</li></ul>
  <p><b>الـ pilocarpine:</b> بقى أقل استخدامًا. وممنوع في الـ pseudophakic block والـ topiramate. وفي الـ topiramate: نوقف الدوا، وatropine، وsteroids، ومن غير PI.</p>
- <p><b>العلاج النهائي:</b> YAG PI بعد ما القرنية تروق (غالبًا 1–5 أيام). و<b>العين التانية</b> لازم PI، لأن احتمال النوبة فيها 40–80% في 5–10 سنين. ولو النوبات اتكررت رغم PI مفتوح، فكّر في plateau iris. وتلت لنص أقارب الدرجة الأولى زاويتهم ضيقة، فلازم يتفحصوا.</p>`,
+ <p><b>العلاج النهائي:</b> الـ PAC PPP بيقول بعد ما الضغط ينزل: LPI أو iridectomy جراحي أو شيل العدسة. وWills بيبدأ بالـ YAG PI بعد ما القرنية تروق (غالبًا 1–5 أيام). و<b>العين التانية</b> لازم PI، لأن احتمال النوبة فيها 40–80% في 5–10 سنين. ولو النوبات اتكررت رغم PI مفتوح، فكّر في plateau iris. وتلت لنص أقارب الدرجة الأولى زاويتهم ضيقة، فلازم يتفحصوا.</p>`,
  keys:[['Acetazolamide','ممنوع في sulfa-induced والـ sickle cell'],['Mannitol','1–2 g/kg وريدي في 45 دقيقة'],['العين التانية من غير PI','40–80% نوبة في 5–10 سنين'],['PI النهائي','لما القرنية تروق، 1–5 أيام']],
  mcq:[{q:'مريضة بدأت topiramate من 10 أيام، وعندها angle closure في العينين وmyopia مفاجئة. الخطوة الصح:',o:['Laser PI في العينين','نوقف الدوا، وcycloplegia، وsteroids','Pilocarpine 2%','Acetazolamide'],a:1,src:W('9.4 Treatment',555)},
   {q:'احتمال النوبة في العين التانية من غير PI:',o:['5–10%','20%','40–80% في 5–10 سنين','100%'],a:2,src:W('9.4',556)},
@@ -90,14 +101,19 @@ const GLC={id:'glc',t:'Glaucoma',lessons:[
    {q:'أول خطوات العلاج؟',o:['YAG PI فورًا والقرنية مورّمة','قطرات الضغط كلها + acetazolamide + compression gonioscopy','Pilocarpine 4% بس','نستنى للصبح'],a:1},
    {q:'بعد ساعة الضغط 24 والقرنية بدأت تروق. الخطة؟',o:['YAG PI للعينين لما القرنية تروق','نوقف كل حاجة','Trabeculectomy فورًا','متابعة بعد 6 شهور'],a:0,why:'الـ PI علاج نهائي للمصابة وبيمنع النوبة في التانية.'}],src:[W('9.4',549)]}]},
 
-{id:'g-cacg',t:'Chronic angle closure وPlateau iris',k:'chronic angle closure pas iridoplasty plateau iris double hump ubm',src:[W('9.5',557),W('9.12',582)],
+{id:'g-cacg',t:'Chronic angle closure وPlateau iris',k:'chronic angle closure pas iridoplasty plateau iris double hump ubm',src:[W('9.5',557),W('9.12',582),PA('Highlights',11),PA('PACS',24),PA('EAGLE',25)],
  body:`<p><b>Chronic angle closure:</b> غالبًا من غير أعراض. فيه PAS عريضة في الزاوية (أو iridotrabecular contact)، ومعاها تغييرات جلوكوما في العصب والفيلد. وهي أشهر في ذوي الأصول الأفريقية، عكس النوبة الحادة.</p>
  <p><b>العلاج:</b> زي POAG، مع كام فرق:</p><ul><li>الـ <b>LT ممنوع</b> لأنه بيزوّد التليف.</li><li>Laser PI لأي pupillary block ولمنع PAS جديدة، بشرط إن القفل مش 360°. وخد بالك من ارتفاع الضغط بعد الليزر.</li><li>Iridoplasty ممكن تأجّل، بس غالبًا مؤقتة.</li><li>بعد كده جراحة (trabeculectomy أو tube) مع شيل الكتاراكت. والـ MIGS عادةً ممنوعة طالما الزاوية مقفولة.</li></ul>
+ <p><b>تصنيف الـ PACD (PAC PPP):</b></p><ul><li><b>PACS:</b> iridotrabecular contact (ITC) 180° أو أكتر، من غير ضغط عالي ولا PAS ولا ضرر عصب.</li><li><b>PAC:</b> ITC 180° أو أكتر مع PAS و/أو ضغط عالي، من غير ضرر عصب.</li><li><b>PACG:</b> زي PAC ومعاه glaucomatous optic neuropathy.</li></ul>
+ <p>الـ PPP بيوصي بـ <b>dark-room dynamic gonioscopy</b>، والـ UBM أدق من الـ AS-OCT في الـ plateau iris. وفي الـ PACS، الـ LPI قلل خطر التطور حوالي 45% في 5 سنين في تجربة سنغافورة، بس خطر التطور من غيره قليل (في تجربة Zhongshan حوالي 4% في 6 سنين)، فممكن نعمل LPI أو نتابع حسب كل مريض.</p>
+ ${DIFF('<b>العلاج الأساسي:</b> Wills بيبدأ بالـ laser PI، وبعدين iridoplasty، والجراحة بعدها مع شيل الكتاراكت. أما الـ PAC PPP فبيعرض تجربة <b>EAGLE</b>: شيل العدسة الشفافة بدري (في PAC بضغط 30 أو أكتر، أو PACG بضغط 21 أو أكتر) ادّى تحكم أحسن في الضغط وجودة حياة أحسن من الـ LPI، وبيقول إن شيل العدسة علاج فعّال في الحالات دي.')}
  <p><b>Plateau iris:</b> الزاوية بتفضل ملامسة <b>رغم PI مفتوح</b>. السبب ciliary body لافف لقدام (بيبان في الـ UBM). وفي الـ indentation gonioscopy بيبان <b>double hump sign</b>.</p>
  <ul><li><b>Configuration:</b> شكل تشريحي، والـ PI بيساعد بس مش بيعالج.</li><li><b>Syndrome:</b> الزاوية بتقفل والضغط بيعلى بعد التوسيع رغم PI مفتوح. العلاج iridoplasty، وبعدها pilocarpine ضعيف كخط تاني، وبعدها شيل العدسة.</li></ul>
  <p>لو لازم نوسّع مريض plateau iris: tropicamide 0.5%، ونحذّره، ونقيس الضغط كل كام ساعة لحد ما الحدقة ترجع.</p>
  <p><b>المتابعة:</b> بعد الـ PI: أسبوع، وشهر، و3 شهور، وبعدها سنويًا. والـ configuration من غير نوبة كل 6 شهور، ونوسّع بحذر كل سنتين تقريبًا عشان نتأكد إن الـ PI كفاية.</p>`,
  mcq:[{q:'أنهي حاجة ممنوعة في الـ chronic angle closure؟',o:['Laser PI','Laser trabeculoplasty','Iridoplasty','Trabeculectomy'],a:1,src:W('9.5',559)},
+  {q:'ITC 270° مع PAS وضغط 26 وعصب سليم. التصنيف حسب الـ PPP:',o:['PACS','PAC','PACG','AACC'],a:1,src:PA('Highlights',11)},
+  {q:'نتيجة تجربة EAGLE:',o:['الـ LPI أحسن من شيل العدسة','شيل العدسة الشفافة بدري ادّى تحكم أحسن في الضغط من الـ LPI','مفيش فرق','الـ SLT أحسن'],a:1,src:PA('EAGLE',25)},
   {q:'Double hump sign في الـ indentation gonioscopy علامة إيه؟',o:['Pupillary block','Plateau iris','Angle recession','PXF'],a:1,src:W('9.12',584)},
   {q:'الضغط علي بعد التوسيع رغم PI مفتوح. التشخيص والعلاج:',o:['Plateau iris syndrome، وiridoplasty','Malignant glaucoma، وatropine','PI مقفول، ونعيده','Pigmentary، وSLT'],a:0,src:W('9.12',585)},
   {q:'أنسب قطرة توسيع لمريض plateau iris:',o:['Atropine 1%','Cyclopentolate 2%','Tropicamide 0.5%','Phenylephrine 10%'],a:2,src:W('9.12',585)}],

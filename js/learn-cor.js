@@ -7,7 +7,6 @@ Object.assign(SRC,{
 });
 LIBKEYS.push('bkp','dep','cep');
 const BK=(s,p)=>({k:'bkp',s,p}),DE=(s,p)=>({k:'dep',s,p}),CE=(s,p)=>({k:'cep',s,p});
-const DIFF=(t)=>`<div style="background:color-mix(in srgb,var(--amber) 14%,transparent);border-radius:12px;padding:10px 12px;margin-top:12px"><b>اختلاف بين المصادر:</b> ${t}</div>`;
 const COR={id:'cor',t:'Cornea',lessons:[
 {id:'c-spk',t:'SPK وRecurrent erosion وUV keratopathy وThygeson',k:'superficial punctate keratopathy recurrent erosion ebmd uv welder thygeson',src:[W('4.1',161),W('4.2',166),W('4.7',183),W('4.8',185)],
  body:`<p><b>SPK:</b> نقط بتصبغ بالفلورسين. لو الألم راح بقطرة البنج، يبقى السبب من الـ epithelium. <b>ممنوع نهائيًا</b> نكتب قطرة بنج للمريض، لأنها بتمنع الالتئام وبتعمل قرح.</p>
