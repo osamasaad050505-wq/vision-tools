@@ -46,9 +46,11 @@ const ic={
   edu:()=>`<circle cx="24" cy="24" r="15" fill="#fff" stroke="#10131a" stroke-width="2.5"/><circle cx="24" cy="24" r="7" fill="#0a5cff"/><circle cx="24" cy="24" r="3" fill="#10131a"/>`,
   cal:()=>`<rect x="6" y="13" width="36" height="22" rx="3" fill="none" stroke="#0a5cff" stroke-width="2.5"/><rect x="10" y="19" width="8" height="6" rx="1" fill="#ffb400"/>`,
   log:()=>`<g fill="#10131a"><rect x="10" y="10" width="28" height="4" rx="1"/><rect x="10" y="20" width="28" height="4" rx="1"/><rect x="10" y="30" width="20" height="4" rx="1"/></g>`,
+  ref:t=>`<rect x="9" y="7" width="30" height="34" rx="3" fill="none" stroke="#c1121f" stroke-width="2.5"/><text x="24" y="30" font-size="${t.length>3?9:12}" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#c1121f">${t}</text>`,
+  kb:()=>`<circle cx="22" cy="22" r="12" fill="none" stroke="#0a5cff" stroke-width="3"/><path d="M31 31l9 9" stroke="#0a5cff" stroke-width="4" stroke-linecap="round"/><text x="22" y="27" font-size="14" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#10131a">?</text>`,
   calc:t=>`<text x="24" y="30" font-size="${t.length>3?10:14}" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#00a05a">${t}</text>`
 };
-const G=[['fav','المفضلة','var(--amber)'],['charts','لوحات النظر','var(--blue)'],['tests','اختبارات','var(--red)'],['cam','الكاميرا','var(--purple)'],['clin','إكلينيكي','#c1121f'],['calc','حاسبات','var(--green)'],['set','ريموت وإعدادات','var(--mute)']];
+const G=[['fav','المفضلة','var(--amber)'],['charts','لوحات النظر','var(--blue)'],['tests','اختبارات','var(--red)'],['cam','الكاميرا','var(--purple)'],['clin','إكلينيكي','#c1121f'],['learn','تعليم ومراجع','#0a5cff'],['calc','حاسبات','var(--green)'],['set','ريموت وإعدادات','var(--mute)']];
 /* [id, group, name, desc, fn, icon] */
 const T=[
  ['va','charts','Distance acuity','لوحة البعيد Sloan و E و C ورمز واحد',el=>vaTool(el),'va'],
@@ -93,7 +95,15 @@ const T=[
  ['cas','clin','TED CAS','Clinical Activity Score',casTool,'cas'],
  ['eug','clin','TED severity','تصنيف EUGOGO',eugTool,'eug'],
  ['prk','clin','Parks 3-step','العضلة الرأسية الضعيفة',parksTool,'prk'],
- ['edu','clin','Patient education','رسومات تشرح للمريض',eduTool,'edu'],
+ ['stq','clin','Strabismus surgery dose','جرعات عمليات الحول (Parks)',strabTool,'ref:mm'],
+ ['ect','clin','Ectasia risk (ERSS + PTA)','خطر الـ ectasia قبل الليزك',ectTool,'ref:PTA'],
+ ['prx','clin','Pediatric glasses (PPP)','إمتى الطفل يلبس نضارة',pedRxTool,'ref:Rx'],
+ ['scz','clin','Schiøtz conversion','تحويل قراءة Schiøtz لـ mmHg',schTool,'ref:Sch'],
+ ['scr','clin','Pediatric screening by age','فحص الأطفال وإمتى نحوّل',scrTool,'ref:Age'],
+ ['ibs','clin','Photoscreener thresholds','حدود أجهزة فحص الأطفال',ibsTool,'ref:IBS'],
+ ['kb','learn','Ask the references','اسأل والإجابة من المراجع',kbTool,'kb'],
+ ['edu','learn','Patient education','رسومات تشرح للمريض',eduTool,'edu'],
+ ['src','learn','References','المراجع ونسخها',srcTool,'ref:Ref'],
  ['vac','calc','VA converter','Snellen ↔ logMAR ↔ decimal',null,'calc:VA'],
  ['vtx','calc','Vertex distance','نظارة ↔ عدسة لاصقة',null,'calc:Vtx'],
  ['trn','calc','Transposition & SE','قلب الوصفة والمكافئ الكروي',null,'calc:±C'],
@@ -143,7 +153,7 @@ function route(){
   const t=T.find(x=>x[0]===id);cur=t;
   if(!t){$('#tv').classList.remove('show');document.title='أدوات النظر';renderHome($('#q').value);return}
   $('#tt').innerHTML=`<span class="en">${t[2]}</span><small>${LANG==='en'&&DESC_EN[t[0]]?DESC_EN[t[0]]:t[3]}</small>`;document.title=t[2];$('#fav').classList.toggle('on',favs.includes(id));$('#sv').hidden=t[1]==='set';
-  const b=$('#body');b.innerHTML='';b.oninput=b.onclick=null;b.scrollTop=0;$('#tv').classList.add('show');
+  const b=$('#body');b.innerHTML='';b.oninput=b.onclick=b.onchange=null;b.scrollTop=0;$('#tv').classList.add('show');
   if(t[4])t[4](b);else calcTool(b,t[0]);
   rBadge();
 }
