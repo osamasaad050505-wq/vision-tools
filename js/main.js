@@ -1,0 +1,170 @@
+'use strict';
+/* ================= REGISTRY ================= */
+const sv=(c,x='')=>`<g fill="#10131a">${c}</g>${x}`;
+const ic={
+  va:()=>`${glAt('E',14,5,20)}${glAt('F',11,28,10)}${glAt('P',27,28,10)}<rect x="10" y="42" width="28" height="2" fill="#0a5cff"/>`,
+  etd:()=>[0,1,2,3].map(i=>`<rect x="${8+i*3}" y="${8+i*9}" width="${32-i*6}" height="${6-i}" fill="#10131a"/>`).join(''),
+  hotv:()=>`${glAt('H',6,16,16)}${glAt('O',26,16,16)}`,
+  kids:()=>`<g transform="translate(4 4) scale(.4)">${opt('P','star',100).replace(/<\/?svg[^>]*>/g,'')}</g>`,
+  near:()=>`<g fill="#10131a"><rect x="8" y="10" width="32" height="5" rx="1"/><rect x="8" y="20" width="26" height="4" rx="1"/><rect x="8" y="28" width="20" height="3" rx="1"/><rect x="8" y="35" width="14" height="2" rx="1"/></g>`,
+  amsler:()=>`<rect width="48" height="48" fill="#000"/><path d="M8 8h32v32H8zM16 8v32M24 8v32M32 8v32M8 16h32M8 24h32M8 32h32" stroke="#fff" fill="none"/><circle cx="24" cy="24" r="2" fill="#fff"/>`,
+  astig:()=>`<g stroke="#10131a" stroke-width="1.5"><path d="M24 6v12M24 30v12M6 24h12M30 24h12M11 11l8 8M29 29l8 8M37 11l-8 8M19 29l-8 8"/></g>`,
+  duo:()=>`<rect width="24" height="48" fill="#d0202a"/><rect x="24" width="24" height="48" fill="#1f9a3c"/><circle cx="12" cy="24" r="6" fill="none" stroke="#000" stroke-width="2.5"/><circle cx="36" cy="24" r="6" fill="none" stroke="#000" stroke-width="2.5"/>`,
+  con:()=>`${glAt('H',4,18,12)}${glAt('S',18,18,12,'#888')}${glAt('Z',32,18,12,'#ccc')}`,
+  col:()=>`<circle cx="16" cy="16" r="5" fill="#9aae5c"/><circle cx="28" cy="14" r="4" fill="#e07b4f"/><circle cx="36" cy="24" r="5" fill="#b3b86a"/><circle cx="22" cy="26" r="5" fill="#d9693c"/><circle cx="14" cy="33" r="4" fill="#86a04f"/><circle cx="28" cy="36" r="5" fill="#e8885a"/>`,
+  d15:()=>[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${24+15*Math.cos(i*.8)}" cy="${24+15*Math.sin(i*.8)}" r="5" fill="hsl(${200-i*30} 45% 55%)"/>`).join(''),
+  w4d:()=>`<rect width="48" height="48" fill="#000"/><circle cx="24" cy="12" r="5" fill="#f22"/><circle cx="12" cy="24" r="5" fill="#0e4"/><circle cx="36" cy="24" r="5" fill="#0e4"/><circle cx="24" cy="36" r="5" fill="#fff"/>`,
+  ste:()=>`<rect width="48" height="48" fill="#000"/>${Array.from({length:40},(_,i)=>`<rect x="${(i*37)%44+2}" y="${(i*23)%44+2}" width="3" height="3" fill="${i%2?'#f00':'#0f0'}"/>`).join('')}`,
+  fld:()=>`<rect width="48" height="48" fill="#808080"/><path d="M20 24h8M24 20v8" stroke="#000" stroke-width="1.5"/>${[[10,12],[36,10],[38,34],[12,36],[30,22]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#fff"/>`).join('')}`,
+  red:()=>`<circle cx="24" cy="24" r="16" fill="#e30000"/>`,
+  pst:()=>`<circle cx="24" cy="24" r="14" fill="none" stroke="#ffb400" stroke-width="3"/><path d="M24 14v10l7 5" stroke="#10131a" stroke-width="2.5" fill="none"/>`,
+  npc:()=>`<path d="M6 24h30" stroke="#10131a" stroke-width="2"/><circle cx="40" cy="24" r="4" fill="#e6261f"/><path d="M6 18l6 6-6 6" stroke="#10131a" stroke-width="2" fill="none"/>`,
+  mem:()=>`<circle cx="24" cy="24" r="16" fill="none" stroke="#10131a" stroke-dasharray="3 3"/><circle cx="24" cy="24" r="3" fill="#10131a"/>`,
+  mot:()=>`<path d="M8 30c8-16 24-16 32 0" stroke="#10131a" stroke-width="1.5" fill="none" stroke-dasharray="3 2"/><circle cx="40" cy="30" r="5" fill="#e6261f"/>`,
+  kid:()=>[0,1,2,3,4,5].map(i=>`<path d="M24 24L40 18A17 17 0 0 1 40 30Z" transform="rotate(${i*60} 24 24)" fill="hsl(${i*60} 85% 55%)"/>`).join(''),
+  mad:()=>`<rect width="48" height="48" fill="#000"/><path d="M4 24h40M24 4v40" stroke="#fff"/><circle cx="24" cy="24" r="3" fill="#fff"/><path d="M30 4v40" stroke="#e6261f" stroke-width="2"/>`,
+  okn:()=>`<path d="M6 0v48M18 0v48M30 0v48M42 0v48" stroke="#10131a" stroke-width="6"/>`,
+  tgt:()=>`<circle cx="24" cy="24" r="14" fill="#e30000"/><path d="M24 14v20M14 24h20" stroke="#fff" stroke-width="2"/>`,
+  rul:()=>`<path d="M6 16h36v16H6z" fill="#ffb400"/><path d="M10 16v6M14 16v4M18 16v6M22 16v4M26 16v6M30 16v4M34 16v6M38 16v4" stroke="#10131a"/>`,
+  pup:()=>[3,5,8].map((r,i)=>`<circle cx="${10+i*13}" cy="24" r="${r}" fill="#10131a"/>`).join(''),
+  rsp:()=>`<g fill="#10131a"><rect x="8" y="12" width="32" height="3"/><rect x="8" y="19" width="28" height="3"/><rect x="8" y="26" width="30" height="3"/></g><circle cx="36" cy="36" r="7" fill="#ffb400"/>`,
+  cam:t=>`<rect x="6" y="14" width="36" height="24" rx="5" fill="#10131a"/><rect x="17" y="10" width="14" height="6" rx="2" fill="#10131a"/><circle cx="24" cy="26" r="7" fill="#fff"/><text x="24" y="29" font-size="7" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#0a5cff">${t}</text>`,
+  rmt:()=>`<rect x="6" y="10" width="20" height="28" rx="3" fill="none" stroke="#10131a" stroke-width="2"/><rect x="30" y="16" width="12" height="22" rx="3" fill="#0a5cff"/><path d="M33 12a7 7 0 0 1 6 0" stroke="#0a5cff" stroke-width="2" fill="none"/>`,
+  btr:()=>`<rect x="15" y="6" width="18" height="36" rx="9" fill="#10131a"/><circle cx="24" cy="16" r="4" fill="#0a5cff"/><rect x="21" y="26" width="6" height="10" rx="3" fill="#fff"/>`,
+  bak:()=>`<path d="M24 8v20M16 20l8 8 8-8" stroke="#10131a" stroke-width="3" fill="none"/><rect x="10" y="34" width="28" height="5" rx="2" fill="#00a05a"/>`,
+  pic:()=>`<g transform="translate(6 6) scale(.36)"><g fill="#10131a">${PICS.fish}</g></g>`,
+  rgc:()=>`<rect width="48" height="48" fill="#000"/><rect x="6" y="14" width="16" height="20" rx="3" fill="#f00"/><rect x="26" y="14" width="16" height="20" rx="3" fill="#0e4"/>`,
+  dst:()=>`<path d="M8 24h32M8 18v12M40 18v12" stroke="#10131a" stroke-width="2.5"/><circle cx="24" cy="12" r="5" fill="#0a5cff"/>`,
+  hed:()=>`<circle cx="24" cy="22" r="12" fill="none" stroke="#10131a" stroke-width="2.5" transform="rotate(15 24 24)"/><path d="M6 40h36" stroke="#0a5cff" stroke-width="2.5"/>`,
+  blk:()=>`<path d="M8 24Q24 10 40 24Q24 38 8 24Z" fill="none" stroke="#10131a" stroke-width="2.5"/><path d="M8 24Q24 32 40 24" stroke="#0a5cff" stroke-width="2.5" fill="none"/>`,
+  g9:()=>[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${7+(i%3)*12}" y="${7+Math.floor(i/3)*12}" width="10" height="10" rx="2" fill="${i===4?'#0a5cff':'#10131a'}"/>`).join(''),
+  tor:()=>`<circle cx="24" cy="24" r="16" fill="none" stroke="#10131a" stroke-width="2"/><path d="M6 24h36" stroke="#00a05a" stroke-width="2"/><path d="M12 36L36 12" stroke="#ffb400" stroke-width="3" stroke-dasharray="5 3"/>`,
+  sch:()=>`<rect width="48" height="48" fill="#000"/><circle cx="24" cy="24" r="8" fill="none" stroke="#0e4" stroke-width="2.5"/><circle cx="24" cy="24" r="16" fill="none" stroke="#0e4" stroke-width="2.5"/><path d="M18 24h12M24 18v12" stroke="#f22" stroke-width="3"/>`,
+  cas:()=>`<text x="24" y="30" font-size="13" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#e6261f">CAS</text>`,
+  eug:()=>`<text x="24" y="30" font-size="10" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#e6261f">EUGO</text>`,
+  prk:()=>`<text x="24" y="30" font-size="13" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#e6261f">3-S</text>`,
+  edu:()=>`<circle cx="24" cy="24" r="15" fill="#fff" stroke="#10131a" stroke-width="2.5"/><circle cx="24" cy="24" r="7" fill="#0a5cff"/><circle cx="24" cy="24" r="3" fill="#10131a"/>`,
+  cal:()=>`<rect x="6" y="13" width="36" height="22" rx="3" fill="none" stroke="#0a5cff" stroke-width="2.5"/><rect x="10" y="19" width="8" height="6" rx="1" fill="#ffb400"/>`,
+  log:()=>`<g fill="#10131a"><rect x="10" y="10" width="28" height="4" rx="1"/><rect x="10" y="20" width="28" height="4" rx="1"/><rect x="10" y="30" width="20" height="4" rx="1"/></g>`,
+  calc:t=>`<text x="24" y="30" font-size="${t.length>3?10:14}" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#00a05a">${t}</text>`
+};
+const G=[['fav','المفضلة','var(--amber)'],['charts','لوحات النظر','var(--blue)'],['tests','اختبارات','var(--red)'],['cam','الكاميرا','var(--purple)'],['clin','إكلينيكي','#c1121f'],['calc','حاسبات','var(--green)'],['set','ريموت وإعدادات','var(--mute)']];
+/* [id, group, name, desc, fn, icon] */
+const T=[
+ ['va','charts','Distance acuity','لوحة البعيد Sloan و E و C ورمز واحد',el=>vaTool(el),'va'],
+ ['etd','charts','ETDRS chart','لوحة logMAR كاملة 5 رموز في السطر',etdrsTool,'etd'],
+ ['hotv','charts','HOTV','لوحة أطفال بأربع حروف',el=>vaTool(el,'H'),'hotv'],
+ ['kids','charts','Kids shapes','أشكال للأطفال الصغيرين',el=>vaTool(el,'P'),'kids'],
+ ['near','charts','Near vision (N)','كارت قراية N-point عربي وإنجليزي',nearTool,'near'],
+ ['pic','charts','Picture chart','صور أطفال (عربية، شجرة، سمكة، شمسية)',el=>vaTool(el,'I'),'pic'],
+ ['nlm','charts','Near logMAR','كارت قراية logMAR و M',nearLogTool,'etd'],
+ ['rsp','charts','Reading speed','سرعة القراية كلمة/دقيقة',readTool,'rsp'],
+ ['duo','charts','Duochrome','أحمر/أخضر لضبط الكورة',duoTool,'duo'],
+ ['con','charts','Contrast','حساسية التباين زي Pelli-Robson',contrastTool,'con'],
+ ['amsler','tests','Amsler grid','شبكة أمسلر مع تعليم التشوهات',amslerTool,'amsler'],
+ ['astig','tests','Astigmatism dial','ساعة الاستجماتيزم',astigTool,'astig'],
+ ['col','tests','Color plates','لوحات نقط لفرز عمى الألوان',colorTool,'col'],
+ ['d15','tests','Color arrangement','ترتيب ألوان بفكرة D-15',d15Tool,'d15'],
+ ['ste','tests','Random-dot stereo','اختبار الرؤية المجسمة',stereoTool,'ste'],
+ ['sch','tests','Schober test','الصليب والدواير بنضارة أحمر/أخضر',schoberTool,'sch'],
+ ['w4d','tests','Worth 4 dot','الرؤية بالعينين',worthTool,'w4d'],
+ ['fld','tests','Central field screen','فحص مبدئي للمجال المركزي',fieldTool,'fld'],
+ ['red','tests','Red desaturation','مقارنة الأحمر بين العينين',redTool,'red'],
+ ['pst','tests','Photostress','زمن الاسترجاع بعد الإبهار',photoTool,'pst'],
+ ['npc','tests','NPC & accommodation','نقطة التقارب ومدى التكيف',npcTool,'npc'],
+ ['mem','tests','Near retinoscopy target','هدف قراية فكرة MEM',memTool,'mem'],
+ ['mot','tests','Saccades & pursuit','أهداف لحركة العين',motionTool,'mot'],
+ ['kid','tests','Kids fixation target','هدف متحرك يشد الطفل',kidsTool,'kid'],
+ ['mad','tests','Maddox tangent scale','مقياس البريزم للـ Maddox rod',maddoxTool,'mad'],
+ ['okn','tests','OKN stripes','خطوط متحركة',oknTool,'okn'],
+ ['tgt','tests','Targets & light','نقطة تثبيت، هدف أحمر، إضاءة',targetTool,'tgt'],
+ ['pup','tests','Pupil gauge','دواير البؤبؤ بالمقاس الحقيقي',pupilTool,'pup'],
+ ['rul','tests','Ruler','مسطرة بالمللي',rulerTool,'rul'],
+ ['dst','cam','Live distance','قياس بُعد المريض بالكاميرا',distTool,'dst'],
+ ['hed','cam','Head posture','ميل ولفّ الراس لايف',headTool,'hed'],
+ ['blk','cam','Blink rate','عدد الرمشات في الدقيقة',blinkTool,'blk'],
+ ['g9','cam','9-gaze photos','لوحة صور الـ 9 اتجاهات',g9Tool,'g9'],
+ ['tor','cam','Toric axis','محاذاة الـ toric بالميزان والصورة',torTool,'tor'],
+ ['cvt','cam','Cover test video','فيديو بطيء وفريم بفريم للحَوَل',coverTool,'cam:CT'],
+ ['pdc','cam','PD from photo','المسافة بين البؤبؤين بكارت',el=>camTool(el,'pd'),'cam:PD'],
+ ['ppc','cam','Pupil size from photo','قطر البؤبؤ من صورة',el=>camTool(el,'pup'),'cam:mm'],
+ ['mrd','cam','MRD1 / MRD2','قياس الجفن (ptosis) من صورة',el=>camTool(el,'mrd'),'cam:MRD'],
+ ['hrc','cam','Hirschberg photo','الحَوَل من انعكاس الفلاش',el=>camTool(el,'hir'),'cam:Δ'],
+ ['cas','clin','TED CAS','Clinical Activity Score',casTool,'cas'],
+ ['eug','clin','TED severity','تصنيف EUGOGO',eugTool,'eug'],
+ ['prk','clin','Parks 3-step','العضلة الرأسية الضعيفة',parksTool,'prk'],
+ ['edu','clin','Patient education','رسومات تشرح للمريض',eduTool,'edu'],
+ ['vac','calc','VA converter','Snellen ↔ logMAR ↔ decimal',null,'calc:VA'],
+ ['vtx','calc','Vertex distance','نظارة ↔ عدسة لاصقة',null,'calc:Vtx'],
+ ['trn','calc','Transposition & SE','قلب الوصفة والمكافئ الكروي',null,'calc:±C'],
+ ['cyl','calc','Crossed cylinders','جمع عدستين بمحاور مختلفة',null,'calc:C+C'],
+ ['pre','calc','Prentice rule','البريزم من الإزاحة',null,'calc:Δ'],
+ ['prr','calc','Prism resultant','محصلة وتقسيم البريزم',null,'calc:ΔR'],
+ ['pdg','calc','Prism ↔ degrees','تحويل البريزم للدرجات',null,'calc:Δ°'],
+ ['hir','calc','Hirschberg','الانحراف من إزاحة الانعكاس',null,'calc:Hir'],
+ ['ker','calc','Keratometry','mm ↔ diopters',null,'calc:K'],
+ ['sia','calc','SIA vector','الاستجماتيزم الجراحي',null,'calc:SIA'],
+ ['iop','calc','IOP / CCT','تصحيح الضغط بسُمك القرنية',null,'calc:IOP'],
+ ['srk','calc','IOL power (SRK)','قوة العدسة المزروعة',null,'calc:IOL'],
+ ['ret','calc','Retinoscopy → Rx','من الريتنوسكوبي للوصفة',null,'calc:Ret'],
+ ['acc','calc','Accommodation','مدى التكيف بالسن',null,'calc:Acc'],
+ ['add','calc','Near add','الإضافة للقراية',null,'calc:Add'],
+ ['aca','calc','AC/A ratio','طريقة الـ gradient',null,'calc:AC/A'],
+ ['lv','calc','Low vision magnification','التكبير لضعاف البصر',null,'calc:LV'],
+ ['vang','calc','Visual angle','الحجم والمسافة ↔ الدرجات',null,'calc:∠'],
+ ['lsz','calc','Letter size','مقاس الحرف لأي إبصار ومسافة',null,'calc:mm'],
+ ['thk','calc','Lens thickness','سُمك الحافة والمركز',null,'calc:t'],
+ ['vog','calc','Vogel base curve','الـ base curve المقترح',null,'calc:BC'],
+ ['dfl','calc','Diopter ↔ focal','القوة والبعد البؤري',null,'calc:D'],
+ ['rmt','set','Remote control','تحكّم في اللوحة من موبايل تاني',remoteTool,'rmt'],
+ ['rgc','set','Red/green calibration','ظبط الألوان على نضارتك',rgcTool,'rgc'],
+ ['btr','set','Bluetooth remote','ريموت بلوتوث أو كيبورد أو دراع',btTool,'btr'],
+ ['bak','set','Backup & restore','نقل الإعدادات والسجل',bakTool,'bak'],
+ ['cal','set','Screen calibration','معايرة الشاشة والمسافات',calTool,'cal'],
+ ['log','set','Results log','سجل النتايج المحفوظة',logTool,'log']
+];
+const icon=t=>{const[k,a]=t[5].split(':');return ic[k](a)};
+
+let favs=ls.get('favs',[]),cur=null,logAs=null;
+function renderHome(q=''){
+  const cal=$('#cal');cal.className=S.cal?'ok':'';
+  cal.innerHTML=S.cal?`<div><b>الشاشة متعايرة</b><span class="en">${S.pxmm.toFixed(2)} px/mm · ${S.dist} m · ${S.near} cm</span></div><a href="#cal">تعديل</a>`:`<div><b>عاير الشاشة الأول</b><span>من غيرها مقاسات اللوحات مش هتبقى مضبوطة</span></div><a href="#cal"><button class="on">معايرة بكارت بنكي</button></a>`;
+  const ql=q.trim().toLowerCase(),sp=ls.get('spec','all'),dsc=t=>LANG==='en'&&DESC_EN[t[0]]?DESC_EN[t[0]]:t[3];
+  const chips=`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px"><span style="color:var(--mute);font-size:14px">${tr('تخصصك:')}</span>${SPEC.map(([k,a,e])=>`<button data-sp="${k}" class="${sp===k?'on':''}" style="min-height:38px;border-radius:99px">${LANG==='en'?e:a}</button>`).join('')}</div>`;
+  const GG=sp!=='all'&&SPT[sp]?[['you',tr('ليك'),'var(--blue)'],...G]:G;
+  $('#groups').innerHTML=chips+(GG.map(([g,n,c])=>{const ts=(g==='you'?SPT[sp].map(f=>T.find(t=>t[0]===f)).filter(Boolean):g==='fav'?favs.map(f=>T.find(t=>t[0]===f)).filter(Boolean):T.filter(t=>t[1]===g)).filter(t=>!ql||(t[2]+' '+t[3]+' '+(DESC_EN[t[0]]||'')).toLowerCase().includes(ql));
+    return ts.length?`<section class="grp"><h2><i style="background:${c}"></i>${tr(n)}</h2><div class="tiles">${ts.map(t=>`<a class="tile" href="#${t[0]}"><svg viewBox="0 0 48 48" aria-hidden="true">${icon(t)}</svg><div><b>${t[2]}</b><span>${dsc(t)}</span></div></a>`).join('')}</div></section>`:''}).join('')||'<p class="note">مفيش نتايج.</p>');
+  $('#groups').querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{ls.set('spec',b.dataset.sp);renderHome($('#q').value)});
+}
+function stop(){CL.forEach(f=>{try{f()}catch(e){}});CL=[];if(rec){try{rec.stop()}catch(e){}rec=null}stopStream();remoteApply=null;rUI=null;acts=null;learnCb=null;keySpy=null;if(ro){ro.disconnect();ro=null}cancelAnimationFrame(raf);TM.forEach(clearTimeout);TM=[];keys=null;snap=null;$('#sheet').classList.remove('show')}
+function route(){
+  stop();const id=location.hash.slice(1),pm=/^pair-([0-9]{4,6})$/.exec(id);
+  if(pm){ls.set('rcode',pm[1]);rJoin('remote',pm[1]).then(()=>{location.hash='rmt'});location.hash='rmt';return}
+  const t=T.find(x=>x[0]===id);cur=t;
+  if(!t){$('#tv').classList.remove('show');document.title='أدوات النظر';renderHome($('#q').value);return}
+  $('#tt').innerHTML=`<span class="en">${t[2]}</span><small>${LANG==='en'&&DESC_EN[t[0]]?DESC_EN[t[0]]:t[3]}</small>`;document.title=t[2];$('#fav').classList.toggle('on',favs.includes(id));$('#sv').hidden=t[1]==='set';
+  const b=$('#body');b.innerHTML='';b.oninput=b.onclick=null;b.scrollTop=0;$('#tv').classList.add('show');
+  if(t[4])t[4](b);else calcTool(b,t[0]);
+  rBadge();
+}
+$('#back').onclick=()=>{location.hash=''};
+$('#fav').onclick=()=>{const id=cur[0];favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];ls.set('favs',favs);$('#fav').classList.toggle('on',favs.includes(id));toast(favs.includes(id)?'اتضافت للمفضلة':'اتشالت من المفضلة')};
+$('#sv').onclick=()=>{if(!snap){toast('مفيش نتيجة لسه في الأداة دي');return}$('#shv').textContent=snap();$('#shn').value='';$('#sheet').classList.add('show')};
+$('#shx').onclick=()=>{logAs=null;$('#sheet').classList.remove('show')};
+document.querySelectorAll('#sheet [data-e]').forEach(b=>b.onclick=()=>{const L=ls.get('log',[]),lc=logAs||cur;logAs=null;L.push({t:Date.now(),id:lc[0],n:lc[2],e:b.dataset.e,v:snap(),o:$('#shn').value.trim()});ls.set('log',L);$('#sheet').classList.remove('show');toast('اتحفظت في السجل')});
+$('#q').oninput=e=>renderHome(e.target.value);
+$('#lng').onclick=()=>{LANG=LANG==='en'?'ar':'en';ls.set('lang',LANG);location.reload()};
+addEventListener('keydown',e=>{const k='k:'+e.key;if(keySpy)keySpy(k);
+  if(learnCb){e.preventDefault();learnCb(k);return}
+  if(e.key==='Escape'&&location.hash){location.hash='';return}
+  const tg=document.activeElement&&document.activeElement.tagName,a=keyMap()[k];
+  if(a&&acts&&acts[a]&&!/^(INPUT|SELECT|TEXTAREA)$/.test(tg)){e.preventDefault();acts[a]();return}
+  if(keys)keys(e)});
+const gpPrev={};function gpLoop(){try{for(const g of (navigator.getGamepads?navigator.getGamepads():[])){if(!g)continue;g.buttons.forEach((b,i)=>{const id=g.index+':'+i,p=b.pressed;if(p&&!gpPrev[id]){const k='g:'+i;if(keySpy)keySpy(k);if(learnCb)learnCb(k);else{const a=keyMap()[k];if(a&&acts&&acts[a])acts[a]()}}gpPrev[id]=p})}}catch(e){}requestAnimationFrame(gpLoop)}
+addEventListener('gamepadconnected',()=>{if(!gpLoop.on){gpLoop.on=1;gpLoop()}toast('دراع اتوصل')});
+addEventListener('hashchange',route);
+$('#eye').innerHTML=[[52,'E'],[34,'FP'],[22,'TOZ'],[14,'LPED'],[9,'PECFD']].map(([h,s])=>`<div style="gap:${h*.6}px">${s.split('').map(c=>opt('L',c,h)).join('')}</div>`).join('')+'<small>6/6 · 20/20 · logMAR 0.0</small>';
+applyLang();
+route();
+{const seen=ls.get('ver',null);if(seen&&seen!==APP_VER){$('#updt').textContent='اتحدّث التطبيق لنسخة '+APP_VER+': '+NOTES;$('#upd').style.display='flex'}ls.set('ver',APP_VER);$('#updx').onclick=()=>$('#upd').style.display='none'}
+if(STANDALONE&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').then(r=>{r.onupdatefound=()=>{const w=r.installing;if(w)w.onstatechange=()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){$('#updt').textContent='فيه نسخة جديدة من التطبيق.';$('#updx').textContent='حدّث';$('#updx').onclick=()=>location.reload();$('#upd').style.display='flex'}}}}).catch(()=>{});
