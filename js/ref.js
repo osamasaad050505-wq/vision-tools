@@ -5,7 +5,7 @@ const SRC={
   parks:{n:'Parks MM. Atlas of Strabismus Surgery (1983)',d:'عن طريق جداول موقع Eyedocs (Strabismus Surgical Planning Tables).'},
   erss:{n:'Randleman JB et al. Am J Ophthalmol 2008;145:813-8',d:'Validation of the Ectasia Risk Score System (Table 1).'},
   pta:{n:'Santhiago MR et al. Am J Ophthalmol 2014;158:87-95',d:'Percent Tissue Altered، ومعاه صفحة EyeWiki: Calculation for LASIK Ablation.'},
-  sch:{n:'Cordero I. Community Eye Health 2014;27(87):57',d:'Understanding and caring for a Schiotz tonometer. الجدول فيه القراءات من 3 لـ 10 بس، والمصدر ما ذكرش اسم الـ calibration.'}
+  sch:{n:'Friedenwald 1955 conversion table — GIMA Schiotz tonometer manual (gimaitaly.com, ref. 31222)',d:'جدول 1955 (Friedenwald, Kronfeld, Ballantine, Trotter)، القراية 0–20 والأوزان 5.5/7.5/10/15 g. القيم من 3 لـ 10 متطابقة مع Cordero I. Community Eye Health 2014;27(87):57.'}
 };
 const srcLine=(...k)=>`<p class="note"><b>المرجع:</b> ${k.map(x=>`<span class="en">${SRC[x].n}</span>`).join(' · ')}. <a href="#src">كل المراجع</a></p>`;
 const tbl=(head,rows,hi)=>`<table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map((r,i)=>`<tr${hi===i?' style="background:color-mix(in srgb,var(--blue) 14%,transparent)"':''}>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
@@ -89,17 +89,21 @@ function pedRxTool(el){
   el.oninput=go;el.onchange=go;go();
 }
 
-/* ---------- Schiotz (scale 3–10 only) ---------- */
-const SCHZ={3:[24.4,35.8,50.6],4:[20.6,30.4,43.4],5:[17.3,25.8,37.2],6:[14.6,21.9,31.8],7:[12.2,18.5,27.2],8:[10.2,15.6,23.1],9:[8.5,13.1,19.6],10:[7.1,10.9,16.5]};
+/* ---------- Schiotz: Friedenwald 1955 table (GIMA manual), scale 0-20 step 0.5, 4 weights ---------- */
+const SCHZ={0:[41.5,59.1,81.7,127.5],0.5:[37.8,54.2,75.1,117.9],1:[34.5,49.8,69.3,109.3],1.5:[31.6,45.8,64.0,101.4],2:[29.0,42.5,59.1,94.3],2.5:[26.6,38.3,54.7,88.0],3:[24.4,35.8,50.6,81.8],3.5:[22.4,33.0,46.9,76.2],4:[20.6,30.4,43.4,71.0],4.5:[18.9,28.0,40.2,66.2],5:[17.3,25.8,37.2,61.8],5.5:[15.9,23.8,34.4,57.6],6:[14.6,21.9,31.8,53.6],6.5:[13.4,20.1,29.4,49.9],7:[12.2,18.5,27.2,46.5],7.5:[11.2,17.0,25.1,43.2],8:[10.2,15.6,23.1,40.2],8.5:[9.4,14.3,21.3,38.1],9:[8.5,13.1,19.6,34.6],9.5:[7.8,12.0,18.0,32.0],10:[7.1,10.9,16.5,29.6],10.5:[6.5,10.0,15.1,27.4],11:[5.9,9.0,13.8,25.3],11.5:[5.3,8.3,12.6,23.3],12:[4.9,7.5,11.5,21.4],12.5:[4.4,6.8,10.5,19.7],13:[4.0,6.2,9.5,18.1],13.5:[null,5.6,8.6,16.5],14:[null,5.0,7.8,15.1],14.5:[null,4.5,7.1,13.7],15:[null,4.0,6.4,12.6],15.5:[null,null,5.8,11.4],16:[null,null,5.2,10.4],16.5:[null,null,4.7,9.4],17:[null,null,4.2,8.5],17.5:[null,null,null,7.7],18:[null,null,null,6.9],18.5:[null,null,null,6.2],19:[null,null,null,5.6],19.5:[null,null,null,4.9],20:[null,null,null,4.5]};
+const SCHW=['5.5','7.5','10','15'];
 function schTool(el){
   const st=ls.get('schz',{w:0,r:5});
-  el.innerHTML=`<div class="pad"><div class="form"><label>الوزن<select id="w"><option value="0">5.5 g</option><option value="1">7.5 g</option><option value="2">10 g</option></select></label><label>قراءة المؤشر (scale)<input id="r" type="number" step="1" inputmode="decimal" value="${st.r}"></label></div><div class="res" id="rs"></div><div id="tb"></div>
-  <p class="note">القراءة الأعلى على المؤشر معناها ضغط أقل. الجدول المتاح فيه القراءات الصحيحة من 3 لـ 10 بس، وأي قراءة تانية مش هتتحسب بالتخمين. لو القراءة أقل من 3، الأدق تزوّد الوزن وتقيس تاني. الجدول بيفترض scleral rigidity طبيعية.</p>${srcLine('sch')}</div>`;
-  $('#w').value=st.w;
-  const go=()=>{const w=+$('#w').value,r=parseFloat($('#r').value);ls.set('schz',{w,r});const row=Number.isInteger(r)?SCHZ[r]:null;
-    $('#rs').innerHTML=row?`<div><span>IOP</span><b>${row[w]} mmHg</b><span>${['5.5','7.5','10'][w]} g · scale ${r}</span></div>`:`<div><span>IOP</span><b style="font-size:20px">مش في الجدول</b><span>القراءات المتاحة 3، 4 … 10</span></div>`;
-    snap=row?()=>`Schiotz ${r} / ${['5.5','7.5','10'][w]} g = ${row[w]} mmHg`:null;
-    $('#tb').innerHTML=tbl(['Scale','5.5 g','7.5 g','10 g'],Object.keys(SCHZ).map(k=>[k,...SCHZ[k]]),row?r-3:-1)};
+  el.innerHTML=`<div class="pad"><div class="form"><label>الوزن<select id="w">${SCHW.map((g,i)=>`<option value="${i}">${g} g</option>`).join('')}</select></label><label>قراءة المؤشر (scale)<input id="r" type="number" step="0.5" min="0" max="20" inputmode="decimal" value="${st.r}"></label></div><div class="res" id="rs"></div><div id="tb"></div>
+  <p class="note">الجدول: Friedenwald 1955 (المعتمد، ومنقول من دليل جهاز GIMA)، القراية من 0 لـ 20 كل نص درجة. القراية الأعلى معناها ضغط أقل. لو القراية أقل من 3، الأدق تزوّد الوزن وتقيس تاني. الخانات الفاضية في الجدول معناها إن الوزن ده مش مناسب للقراية دي. الجدول بيفترض scleral rigidity متوسطة، فالنتيجة ممكن تطلع أقل من الحقيقة في الـ high myopia وبعد جراحات الشبكية أو الـ miotics، وأعلى في الـ high hyperopia. الـ Goldmann أدق.</p>${srcLine('sch')}</div>`;
+  $('#w').value=st.w>3?0:st.w;
+  const keys=Object.keys(SCHZ);
+  const go=()=>{const w=+$('#w').value,r=parseFloat($('#r').value);ls.set('schz',{w,r});
+    const k=keys.find(x=>+x===r),row=k!=null?SCHZ[k]:null,v=row?row[w]:null;
+    $('#rs').innerHTML=v!=null?`<div><span>IOP</span><b>${v} mmHg</b><span>${SCHW[w]} g · scale ${r}</span></div>`
+      :`<div><span>IOP</span><b style="font-size:20px">برة الجدول</b><span>${row?'الوزن ده مالوش قيمة عند القراية دي، جرّب وزن أتقل':'القراية لازم تكون من 0 لـ 20 كل نص درجة'}</span></div>`;
+    snap=v!=null?()=>`Schiotz ${r} / ${SCHW[w]} g = ${v} mmHg (Friedenwald 1955)`:null;
+    $('#tb').innerHTML=tbl(['Scale',...SCHW.map(g=>g+' g')],keys.map(x=>[x,...SCHZ[x].map(y=>y==null?'–':y)]),row?keys.indexOf(k):-1)};
   el.oninput=go;el.onchange=go;go();
 }
 
