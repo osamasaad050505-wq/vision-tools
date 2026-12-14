@@ -45,6 +45,7 @@ const ic={
   prk:()=>`<text x="24" y="30" font-size="13" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#e6261f">3-S</text>`,
   edu:()=>`<circle cx="24" cy="24" r="15" fill="#fff" stroke="#10131a" stroke-width="2.5"/><circle cx="24" cy="24" r="7" fill="#0a5cff"/><circle cx="24" cy="24" r="3" fill="#10131a"/>`,
   cal:()=>`<rect x="6" y="13" width="36" height="22" rx="3" fill="none" stroke="#0a5cff" stroke-width="2.5"/><rect x="10" y="19" width="8" height="6" rx="1" fill="#ffb400"/>`,
+  stg:()=>`<circle cx="24" cy="24" r="13" fill="none" stroke="#10131a" stroke-width="5" stroke-dasharray="5 4"/><circle cx="24" cy="24" r="6" fill="#0a5cff"/>`,
   log:()=>`<g fill="#10131a"><rect x="10" y="10" width="28" height="4" rx="1"/><rect x="10" y="20" width="28" height="4" rx="1"/><rect x="10" y="30" width="20" height="4" rx="1"/></g>`,
   ref:t=>`<rect x="9" y="7" width="30" height="34" rx="3" fill="none" stroke="#c1121f" stroke-width="2.5"/><text x="24" y="30" font-size="${t.length>3?9:12}" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#c1121f">${t}</text>`,
   kb:()=>`<circle cx="22" cy="22" r="12" fill="none" stroke="#0a5cff" stroke-width="3"/><path d="M31 31l9 9" stroke="#0a5cff" stroke-width="4" stroke-linecap="round"/><text x="22" y="27" font-size="14" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#10131a">?</text>`,
@@ -134,7 +135,8 @@ const T=[
  ['btr','set','Bluetooth remote','ريموت بلوتوث أو كيبورد أو دراع',btTool,'btr'],
  ['bak','set','Backup & restore','نقل الإعدادات والسجل',bakTool,'bak'],
  ['cal','set','Screen calibration','معايرة الشاشة والمسافات',calTool,'cal'],
- ['log','set','Results log','سجل النتايج المحفوظة',logTool,'log']
+ ['log','set','Results log','سجل النتايج المحفوظة',logTool,'log'],
+ ['stg','set','Settings & about','اللغة والمظهر ورقم النسخة',stgTool,'stg']
 ];
 const icon=t=>{const[k,a]=t[5].split(':');return ic[k](a)};
 
@@ -177,7 +179,29 @@ const gpPrev={};function gpLoop(){try{for(const g of (navigator.getGamepads?navi
 addEventListener('gamepadconnected',()=>{if(!gpLoop.on){gpLoop.on=1;gpLoop()}toast('دراع اتوصل')});
 addEventListener('hashchange',route);
 $('#eye').innerHTML=[[52,'E'],[34,'FP'],[22,'TOZ'],[14,'LPED'],[9,'PECFD']].map(([h,s])=>`<div style="gap:${h*.6}px">${s.split('').map(c=>opt('L',c,h)).join('')}</div>`).join('')+'<small>6/6 · 20/20 · logMAR 0.0</small>';
+{const v=$('#verl');if(v)v.textContent=APP_VER}
+{const th=ls.get('theme','');if(th)document.documentElement.dataset.theme=th}
 applyLang();
 route();
 {const seen=ls.get('ver',null);if(seen&&seen!==APP_VER){$('#updt').textContent='اتحدّث التطبيق لنسخة '+APP_VER+': '+NOTES;$('#upd').style.display='flex'}ls.set('ver',APP_VER);$('#updx').onclick=()=>$('#upd').style.display='none'}
 if(STANDALONE&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').then(r=>{r.onupdatefound=()=>{const w=r.installing;if(w)w.onstatechange=()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){$('#updt').textContent='فيه نسخة جديدة من التطبيق.';$('#updx').textContent='حدّث';$('#updx').onclick=()=>location.reload();$('#upd').style.display='flex'}}}}).catch(()=>{});
+
+function stgTool(b){
+  const lang=LANG==='en'?'en':'ar',th=ls.get('theme',''),btn=(k,v,on,l)=>`<button data-${k}="${v}" style="${on?'background:var(--blue);color:#fff':''}">${l}</button>`;
+  const links=[['cal','معايرة الشاشة والمسافات'],['rgc','ظبط الأحمر والأخضر'],['btr','ريموت بلوتوث أو كيبورد'],['rmt','تحكّم من موبايل تاني'],['bak','نسخ احتياطي ونقل البيانات'],['log','سجل النتايج']];
+  b.innerHTML=`<div class="pad" style="display:grid;gap:18px;max-width:640px">
+  <section><h3>اللغة</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${btn('lg','ar',lang==='ar','العربية')}${btn('lg','en',lang==='en','English')}</div></section>
+  <section><h3>المظهر</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${btn('th','',!th,'تلقائي')}${btn('th','light',th==='light','فاتح')}${btn('th','dark',th==='dark','غامق')}</div></section>
+  <section><h3>إعدادات تانية</h3><div style="display:grid;gap:6px">${links.map(([id,l])=>`<a href="#${id}" style="padding:10px 12px;border-radius:10px;background:var(--card);color:inherit;text-decoration:none">${l}</a>`).join('')}</div></section>
+  <section><h3>حول التطبيق</h3><p><b>أدوات النظر</b> · نسخة <b dir="ltr">${APP_VER}</b></p><p style="color:var(--mute)">الجديد في النسخة دي: ${NOTES}</p>
+  <p style="color:var(--mute)">المصادر: The Wills Eye Manual، وأدلة AAO Preferred Practice Patterns المجانية، ومذكرة البصريات للنشار. المحتوى معاد صياغته للتعليم، وملفات الـ PDF بتفضل على جهازك بس.</p>
+  <p style="color:var(--mute)">للاستخدام الشخصي والتعليمي، ومش بديل عن كشف عند دكتور عيون.</p></section></div>`;
+  b.onclick=e=>{const l=e.target.closest('[data-lg]'),t=e.target.closest('[data-th]');
+    if(l&&l.dataset.lg!==lang){LANG=l.dataset.lg;ls.set('lang',LANG);location.reload()}
+    if(t){const v=t.dataset.th;ls.set('theme',v);if(v)document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme;stgTool(b)}};
+}
+{const C=window.Capacitor,A=C&&C.isNativePlatform&&C.isNativePlatform()?((C.Plugins&&C.Plugins.App)||(C.registerPlugin&&C.registerPlugin('App'))):null;if(A&&A.addListener){let last=0;A.addListener('backButton',()=>{
+  const sh=document.querySelector('#sheet.show');if(sh){sh.classList.remove('show');return}
+  const bk=document.querySelector('#tv.show #body #bk');if(bk&&bk.offsetParent){bk.click();return}
+  if(location.hash.length>1){location.hash='';return}
+  const n=Date.now();if(n-last<2000){A.exitApp();return}last=n;toast('دوس رجوع تاني للخروج')})}}
