@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات النظر</title>
+<meta name="claude:search" content="A personal pocket toolkit of about fifty vision tests, photo measurements and eye-care calculators, in Arabic. It has screen-calibrated Sloan-letter acuity charts (ETDRS, HOTV, Tumbling E, Landolt C), near cards, Amsler grid, stereo and color arrangement tests, visual field screening, photo, video and live-camera PD, pupil, MRD and Hirschberg measurements, a slow-motion cover test video player, a two-device remote control for the chart, and optics calculators. Clean white clinical look with blue and red accents, like a phone ophthalmology app, with favorites and a local results log.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#0a5cff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#10131a,#e9edf3);--mute:light-dark(#5b6472,#9aa4b2);--card:light-dark(#f2f4f7,#171c24);--line:light-dark(#dde2e9,#2a313c);--blue:#0a5cff;--red:#e6261f;--amber:#ffb400;--green:#00a05a;--purple:#7a3cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic","Figtree",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+.en{font-family:Figtree,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+select,input{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--blue);color:#fff;padding:28px 16px 0;overflow:hidden}
+#top .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end}
+#top h1{font-size:clamp(34px,7vw,52px);font-weight:700}
+#top p{margin:10px 0 22px;opacity:.92;max-width:36ch}
+#eye{background:#fff;border-radius:18px 18px 0 0;padding:18px 10px 8px;display:grid;justify-items:center;gap:8px;direction:ltr}
+#eye div{display:flex}
+#eye small{font:12px Figtree,sans-serif;color:#5b6472}
+@media(max-width:560px){#top .in{grid-template-columns:1fr}#eye{max-width:320px;margin:0 auto;width:100%}}
+</style>
+<header id="top"><div class="in">
+  <div>
+    <h1>أدوات النظر</h1>
+    <p>لوحات بحروف Sloan مضبوطة على مقاس شاشتك، اختبارات، قياسات بالكاميرا، وحاسبات بصريات. بتشتغل من غير نت.</p>
+  </div>
+  <div id="eye" aria-hidden="true"></div>
+</div></header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:16px}
+#cal{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:16px;background:var(--card);border-inline-start:6px solid var(--amber)}
+#cal.ok{border-color:var(--green)}
+#cal b{display:block}#cal span{color:var(--mute);font-size:14px}
+#q{width:100%;margin:16px 0 4px}
+.grp{margin-top:22px}
+.grp h2{font-size:20px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.grp h2 i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.grp h2 small{font-size:14px;color:var(--mute);font-weight:400}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.tile{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;color:inherit;padding:12px;border-radius:14px;background:var(--card);border:1px solid transparent}
+.tile:hover{border-color:var(--blue)}
+.tile svg{width:48px;height:48px;border-radius:10px;background:#fff}
+.tile b{display:block;font-family:Figtree,sans-serif;direction:ltr;text-align:right;font-weight:700}
+.tile span{font-size:14px;color:var(--mute)}
+footer{color:var(--mute);font-size:14px;padding:28px 0 40px}
+footer p{margin:0 0 8px}
+</style>
+<main id="home">
+  <div id="cal"></div>
+  <input id="q" type="search" placeholder="دوّر على أداة…" aria-label="بحث">
+  <div id="groups"></div>
+  <footer>
+    <p>للاستخدام الشخصي والتعليمي. الأدوات دي بتساعد في الفحص المبدئي ومش بديل عن كشف عند دكتور عيون. الشاشات بتختلف في الألوان والسطوع، فنتايج اختبارات الألوان والتباين والمجال تقريبية.</p>
+    <p>حروف اللوحات مرسومة خصيصًا للتطبيق على شبكة 5×5 بنفس مقاييس حروف Sloan القياسية (سُمك الخط = خُمس ارتفاع الحرف).</p>
+  </footer>
+</main>
+
+<style>
+#tv{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:5}
+#tv.show{display:flex}
+#bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}
+#bar h2{font-size:17px;flex:1;font-family:Figtree,"IBM Plex Sans Arabic",sans-serif}
+#bar small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+#bar button{padding:0 12px}
+#fav.on{background:var(--amber);border-color:var(--amber);color:#10131a}
+#body{flex:1;overflow:auto;display:flex;flex-direction:column}
+.chart{flex:1;min-height:240px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;direction:ltr;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px;border-top:1px solid var(--line)}
+.ctl label{display:flex;gap:6px;align-items:center;font-size:14px}
+.lbl{min-width:9em;text-align:center;font-family:Figtree,sans-serif;direction:ltr;line-height:1.2}
+.lbl b{display:block;font-size:20px}.lbl span{font-size:13px;color:var(--mute)}
+.pad{padding:16px;max-width:760px;width:100%;margin:0 auto}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.res{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.res div{background:var(--card);border-radius:14px;padding:12px 14px}
+.res span{font-size:13px;color:var(--mute);display:block}
+.res b{font:800 24px/1.2 Figtree,sans-serif;direction:ltr;display:block;text-align:right}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+p.note.pad{margin:0}
+table{border-collapse:collapse;width:100%;margin-top:18px;font-family:Figtree,sans-serif;direction:ltr}
+td,th{padding:8px;border-bottom:1px solid var(--line);text-align:center}
+th{font-size:13px;color:var(--mute)}
+#sheet{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line);padding:14px 16px 20px;z-index:9;display:none;box-shadow:0 -8px 30px rgb(0 0 0/.15)}
+#sheet.show{display:block}
+#sheet .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#sheet input{width:100%;margin-top:10px}
+#rb{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--card);color:var(--mute);white-space:nowrap}#rb.on{background:var(--green);color:#fff}
+.fb{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer}.fb.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.rprev{display:flex;gap:14px;justify-content:center;align-items:center;min-height:90px;background:#fff;border-radius:16px;padding:14px;direction:ltr}
+.rprev .off{opacity:.2}
+#toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#10131a;color:#fff;padding:10px 16px;border-radius:12px;z-index:10;display:none}
+</style>
+<section id="tv" aria-live="polite">
+  <div id="bar"><button id="back" aria-label="رجوع">→</button><h2 id="tt"></h2><span id="rb" hidden></span><button id="fav" aria-label="مفضلة">★</button><button id="sv" hidden>حفظ</button></div>
+  <div id="body"></div>
+</section>
+<div id="sheet" role="dialog" aria-label="حفظ النتيجة">
+  <b>حفظ النتيجة في السجل</b><div id="shv" class="en" style="color:var(--mute);font-size:14px;text-align:right"></div>
+  <input id="shn" placeholder="ملاحظة (اختياري، بلاش أسماء)">
+  <div class="row"><button data-e="OD">OD يمين</button><button data-e="OS">OS شمال</button><button data-e="OU">OU</button><button data-e="">بدون</button><button id="shx">إلغاء</button></div>
+</div>
+<div id="toast"></div>
+
+<script>
+{
+const SL={
+C:'<path d="M4.949 2A2.5 2.5 0 1 0 4.949 3H3.914A1.5 1.5 0 1 1 3.914 2Z"/>',
+D:'<path d="M0 0H3A2 2 0 0 1 5 2V3A2 2 0 0 1 3 5H0ZM1 1V4H3A1 1 0 0 0 4 3V2A1 1 0 0 0 3 1Z"/>',
+E:'<path d="M0 0H5V1H1V2H4V3H1V4H5V5H0Z"/>',
+F:'<path d="M0 0H5V1H1V2H4V3H1V5H0Z"/>',
+H:'<path d="M0 0H1V2H4V0H5V5H4V3H1V5H0Z"/>',
+K:'<path d="M0 0H1V2.35L3.65 0H5L2.35 2.35L5 5H3.6L1.62 3L1 3.55V5H0Z"/>',
+L:'<path d="M0 0H1V4H5V5H0Z"/>',
+N:'<path d="M0 5V0H1.1L4 3.5V0H5V5H3.9L1 1.5V5Z"/>',
+O:'<path d="M0 2.5A2.5 2.5 0 1 0 5 2.5A2.5 2.5 0 1 0 0 2.5ZM1 2.5A1.5 1.5 0 1 1 4 2.5A1.5 1.5 0 1 1 1 2.5Z"/>',
+P:'<path d="M0 0H3.5A1.5 1.5 0 0 1 3.5 3H1V5H0ZM1 1V2H3.5A.5 .5 0 0 0 3.5 1Z"/>',
+R:'<path d="M0 0H3.5A1.5 1.5 0 0 1 4.1 2.875L5 5H3.9L3.05 3H1V5H0ZM1 1V2H3.5A.5 .5 0 0 0 3.5 1Z"/>',
+S:'<path d="M4.5 1.5A1 1 0 0 0 3.5 .5H1.5A1 1 0 0 0 1.5 2.5H3.5A1 1 0 0 1 3.5 4.5H1.5A1 1 0 0 1 .5 3.5" fill="none" stroke="currentColor" stroke-width="1"/>',
+T:'<path d="M0 0H5V1H3V5H2V1H0Z"/>',
+V:'<path d="M0 0H1.08L2.5 3.55L3.92 0H5L3 5H2Z"/>',
+Z:'<path d="M0 0H5V1L1.56 4H5V5H0V4L3.44 1H0Z"/>'};
+const gl=(ch,col)=>`<g fill="${col}" fill-rule="evenodd" style="color:${col}">${SL[ch]}</g>`;
+const glAt=(ch,x,y,s,col='#10131a')=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 5 5">${gl(ch,col)}</svg>`;
+const $=s=>document.querySelector(s);
+const ls={get(k,d){try{const v=localStorage.getItem('vt_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('vt_'+k,JSON.stringify(v))}catch(e){}}};
+const S={pxmm:ls.get('pxmm',3.78),cal:ls.get('cal',false),dist:ls.get('dist',3),near:ls.get('near',40),mirror:ls.get('mirror',false)};
+const save=()=>{for(const k in S)ls.set(k,S[k])};
+const sg=(x,d=2)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d);
+const r1=(x,d=2)=>(+x).toFixed(d);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RAD=Math.PI/180, arc5=Math.tan(5/60*RAD);
+const SN6=[60,48,38,30,24,19,15,12,9.5,7.5,6,4.8,3.8,3];
+const SN20=[200,160,125,100,80,63,50,40,32,25,20,16,12.5,10];
+const nearest=(a,x)=>a.reduce((p,c)=>Math.abs(c-x)<Math.abs(p-x)?c:p);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const pick=(a,n)=>{const o=[];let g=0;while(o.length<n&&g++<500){const c=rnd(a);if(o[o.length-1]!==c&&(!o.includes(c)||a.length<n))o.push(c)}return o};
+const fit=el=>Math.min(el.clientWidth,el.clientHeight);
+let ro=null,raf=0,keys=null,snap=null,TM=[],ac=null,stream=null,rec=null,pendingImg=null,remoteApply=null,rUI=null;
+const later=(f,ms)=>{const t=setTimeout(f,ms);TM.push(t);return t};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',1800)};
+const beep=(f=880,d=.12)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+const vaLabel=lm=>`6/${nearest(SN6,6*10**lm)} · 20/${nearest(SN20,20*10**lm)}`;
+
+/* ---------- media helpers ---------- */
+const fbtn=(id,label,acc,cap,pri)=>`<label><span class="fb${pri?' pri':''}">${label}</span><input id="${id}" type="file" accept="${acc}"${cap?` capture="${cap}"`:''} hidden></label>`;
+const frameOf=v=>{const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);return c.toDataURL('image/jpeg',.92)};
+const stopStream=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
+async function startLive(v,facing){stopStream();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080}},audio:false});v.removeAttribute('src');v.srcObject=stream;await v.play();return true}catch(e){stopStream();return false}}
+const LIVE_MSG='الكاميرا اللايف مقفولة جوه Claude. استخدم «فيديو» (بيفتح كاميرا الموبايل وتصوّر)، أو افتح النسخة المستقلة من التطبيق.';
+
+/* ---------- remote ---------- */
+const R={room:null,role:'',code:'',peers:0,st:null,shown:null};
+const RT=[['va','لوحة البعيد'],['etd','ETDRS'],['duo','Duochrome'],['con','Contrast'],['astig','Astigmatism'],['amsler','Amsler'],['w4d','Worth 4 dot'],['tgt','Targets'],['kid','هدف أطفال'],['mot','حركة العين'],['okn','OKN'],['mad','Maddox']];
+function rBadge(){const b=$('#rb');b.hidden=!R.room;if(!R.room)return;b.textContent=R.role==='display'?(R.peers?'● ريموت متوصل':'○ مستني الريموت'):(R.peers?'● متوصل بالشاشة':'○ مستني الشاشة');b.className=R.peers?'on':''}
+const rSend=()=>{if(R.room&&R.role==='remote'&&R.st)R.room.emit('va',R.st).catch(()=>{})};
+const rNav=id=>{if(R.room)R.room.emit('nav',{id}).catch(()=>{})};
+async function rLeave(){try{if(R.room)await R.room.leave()}catch(e){}Object.assign(R,{room:null,role:'',peers:0,shown:null});rBadge()}
+async function rJoin(role,code){
+  let base=null;try{base=window.claude&&window.claude.use?await window.claude.use('room'):null}catch(e){}
+  if(!base){toast('الريموت محتاج التطبيق مفتوح من Claude على الجهازين');return false}
+  await rLeave();let room;
+  try{room=await base.join('vt-'+code)}catch(e){toast('مقدرتش أتصل، جرّب تاني');return false}
+  Object.assign(R,{room,role,code,peers:0,shown:null});
+  room.presence({role}).catch(()=>{});
+  room.onPeers(ch=>{R.peers=ch.peers.filter(p=>!p.sameTab&&p.presence&&p.presence.role&&p.presence.role!==role).length;
+    if(role==='remote'&&ch.joined.some(p=>!p.sameTab))rSend();rBadge();if(rUI)rUI()});
+  room.on('nav',m=>{if(R.role!=='display'||m.sameTab)return;const id=m.data&&m.data.id;if(RT.some(r=>r[0]===id)&&location.hash.slice(1)!==id)location.hash=id});
+  room.on('va',m=>{if(R.role!=='display'||m.sameTab)return;const s=cleanVA(m.data);if(!s)return;R.st=s;if(remoteApply)remoteApply(s);else location.hash='va'});
+  room.on('shown',m=>{if(R.role!=='remote'||m.sameTab)return;const d=m.data||{};R.shown={n:Math.max(1,Math.min(5,parseInt(d.n)||1))};if(rUI)rUI()});
+  rBadge();return true}
+
+/* ---------- optotypes ---------- */
+const SLOAN='CDHKNORSVZ'.split(''),HOTV='HOTV'.split(''),DIG='2345679'.split(''),KIDS=['star','tri','moon','cross'],ARL='ب ج د ر س ص ط ع ق ك م ن ه و'.split(' ');
+const SETS={L:SLOAN,H:HOTV,N:DIG,P:KIDS,A:ARL};
+const VAT=['L','H','E','C','P','N','A'],ALLOW=new Set([...SLOAN,...HOTV,...DIG,...KIDS,...ARL]);
+function cleanVA(s){if(!s||typeof s!=='object')return null;const t=VAT.includes(s.t)?s.t:'L';return{t,lm:Math.max(-.3,Math.min(1,Math.round((+s.lm||0)*10)/10)),duo:!!s.duo,single:!!s.single,mirror:!!s.mirror,cur:(Array.isArray(s.cur)?s.cur:[]).slice(0,5).map(x=>Array.isArray(x)?[ALLOW.has(x[0])?x[0]:null,[0,1,2,3].includes(x[1])?x[1]:0]:[null,0])}}
+let mid=0;
+function opt(t,ch,h,dir=0,col='#000'){
+  if(t==='L'||t==='H')return `<svg width="${h}" height="${h}" viewBox="0 0 5 5">${gl(ch,col)}</svg>`;
+  if(t==='E')return `<svg width="${h}" height="${h}" viewBox="0 0 5 5"><path transform="rotate(${dir*90} 2.5 2.5)" fill="${col}" d="M0 0h5v1H1v1h4v1H1v1h4v1H0z"/></svg>`;
+  if(t==='C'){const m='m'+(++mid);return `<svg width="${h}" height="${h}" viewBox="0 0 5 5"><mask id="${m}"><rect width="5" height="5" fill="#fff"/><circle cx="2.5" cy="2.5" r="1.5" fill="#000"/><rect x="2.5" y="2" width="3" height="1" fill="#000" transform="rotate(${dir*90} 2.5 2.5)"/></mask><circle cx="2.5" cy="2.5" r="2.5" fill="${col}" mask="url(#${m})"/></svg>`}
+  if(t==='P'){const s=`fill="none" stroke="${col}" stroke-width="10" stroke-linejoin="round"`;const d={star:`<polygon ${s} points="50,8 61,38 93,38 67,57 77,90 50,70 23,90 33,57 7,38 39,38"/>`,tri:`<polygon ${s} points="50,9 93,88 7,88"/>`,moon:`<path ${s} d="M62 8A42 42 0 1 0 62 92A32 32 0 1 1 62 8Z"/>`,cross:`<path ${s} d="M37 6h26v31h31v26h-31v31h-26v-31h-31v-26h31z"/>`}[ch];return `<svg width="${h}" height="${h}" viewBox="0 0 100 100">${d}</svg>`}
+  if(t==='A')return `<svg width="${h}" height="${h}" viewBox="0 0 100 100"><text x="50" y="80" text-anchor="middle" font-family="'IBM Plex Sans Arabic',sans-serif" font-weight="700" font-size="105" fill="${col}">${ch}</text></svg>`;
+  return `<svg width="${h}" height="${h}" viewBox="0 0 100 100"><text x="50" y="100" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="139" fill="${col}">${ch}</text></svg>`;
+}
+const row=(t,n)=>t==='E'||t==='C'?Array.from({length:n},()=>[null,Math.floor(Math.random()*4)]):pick(SETS[t],n).map(c=>[c,0]);
+const OPTS=[['L','Sloan letters'],['H','HOTV'],['E','Tumbling E'],['C','Landolt C'],['P','أشكال أطفال'],['N','Numbers'],['A','حروف عربي']];
+const optSel=v=>`<select id="ot" aria-label="نوع الرموز">${OPTS.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${n}</option>`).join('')}</select>`;
+const hFor=(lm,dmm)=>dmm*arc5*10**lm*S.pxmm;
+
+/* ================= CHARTS ================= */
+function vaTool(el,preset){
+  let lm=ls.get('valm',0.3),t=preset||ls.get('vat','L'),duo=false,single=false,cur=[],src=null,lastN=0;
+  el.innerHTML=`<div class="chart" id="ch" title="اضغط لتغيير الرموز"></div>
+  <div class="ctl"><button id="up" aria-label="سطر أكبر">▲ أكبر</button><div class="lbl" id="lb"></div><button id="dn" aria-label="سطر أصغر">▼ أصغر</button></div>
+  <div class="ctl">${optSel(t)}<button id="sg">رمز واحد</button><button id="duo">Duochrome</button><button id="mir" class="${S.mirror?'on':''}">مراية</button><button id="nx">تبديل</button></div>
+  ${t==='P'||t==='A'?`<p class="note pad">${t==='P'?'أشكال من تصميم التطبيق، مش رموز LEA ومش متجرّبة إكلينيكيًا.':'لوحة حروف عربي غير معيارية: ارتفاع الحروف العربي مختلف من حرف للتاني، فاستخدمها للتسلية أو لمن لا يقرأ الإنجليزي فقط.'}</p>`:''}`;
+  const ch=$('#ch');
+  const draw=fresh=>{
+    const h=hFor(lm,S.dist*1000),w=ch.clientWidth||300,n=single?1:Math.max(1,Math.min(5,Math.floor(w/(2*h))));
+    if(src)cur=src.slice(0,n);else if(fresh||cur.length!==n)cur=row(t,n);
+    ch.style.gap=h+'px';ch.style.background=duo?'linear-gradient(90deg,#d0202a 50%,#1f9a3c 50%)':'#fff';ch.style.transform=S.mirror?'scaleX(-1)':'';
+    const html=cur.map(([c,d])=>opt(t,c,h,d)).join('');
+    ch.innerHTML=single?`<div style="border:${h/5}px solid #000;padding:${h/5}px;line-height:0">${html}</div>`:html;
+    $('#lb').innerHTML=`<b>${vaLabel(lm)}</b><span>logMAR ${lm.toFixed(1)} · ${S.dist} m · ${(h/S.pxmm).toFixed(1)} mm</span>`;
+    ls.set('valm',lm);if(!preset)ls.set('vat',t);
+    snap=()=>`${vaLabel(lm)} (logMAR ${lm.toFixed(1)}) · ${OPTS.find(o=>o[0]===t)[1]} @ ${S.dist} m`;
+    if(R.room&&R.role==='display'&&(src||n!==lastN)){lastN=n;R.room.emit('shown',{n}).catch(()=>{})}
+  };
+  remoteApply=s=>{lm=s.lm;t=s.t;duo=s.duo;single=s.single;S.mirror=s.mirror;src=s.cur;$('#ot').value=t;$('#sg').classList.toggle('on',single);$('#duo').classList.toggle('on',duo);$('#mir').classList.toggle('on',S.mirror);draw()};
+  $('#up').onclick=()=>{src=null;lm=Math.min(1,+(lm+.1).toFixed(1));draw(1)};
+  $('#dn').onclick=()=>{src=null;lm=Math.max(-.3,+(lm-.1).toFixed(1));draw(1)};
+  $('#nx').onclick=ch.onclick=()=>{src=null;draw(1)};
+  $('#ot').onchange=e=>{t=e.target.value;draw(1)};
+  $('#sg').onclick=e=>{single=!single;e.target.classList.toggle('on',single);draw(1)};
+  $('#duo').onclick=e=>{duo=!duo;e.target.classList.toggle('on',duo);draw()};
+  $('#mir').onclick=e=>{S.mirror=!S.mirror;save();e.target.classList.toggle('on',S.mirror);draw()};
+  keys=e=>{if(e.key==='ArrowUp')$('#up').click();else if(e.key==='ArrowDown')$('#dn').click();else if(e.key===' '){e.preventDefault();draw(1)}};
+  ro=new ResizeObserver(()=>draw());ro.observe(ch);
+  if(R.role==='display'&&R.st)remoteApply(R.st);
+}
+
+function pyramid(el,dmm,lab,note){
+  el.innerHTML=`<div class="ctl">${optSel(ls.get('pyt','L'))}<button id="nx">تبديل</button></div><div id="pc" style="background:#fff;color:#000;flex:1;overflow:auto;padding:16px 8px;direction:ltr"></div>${note?`<p class="note pad">${note}</p>`:''}`;
+  const draw=()=>{const t=$('#ot').value;ls.set('pyt',t);let s='';
+    for(let lm=1;lm>-.35;lm-=.1){lm=+lm.toFixed(1);const h=hFor(lm,dmm);
+      s+=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:${Math.max(h*.8,8)}px"><span style="font:600 11px/1.2 Figtree;color:#0a5cff;width:58px;flex:none;text-align:right">${lab(lm,h)}</span><div style="display:flex;gap:${h}px;flex:none">${row(t,5).map(([c,d])=>opt(t,c,h,d)).join('')}</div></div>`}
+    $('#pc').innerHTML=s};
+  $('#ot').onchange=draw;$('#nx').onclick=draw;draw();
+}
+const etdrsTool=el=>pyramid(el,S.dist*1000,lm=>`${lm.toFixed(1)}<br>${vaLabel(lm).split(' · ')[0]}`,`كل سطر 5 رموز، المسافة بين الرموز = عرض رمز، والمسافة بين السطور على قد السطر اللي تحته. مقاسها على ${S.dist} م، والسطور الكبيرة محتاجة تابلت أو مسافة أقصر.`);
+const nearLogTool=el=>pyramid(el,S.near*10,(lm,h)=>`${lm.toFixed(1)}<br>${(h/S.pxmm/1.454).toFixed(2)}M`,`على بعد ${S.near} سم. M = ارتفاع الحرف بالمللي ÷ 1.454 (1M تقريبًا = N8).`);
+
+const TX={ar:['النيل بيجري من الجنوب للشمال وبيعدي على مدن كتير','الشمس طلعت بدري والناس راحت شغلها','القراءة كل يوم بتريح العقل وبتفتح الخيال','الشاي بالنعناع على البلكونة أحلى حاجة','القطر وصل المحطة في معاده بالظبط'],
+ en:['The river runs north through many quiet towns','Fresh bread smells best early in the morning','A short walk after lunch clears the mind','The train arrived at the station right on time','Reading every day keeps the mind active']};
+const txStyle=(ln,n)=>`dir="${ln==='ar'?'rtl':'ltr'}" style="font-family:${ln==='ar'?"'IBM Plex Sans Arabic'":"'Times New Roman',Times,serif"};font-size:${n*.3528*S.pxmm}px;line-height:1.35"`;
+function nearTool(el){
+  let ln=ls.get('nlang','ar');const NS=[36,24,18,14,12,10,8,6,5];
+  el.innerHTML=`<div class="ctl"><button id="la">${ln==='ar'?'English':'عربي'}</button><span class="lbl"><b>N-point</b><span>على بعد ${S.near} سم</span></span></div><div id="nc" style="background:#fff;color:#000;padding:16px;flex:1"></div>`;
+  const draw=()=>{$('#nc').innerHTML=NS.map((n,i)=>`<div style="display:flex;gap:12px;align-items:baseline;border-bottom:1px solid #eee;padding:6px 0"><span class="en" style="font:600 13px Figtree;color:#0a5cff;flex:none;width:3.2em">N${n}</span><span ${txStyle(ln,n)}>${TX[ln][i%5]}</span></div>`).join('')};
+  $('#la').onclick=e=>{ln=ln==='ar'?'en':'ar';ls.set('nlang',ln);e.target.textContent=ln==='ar'?'English':'عربي';draw()};draw();
+  snap=()=>`Near card @ ${S.near} cm`;
+}
+
+function readTool(el){
+  let ln=ls.get('nlang','ar'),n=ls.get('rsn',10),t0=0,res='';
+  const P={ar:'في الصبح الولد صحي بدري ولبس هدومه ونزل يجيب العيش من الفرن اللي على الناصية ورجع لقى أمه عاملة الفطار وأبوه قاعد بيقرا الجرنال جنب الشباك والشمس داخلة على الترابيزة',
+   en:'Early in the morning the boy woke up and walked to the bakery at the corner to buy bread and when he came back his mother had made breakfast and his father sat reading by the sunny window'};
+  el.innerHTML=`<div class="ctl"><button id="la">${ln==='ar'?'English':'عربي'}</button><label>المقاس <select id="ns">${[24,18,14,12,10,8,6,5].map(x=>`<option${x===n?' selected':''}>${x}</option>`).join('')}</select></label><button id="go" class="on">ابدأ</button></div><div id="rc" class="chart" style="align-items:flex-start;padding:16px;direction:inherit"></div><div class="ctl"><div class="lbl" id="lb"><b>—</b><span>كلمة في الدقيقة</span></div></div><p class="note pad">اقرا بصوت عالي من أول ما يظهر النص، ودوس «خلصت» أول ما تخلص. الطبيعي للبالغين تقريبًا 150–250 كلمة/دقيقة بصوت عالي.</p>`;
+  const words=()=>P[ln].split(/\s+/).length;
+  $('#rc').innerHTML='<p style="color:#888;font:16px system-ui">النص هيظهر لما تدوس ابدأ</p>';
+  $('#la').onclick=e=>{ln=ln==='ar'?'en':'ar';e.target.textContent=ln==='ar'?'English':'عربي'};
+  $('#ns').onchange=e=>{n=+e.target.value;ls.set('rsn',n)};
+  $('#go').onclick=e=>{if(!t0){t0=performance.now();$('#rc').innerHTML=`<p ${txStyle(ln,n)}>${P[ln]}</p>`;e.target.textContent='خلصت'}else{const s=(performance.now()-t0)/1000,w=Math.round(words()/s*60);t0=0;e.target.textContent='ابدأ تاني';$('#rc').innerHTML='';res=`${w} wpm (N${n}, ${s.toFixed(1)} s)`;$('#lb').innerHTML=`<b>${w}</b><span>كلمة/دقيقة · ${s.toFixed(1)} ث · N${n}</span>`;snap=()=>res}};
+}
+
+function duoTool(el){
+  el.innerHTML=`<div class="chart" id="dc" style="background:linear-gradient(90deg,#d0202a 50%,#1f9a3c 50%);flex-direction:column;gap:18px"></div><p class="note pad">الحروف على الأحمر أوضح ← غالبًا نقص في التصحيح السالب. على الأخضر أوضح ← زيادة في السالب. متساويين ← متوازن.</p>`;
+  const draw=()=>{const w=$('#dc').clientWidth/2;$('#dc').innerHTML=[.12,.08,.05].map(f=>`<div style="display:flex;width:100%">${[0,1].map(()=>`<div style="flex:1;display:flex;justify-content:center;gap:${w*f*.5}px">${pick(SLOAN,3).map(c=>opt('L',c,w*f)).join('')}</div>`).join('')}</div>`).join('')};
+  ro=new ResizeObserver(draw);ro.observe($('#dc'));$('#dc').onclick=draw;
+}
+
+function contrastTool(el){
+  let i=0;const N=16;let cur=pick(SLOAN,3);
+  el.innerHTML=`<div class="chart" id="cc"></div><div class="ctl"><button id="up">◀ أعلى</button><div class="lbl" id="lb"></div><button id="dn">أقل ▶</button><button id="nx">تبديل</button></div><p class="note pad">زي Pelli-Robson: كل مجموعة أخف من اللي قبلها بـ 0.15 log. آخر مجموعة بتقرا منها حرفين على الأقل هي النتيجة. ارفع سطوع الشاشة للآخر.</p>`;
+  const draw=()=>{const lcs=i*.15,C=10**-lcs,v=Math.round(255*(1-C)**(1/2.2)),col=`rgb(${v},${v},${v})`,c=$('#cc'),h=Math.min(c.clientWidth/7,c.clientHeight*.6);
+    c.style.gap=h*.5+'px';c.innerHTML=cur.map(x=>opt('L',x,h,0,col)).join('');
+    $('#lb').innerHTML=`<b>logCS ${lcs.toFixed(2)}</b><span>contrast ${(C*100).toFixed(C<.1?1:0)}%</span>`;snap=()=>`logCS ${lcs.toFixed(2)}`};
+  $('#up').onclick=()=>{i=Math.max(0,i-1);cur=pick(SLOAN,3);draw()};$('#dn').onclick=()=>{i=Math.min(N-1,i+1);cur=pick(SLOAN,3);draw()};$('#nx').onclick=()=>{cur=pick(SLOAN,3);draw()};
+  ro=new ResizeObserver(draw);ro.observe($('#cc'));
+}
+
+/* ================= TESTS ================= */
+function amslerTool(el){
+  let inv=true,marks=[];
+  el.innerHTML=`<div class="chart" style="background:#000" id="ac"><canvas id="cv" style="touch-action:none"></canvas></div><div class="ctl"><div class="lbl" id="lb"></div><button id="iv">أبيض/أسود</button><button id="clr">مسح العلامات</button></div><p class="note pad">غطّي عين وبص على النقطة اللي في النص. لو فيه خطوط معوجة أو ناقصة، علّم مكانها بصباعك.</p>`;
+  const cv=$('#cv'),x=cv.getContext('2d');
+  const draw=()=>{
+    const w=fit($('#ac'))-24;if(w<50)return;
+    const cell=Math.min(5,w/S.pxmm/20),px=cell*S.pxmm,size=px*20,dpr=devicePixelRatio||1;
+    cv.width=size*dpr;cv.height=size*dpr;cv.style.width=cv.style.height=size+'px';x.setTransform(dpr,0,0,dpr,0,0);
+    const fg=inv?'#fff':'#000',bg=inv?'#000':'#fff';$('#ac').style.background=bg;
+    x.fillStyle=bg;x.fillRect(0,0,size,size);x.strokeStyle=fg;x.lineWidth=1;x.beginPath();
+    for(let i=0;i<=20;i++){x.moveTo(i*px+.5,0);x.lineTo(i*px+.5,size);x.moveTo(0,i*px+.5);x.lineTo(size,i*px+.5)}x.stroke();
+    x.fillStyle=fg;x.beginPath();x.arc(size/2,size/2,Math.max(3,px*.25),0,7);x.fill();
+    x.fillStyle='#e6261f';marks.forEach(([a,b])=>{x.beginPath();x.arc(a*size,b*size,4,0,7);x.fill()});
+    $('#lb').innerHTML=`<b>${(cell*5.73).toFixed(0)} cm</b><span>مسافة القراية · كل مربع = 1°</span>`;
+    snap=()=>marks.length?`Distortion marked (${marks.length} points)`:'Normal — no distortion marked';
+  };
+  let down=false;const mk=e=>{const r=cv.getBoundingClientRect();marks.push([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]);draw()};
+  cv.onpointerdown=e=>{down=true;mk(e)};cv.onpointermove=e=>{if(down)mk(e)};cv.onpointerup=cv.onpointerleave=()=>down=false;
+  $('#iv').onclick=()=>{inv=!inv;draw()};$('#clr').onclick=()=>{marks=[];draw()};
+  ro=new ResizeObserver(draw);ro.observe($('#ac'));
+}
+
+function astigTool(el){
+  el.innerHTML=`<div class="chart" id="ac"></div><p class="note pad">غطّي عين. لو فيه خطوط شايفها أغمق أو أوضح من الباقي، الرقم اللي جنبها بيدّي فكرة عن محور الاستجماتيزم (المحور ≈ أصغر رقم × 30).</p>`;
+  const draw=()=>{const c=$('#ac'),w=fit(c)-16;let s='';
+    for(let k=0;k<12;k++)s+=`<g transform="rotate(${-k*15} 50 50)"><line x1="14" y1="50" x2="44" y2="50" stroke="#000" stroke-width="1.6"/><line x1="56" y1="50" x2="86" y2="50" stroke="#000" stroke-width="1.6"/></g>`;
+    for(let h=1;h<=12;h++){const a=(h*30-90)*RAD;s+=`<text x="${50+43*Math.cos(a)}" y="${50+43*Math.sin(a)+2.2}" font-size="6" font-family="Figtree" text-anchor="middle">${h}</text>`}
+    c.innerHTML=`<svg width="${w}" height="${w}" viewBox="0 0 100 100">${s}<circle cx="50" cy="50" r="2" fill="#e6261f"/></svg>`};
+  ro=new ResizeObserver(draw);ro.observe($('#ac'));
+}
+
+function colorTool(el){
+  let ans='',score=[0,0];
+  el.innerHTML=`<div class="chart" id="pc"><canvas id="cv"></canvas></div><div class="ctl"><button id="ok">قريتها صح</button><button id="no">مقدرتش</button><button id="sh">الإجابة</button><div class="lbl" id="lb"></div></div><p class="note pad">لوحات نقط بتتولد عشوائي بألوان بيتلخبط فيها ضعف تمييز الأحمر والأخضر. للفرز المبدئي بس، مش بديل عن كتاب Ishihara.</p>`;
+  const F=['#e07b4f','#d9693c','#ef9a6a','#e8885a','#cf6f4a'],B=['#9aae5c','#b3b86a','#86a04f','#c2bd73','#a3a65c'];
+  const lb=()=>{$('#lb').innerHTML=`<b>${score[0]}/${score[0]+score[1]}</b><span>صح</span>`;snap=()=>`Color plates ${score[0]}/${score[0]+score[1]} correct`};
+  const gen=()=>{const cv=$('#cv'),c=$('#pc'),s=fit(c)-16,dpr=devicePixelRatio||1;if(s<60)return;
+    cv.width=cv.height=s*dpr;cv.style.width=cv.style.height=s+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+    ans=String(rnd([2,3,5,6,7,8,12,15,16,29,42,45,57,74,97]));
+    const m=document.createElement('canvas');m.width=m.height=200;const mx=m.getContext('2d');mx.font='bold 120px Arial';mx.textAlign='center';mx.textBaseline='middle';mx.fillText(ans,100,108);const md=mx.getImageData(0,0,200,200).data;
+    const R=s/2,dots=[];let tries=0;
+    while(tries++<9000&&dots.length<1100){const r=s*(.008+Math.random()*.018),a=Math.random()*6.283,d=Math.sqrt(Math.random())*(R-r-2),px=R+d*Math.cos(a),py=R+d*Math.sin(a);
+      if(dots.some(o=>(o[0]-px)**2+(o[1]-py)**2<(o[2]+r+1)**2))continue;dots.push([px,py,r])}
+    x.fillStyle='#fff';x.fillRect(0,0,s,s);
+    dots.forEach(([px,py,r])=>{const ix=Math.floor(px/s*200),iy=Math.floor(py/s*200),inF=md[(iy*200+ix)*4+3]>128;x.fillStyle=rnd(inF?F:B);x.beginPath();x.arc(px,py,r,0,7);x.fill()});lb()};
+  $('#ok').onclick=()=>{score[0]++;gen()};$('#no').onclick=()=>{score[1]++;gen()};$('#sh').onclick=()=>toast('الرقم: '+ans);
+  requestAnimationFrame(gen);
+}
+
+function d15Tool(el){
+  const lab=(L,a,b)=>{let y=(L+16)/116,x=a/500+y,z=y-b/200;const f=t=>t**3>.008856?t**3:(t-16/116)/7.787;x=.95047*f(x);y=f(y);z=1.08883*f(z);const R=x*3.2406-y*1.5372-z*.4986,G=-x*.9689+y*1.8758+z*.0415,B=x*.0557-y*.204+z*1.057,c=v=>Math.round(255*Math.max(0,Math.min(1,v>.0031308?1.055*v**(1/2.4)-.055:12.92*v)));return `rgb(${c(R)},${c(G)},${c(B)})`};
+  const caps=Array.from({length:16},(_,i)=>{const h=(250-i*18.7)*RAD;return{i,h,c:lab(56,24*Math.cos(h),24*Math.sin(h))}});
+  let seq=[0],pool=caps.slice(1).sort(()=>Math.random()-.5).map(c=>c.i);
+  el.innerHTML=`<div class="pad"><p style="margin:0">ابدأ من الغطا الأول (عليه علامة)، واختار كل مرة اللون الأقرب للي قبله لحد ما تخلّص.</p><div id="sq" style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;min-height:52px;padding:8px;border-radius:12px;background:var(--card)"></div><div id="pl" style="display:flex;flex-wrap:wrap;gap:8px"></div><div class="ctl" style="border:0"><button id="rs">من الأول</button></div><div id="out"></div><p class="note">ألوان محسوبة بنفس فكرة D-15 (دايرة ألوان بنفس الفاتح والغامق)، لكنها مش ألوان الاختبار الأصلي، فمتقدرش تحدد منها protan أو deutan أو tritan بدقة.</p></div>`;
+  const capH=(c,k)=>`<button data-k="${k}" aria-label="لون ${c.i}" style="width:44px;height:44px;border-radius:50%;padding:0;background:${c.c};border:${c.i===0?'3px solid var(--ink)':'0'}"></button>`;
+  const draw=()=>{$('#sq').innerHTML=seq.map(i=>capH(caps[i],'s'+i)).join('');$('#pl').innerHTML=pool.map(i=>capH(caps[i],'p'+i)).join('');
+    el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,i=+k.slice(1);if(k[0]==='p'){pool=pool.filter(x=>x!==i);seq.push(i)}else if(i!==0){seq=seq.filter(x=>x!==i);pool.push(i)}draw()});
+    if(!pool.length){let cr=0,tot=0;for(let k=1;k<seq.length;k++){const d=Math.abs(seq[k]-seq[k-1]);tot+=d;if(d>2)cr++}
+      const P=i=>[50+40*Math.cos(caps[i].h),50-40*Math.sin(caps[i].h)];
+      $('#out').innerHTML=`<div class="res"><div><span>major crossings</span><b>${cr}</b></div><div><span>error score</span><b>${tot-15}</b></div></div><svg viewBox="0 0 100 100" style="width:min(100%,320px);display:block;margin:14px auto;background:#fff;border-radius:14px">${caps.map(c=>`<circle cx="${P(c.i)[0]}" cy="${P(c.i)[1]}" r="3.4" fill="${c.c}"/>`).join('')}<polyline fill="none" stroke="#10131a" stroke-width=".8" points="${seq.map(i=>P(i).join(',')).join(' ')}"/></svg><p class="note">الطبيعي: الخط ماشي حوالين الدايرة من غير ما يعدّي في النص. خطوط كتير بتعدي الدايرة في اتجاه واحد معناها ضعف في محور ألوان معين.</p>`;
+      snap=()=>`Arrangement: ${cr} major crossings, score ${tot-15}`}else{$('#out').innerHTML='';snap=null}};
+  $('#rs').onclick=()=>{seq=[0];pool=caps.slice(1).sort(()=>Math.random()-.5).map(c=>c.i);draw()};draw();
+}
+
+function worthTool(el){
+  el.innerHTML=`<div class="chart" id="wc" style="background:#000"></div><p class="note pad">محتاج نضارة أحمر/أخضر (الأحمر على العين اليمين). 4 نقط = طبيعي، 2 = كبت اليمين، 3 = كبت الشمال، 5 = رؤية مزدوجة.</p>`;
+  const draw=()=>{const c=$('#wc'),w=fit(c)*.7;c.innerHTML=`<svg width="${w}" height="${w}" viewBox="0 0 100 100"><circle cx="50" cy="18" r="12" fill="#ff1a1a"/><circle cx="18" cy="50" r="12" fill="#00e040"/><circle cx="82" cy="50" r="12" fill="#00e040"/><circle cx="50" cy="82" r="12" fill="#fff"/></svg>`};
+  ro=new ResizeObserver(draw);ro.observe($('#wc'));
+}
+
+function stereoTool(el){
+  const AS=[1600,800,400,200,100],SH=['circle','square','triangle','cross'],NM={circle:'دايرة',square:'مربع',triangle:'مثلث',cross:'علامة +'};
+  let li=0,ans='',seen=null;
+  el.innerHTML=`<div class="chart" id="sc" style="background:#000"><canvas id="cv" style="image-rendering:pixelated"></canvas></div><div class="ctl">${SH.map(s=>`<button data-s="${s}">${NM[s]}</button>`).join('')}<button data-s="">مش شايف</button></div><div class="ctl"><div class="lbl" id="lb"></div></div><p class="note pad">البس نضارة أحمر/أخضر وامسك الشاشة على بعد ${S.near} سم. هتشوف شكل طالع لبرة من النقط. اختار الشكل. كل إجابة صح بتنزل لمستوى أصعب.</p>`;
+  const gen=()=>{const c=$('#sc'),s=Math.floor(Math.min(fit(c)-16,420));if(s<60)return;const cv=$('#cv');cv.width=cv.height=s;cv.style.width=cv.style.height=s+'px';
+    const x=cv.getContext('2d'),mm=S.near*10*AS[li]/206265,sh=Math.max(1,Math.round(mm*S.pxmm)),real=Math.round(sh/S.pxmm*206265/(S.near*10));
+    ans=rnd(SH);const m=document.createElement('canvas');m.width=m.height=s;const mx=m.getContext('2d');mx.fillStyle='#000';const q=s/2,r=s*.28;mx.beginPath();
+    if(ans==='circle')mx.arc(q,q,r,0,7);else if(ans==='square')mx.rect(q-r*.85,q-r*.85,r*1.7,r*1.7);else if(ans==='triangle'){mx.moveTo(q,q-r);mx.lineTo(q+r,q+r*.8);mx.lineTo(q-r,q+r*.8)}else{const a=r*.35;mx.rect(q-a,q-r,2*a,2*r);mx.rect(q-r,q-a,2*r,2*a)}mx.fill();
+    const md=mx.getImageData(0,0,s,s).data,B=Math.ceil(s/2),rd=new Uint8Array(B*B).map(()=>Math.random()<.5?1:0),L=(X,Y)=>rd[(Y>>1)*B+(X>>1)]||0,id=x.createImageData(s,s);
+    for(let Y=0;Y<s;Y++)for(let X=0;X<s;X++){const o=(Y*s+X)*4,l=L(X,Y),inM=md[o+3]>0,rr=L(Math.min(s-1,X+6+(inM?sh:0)),Y);id.data[o]=l?255:0;id.data[o+1]=rr?255:0;id.data[o+2]=0;id.data[o+3]=255}
+    x.putImageData(id,0,0);$('#lb').innerHTML=`<b>${real}″</b><span>مستوى ${li+1}/${AS.length} · ${S.near} cm${seen?` · أحسن نتيجة ${seen}″`:''}</span>`};
+  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const cur=+$('#lb b').textContent.replace('″','');if(b.dataset.s===ans){seen=cur;toast('صح ✓');if(li<AS.length-1)li++}else{toast('الإجابة: '+NM[ans]);li=Math.max(0,li-1)}snap=seen?()=>`Stereo ≈ ${seen} arcsec @ ${S.near} cm`:null;gen()});
+  requestAnimationFrame(gen);
+}
+
+function fieldTool(el){
+  let d=ls.get('fdist',25),run=false,pts=[],i=0,shown=null,hit=false;
+  el.innerHTML=`<div class="chart" id="fc" style="background:#808080;touch-action:manipulation"><svg id="fs" width="100%" height="100%"></svg></div><div class="ctl"><label>المسافة (سم)<input id="fd" type="number" inputmode="decimal" value="${d}" style="width:5em"></label><button id="go" class="on">ابدأ</button><div class="lbl" id="lb"><b>—</b><span>نقط مش متشافة</span></div></div><p class="note pad">غطّي عين وثبّت نظرك على العلامة اللي في النص طول الوقت. أول ما تلمح نقطة بيضا في أي حتة، المس الشاشة أو دوس مسافة. التابلت بالعرض بيغطي درجات أكتر.</p>`;
+  const fc=$('#fc'),fs=$('#fs');
+  const geom=()=>{const W=fc.clientWidth,H=fc.clientHeight;return{W,H,rx:(W/2-14)/S.pxmm,ry:(H/2-14)/S.pxmm}};
+  const deg=(xm,ym)=>Math.atan(Math.hypot(xm,ym)/(d*10))/RAD;
+  const fix=g=>`<path d="M${g.W/2-8} ${g.H/2}h16M${g.W/2} ${g.H/2-8}v16" stroke="#000" stroke-width="2"/>`;
+  const map=()=>{const g=geom();fs.innerHTML=fix(g)+pts.map(p=>`<circle cx="${g.W/2+p.x*S.pxmm}" cy="${g.H/2+p.y*S.pxmm}" r="7" fill="${p.seen?'#00a05a':'#e6261f'}"/>`).join('');const miss=pts.filter(p=>!p.seen).length;
+    $('#lb').innerHTML=`<b>${miss}/${pts.length}</b><span>مش متشافة · لحد ${deg(g.rx,0).toFixed(0)}° أفقي</span>`;snap=()=>`Field screen: missed ${miss}/${pts.length} (to ${deg(g.rx,0).toFixed(0)}°, ${d} cm)`};
+  const next=()=>{if(!run)return;if(i>=pts.length){run=false;$('#go').textContent='ابدأ تاني';map();return}
+    later(()=>{const g=geom(),p=pts[i],sz=Math.max(2,d*10*Math.tan(.43*RAD)*S.pxmm/2);hit=false;shown=p;fs.innerHTML=fix(g)+`<circle cx="${g.W/2+p.x*S.pxmm}" cy="${g.H/2+p.y*S.pxmm}" r="${sz}" fill="#fff"/>`;
+      later(()=>{fs.innerHTML=fix(g)},200);later(()=>{p.seen=hit;shown=null;i++;next()},1500)},600+Math.random()*700)};
+  const resp=()=>{if(shown)hit=true};
+  fc.onpointerdown=resp;keys=e=>{if(e.key===' '){e.preventDefault();resp()}};
+  $('#go').onclick=()=>{d=+$('#fd').value||25;ls.set('fdist',d);const g=geom();pts=[];for(const f of [.25,.5,.75,1])for(let k=0;k<8;k++){const a=k*45*RAD+(f===.5||f===1?22.5*RAD:0);pts.push({x:Math.cos(a)*g.rx*f,y:Math.sin(a)*g.ry*f,seen:false})}
+    pts.sort(()=>Math.random()-.5);i=0;run=true;$('#go').textContent='جاري…';fs.innerHTML=fix(g);next()};
+  ro=new ResizeObserver(()=>{if(!run){const g=geom();fs.innerHTML=fix(g)}});ro.observe(fc);
+}
+
+function redTool(el){
+  el.innerHTML=`<div class="chart" id="rc" style="gap:6%"></div><div class="ctl"><label>العين الأضعف شايفة الأحمر <input id="rv" type="range" min="0" max="100" value="100"> <b id="rp" class="en">100%</b></label></div><p class="note pad">بص على الدايرة بكل عين لوحدها. لو الأحمر باهت أو مايل للبرتقاني/البني في عين، قدّر هو كام في المية من العين التانية. فرق واضح ممكن يشاور على مشكلة في العصب البصري.</p>`;
+  const draw=()=>{const w=fit($('#rc'))*.55;$('#rc').innerHTML=`<div style="width:${w}px;height:${w}px;border-radius:50%;background:#e30000"></div>`};
+  $('#rv').oninput=e=>{$('#rp').textContent=e.target.value+'%';snap=()=>`Red saturation ${e.target.value}% vs fellow eye`};
+  ro=new ResizeObserver(draw);ro.observe($('#rc'));
+}
+
+function photoTool(el){
+  let st=0,t0=0;const lm=ls.get('valm',0.3);
+  el.innerHTML=`<div class="chart" id="pc" style="flex-direction:column;gap:18px"></div><div class="ctl"><button id="go" class="on">ابدأ</button><div class="lbl" id="lb"><b>—</b><span>زمن الاسترجاع</span></div></div><p class="note pad">1) حدد أحسن سطر بيقراه المريض في لوحة البعيد (آخر سطر محفوظ: ${vaLabel(lm)}). 2) الشاشة هتنوّر أبيض 10 ثواني، قرّبها من العين. 3) بعدها السطر اللي قبله هيظهر وتدوس «قريته» أول ما يقدر يقرا أغلبه. الطبيعي غالبًا أقل من 50–60 ثانية.</p>`;
+  const pc=$('#pc');pc.innerHTML='<p style="color:#888;font:16px system-ui">جاهز</p>';
+  $('#go').onclick=e=>{if(st===0){st=1;let n=10;pc.style.background='#fff';const tick=()=>{pc.innerHTML=`<b style="font:800 64px Figtree;color:#ddd">${n}</b>`;if(n--<=0){st=2;t0=performance.now();const h=hFor(Math.min(1,lm+.1),S.dist*1000);pc.innerHTML=`<div style="display:flex;gap:${h}px">${row('L',Math.max(1,Math.min(5,Math.floor(pc.clientWidth/(2*h))))).map(([c])=>opt('L',c,h)).join('')}</div>`;e.target.textContent='قريته';beep()}else later(tick,1000)};e.target.textContent='…';tick()}
+    else if(st===2){const s=((performance.now()-t0)/1000).toFixed(1);st=0;e.target.textContent='ابدأ تاني';pc.innerHTML='';$('#lb').innerHTML=`<b>${s} s</b><span>زمن الاسترجاع</span>`;snap=()=>`Photostress recovery ${s} s`}};
+}
+
+function npcTool(el){
+  el.innerHTML=`<div class="chart" id="nc" style="flex-direction:column;gap:6px"></div><div class="pad"><div class="form"><label>NPC break (سم)<input id="b" type="number" inputmode="decimal" value="6"></label><label>NPC recovery (سم)<input id="r" type="number" inputmode="decimal" value="8"></label><label>Push-up blur (سم)<input id="p" type="number" inputmode="decimal" value="12"></label><label>السن<input id="a" type="number" inputmode="decimal" value="30"></label></div><div class="res" id="rs"></div><p class="note">قرّب الهدف ببطء ناحية الأنف لحد ما يتشاف اتنين (break)، وبعّد لحد ما يرجع واحد (recovery). للتكيف: لحد ما الحروف تغبّش. الطبيعي للـ NPC أقل من 6–10 سم.</p></div>`;
+  const draw=()=>{const h=hFor(.1,S.near*10);$('#nc').innerHTML=pick(SLOAN,5).map(c=>opt('L',c,h)).join('')};
+  const calc=()=>{const v=k=>+$('#'+k).value||0,amp=v('p')?100/v('p'):0,exp=18.5-.3*v('a');$('#rs').innerHTML=`<div><span>Accommodation amplitude</span><b>${r1(amp)} D</b></div><div><span>المتوقع للسن (Hofstetter)</span><b>${r1(Math.max(0,exp))} D</b></div>`;snap=()=>`NPC ${v('b')}/${v('r')} cm · Amp ${r1(amp)} D (exp ${r1(exp)})`};
+  el.oninput=calc;calc();ro=new ResizeObserver(draw);ro.observe($('#nc'));
+}
+
+function memTool(el){
+  el.innerHTML=`<div class="chart" id="mc"></div><p class="note pad">هدف قراية للريتنوسكوبي الديناميك (فكرة MEM): حط الموبايل جنب الريتنوسكوب على مسافة القراية واطلب من المريض يقرا الكلام اللي حوالين النقطة. الموبايل مفيهوش فتحة، فبص من جنبه بأقرب ما يمكن.</p>`;
+  const W=['ثلج','قمر','باب','شمس','نور','ورد','بحر','كتاب'];
+  const draw=()=>{const c=$('#mc'),w=fit(c)-20,fs=Math.max(10,1.8*S.pxmm);c.innerHTML=`<svg width="${w}" height="${w}" viewBox="0 0 ${w} ${w}">${W.map((x,i)=>{const a=i*45*RAD,r=w*.32;return `<text x="${w/2+r*Math.cos(a)}" y="${w/2+r*Math.sin(a)+fs/3}" font-size="${fs}" text-anchor="middle" font-family="IBM Plex Sans Arabic">${x}</text>`}).join('')}<circle cx="${w/2}" cy="${w/2}" r="${w*.08}" fill="none" stroke="#000" stroke-width="2"/><circle cx="${w/2}" cy="${w/2}" r="3" fill="#000"/></svg>`};
+  ro=new ResizeObserver(draw);ro.observe($('#mc'));
+}
+
+function motionTool(el){
+  let m='pur',sp=ls.get('mosp',1),t=0,last=0,j=0,jt=0;
+  el.innerHTML=`<div class="chart" id="mc"><div id="dot" style="position:absolute;width:22px;height:22px;border-radius:50%;background:#e6261f;left:0;top:0"></div></div><div class="ctl">${[['pur','Pursuit ↔'],['circ','دايرة'],['eight','∞'],['sac','Saccades'],['rnd','عشوائي']].map(([k,n])=>`<button data-m="${k}">${n}</button>`).join('')}<label>السرعة<input id="sp" type="range" min=".2" max="3" step=".1" value="${sp}"></label></div>`;
+  const mc=$('#mc'),dot=$('#dot');let rp=[.5,.5];
+  const btn=()=>el.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{m=b.dataset.m;btn()});btn();
+  $('#sp').oninput=e=>{sp=+e.target.value;ls.set('mosp',sp)};
+  const f=ts=>{const dt=last?(ts-last)/1000:0;last=ts;t+=dt*sp;const W=mc.clientWidth-30,H=mc.clientHeight-30;let x=.5,y=.5;
+    if(m==='pur')x=.5+.5*Math.sin(t*1.5);else if(m==='circ'){x=.5+.4*Math.cos(t*1.5);y=.5+.4*Math.sin(t*1.5)}else if(m==='eight'){x=.5+.45*Math.sin(t*1.2);y=.5+.3*Math.sin(t*2.4)}
+    else{jt+=dt*sp;if(jt>1){jt=0;j++;beep(660,.05);rp=m==='sac'?[j%2?.1:.9,.5]:[.1+.8*Math.random(),.1+.8*Math.random()]}[x,y]=rp}
+    dot.style.transform=`translate(${5+x*W}px,${5+y*H}px)`;raf=requestAnimationFrame(f)};
+  raf=requestAnimationFrame(f);
+}
+
+function kidsTool(el){
+  let a=0,hue=0;
+  el.innerHTML=`<div class="chart" id="kc"><svg id="pw" viewBox="-50 -50 100 100"></svg></div><p class="note pad">هدف متحرك وملوّن يشد انتباه الطفل أثناء الـ cover test أو قياس الحَوَل. المسه عشان يطلع صوت.</p>`;
+  const pw=$('#pw'),kc=$('#kc');
+  const size=()=>{const w=fit(kc)*.6;pw.setAttribute('width',w);pw.setAttribute('height',w)};
+  kc.onclick=()=>beep(500+Math.random()*700,.15);
+  const f=()=>{a+=2;hue=(hue+1)%360;pw.innerHTML=`<g transform="rotate(${a})">${[0,1,2,3,4,5].map(i=>`<path d="M0 0L40 -14A42 42 0 0 1 40 14Z" transform="rotate(${i*60})" fill="hsl(${(hue+i*60)%360} 85% 55%)"/>`).join('')}</g><circle r="9" fill="#fff"/><circle r="4" fill="#10131a"/>`;raf=requestAnimationFrame(f)};
+  ro=new ResizeObserver(size);ro.observe(kc);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)f(),cancelAnimationFrame(raf);else raf=requestAnimationFrame(f);
+}
+
+function maddoxTool(el){
+  let d=ls.get('mdd',1);
+  el.innerHTML=`<div class="chart" id="mc" style="background:#000"></div><div class="ctl"><label>المسافة (م)<input id="md" type="number" inputmode="decimal" step=".25" value="${d}" style="width:5em"></label><span class="note" style="margin:0">1Δ = ${(d*10).toFixed(1)} مم على الشاشة</span></div><p class="note pad">المريض لابس Maddox rod على عين وبيبص على النور اللي في النص بالعينين. الرقم اللي الخط الأحمر بيعدّي عليه هو الانحراف بالبريزم (Δ). التابلت أحسن لأن المقياس بيبقى أعرض.</p>`;
+  const draw=()=>{const c=$('#mc'),W=c.clientWidth,H=c.clientHeight,u=d*10*S.pxmm;let s='';
+    const nx=Math.floor((W/2-10)/u),ny=Math.floor((H/2-10)/u),st=u<22?2:1;
+    for(let i=-nx;i<=nx;i++){const x=W/2+i*u;s+=`<line x1="${x}" x2="${x}" y1="${H/2-(i%5?6:12)}" y2="${H/2+(i%5?6:12)}" stroke="#fff"/>`;if(i&&i%st===0)s+=`<text x="${x}" y="${H/2+28}" fill="#fff" font-size="12" text-anchor="middle" font-family="Figtree">${Math.abs(i)}</text>`}
+    for(let i=-ny;i<=ny;i++){if(!i)continue;const y=H/2+i*u;s+=`<line y1="${y}" y2="${y}" x1="${W/2-(i%5?6:12)}" x2="${W/2+(i%5?6:12)}" stroke="#fff"/>`;if(i%st===0)s+=`<text x="${W/2+18}" y="${y+4}" fill="#fff" font-size="12" font-family="Figtree">${Math.abs(i)}</text>`}
+    c.innerHTML=`<svg width="${W}" height="${H}"><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="#fff" stroke-width=".6"/><line y1="0" y2="${H}" x1="${W/2}" x2="${W/2}" stroke="#fff" stroke-width=".6"/>${s}<circle cx="${W/2}" cy="${H/2}" r="7" fill="#fff"/></svg>`};
+  $('#md').oninput=e=>{d=+e.target.value||1;ls.set('mdd',d);el.querySelector('.ctl .note').textContent=`1Δ = ${(d*10).toFixed(1)} مم على الشاشة`;draw()};
+  ro=new ResizeObserver(draw);ro.observe($('#mc'));
+}
+
+function oknTool(el){
+  let dir=1,sp=ls.get('oknsp',120),sw=ls.get('oknsw',20),pos=0,last=0,ax='x';
+  el.innerHTML=`<div class="chart" id="oc"></div><div class="ctl"><button id="dl">◀</button><button id="dr">▶</button><button id="du">▲</button><button id="dd">▼</button><label>السرعة<input id="sp" type="range" min="20" max="400" value="${sp}"></label><label>العرض<input id="sw" type="range" min="5" max="60" value="${sw}"></label></div>`;
+  const oc=$('#oc'),set=(a,d)=>{ax=a;dir=d};
+  $('#dl').onclick=()=>set('x',-1);$('#dr').onclick=()=>set('x',1);$('#du').onclick=()=>set('y',-1);$('#dd').onclick=()=>set('y',1);
+  $('#sp').oninput=e=>{sp=+e.target.value;ls.set('oknsp',sp)};$('#sw').oninput=e=>{sw=+e.target.value;ls.set('oknsw',sw)};
+  const f=t=>{const dt=last?(t-last)/1000:0;last=t;pos+=dir*sp*dt;oc.style.background=`repeating-linear-gradient(${ax==='x'?90:180}deg,#000 0 ${sw}px,#fff ${sw}px ${2*sw}px)`;oc.style.backgroundPosition=ax==='x'?`${pos}px 0`:`0 ${pos}px`;raf=requestAnimationFrame(f)};
+  raf=requestAnimationFrame(f);
+}
+
+function targetTool(el){
+  const T=[['fix','Fixation +'],['red','Red target'],['dot','Small dot'],['white','White light'],['blue','Blue light']];let t='fix';
+  el.innerHTML=`<div class="chart" id="tc"></div><div class="ctl">${T.map(([k,n])=>`<button data-k="${k}" class="en">${n}</button>`).join('')}</div>`;
+  const draw=()=>{const c=$('#tc'),w=fit(c);c.style.background=t==='blue'?'#0033ff':'#fff';
+    c.innerHTML=t==='fix'?`<svg width="${w*.3}" height="${w*.3}" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="#000" stroke-width="1.2"/></svg>`:t==='red'?`<div style="width:${w*.45}px;height:${w*.45}px;border-radius:50%;background:#e30000"></div>`:t==='dot'?`<div style="width:${3*S.pxmm}px;height:${3*S.pxmm}px;border-radius:50%;background:#000"></div>`:'';
+    el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===t))};
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{t=b.dataset.k;draw()});
+  ro=new ResizeObserver(draw);ro.observe($('#tc'));
+}
+
+function rulerTool(el){
+  el.innerHTML=`<div class="chart" id="rc" style="align-items:flex-start;padding-top:20px"></div><p class="note pad">مسطرة بالمللي مضبوطة على معايرة شاشتك. للـ PD بالكاميرا شوف أداة «PD من صورة».</p>`;
+  const draw=()=>{const w=$('#rc').clientWidth-20,mm=Math.floor(w/S.pxmm);let s='';
+    for(let i=0;i<=mm;i++){const x=10+i*S.pxmm,l=i%10===0?40:i%5===0?28:16;s+=`<line x1="${x}" x2="${x}" y1="0" y2="${l}" stroke="#000"/>`;if(i%10===0)s+=`<text x="${x}" y="58" font-size="14" text-anchor="middle" font-family="Figtree">${i/10}</text>`}
+    $('#rc').innerHTML=`<svg width="${w+20}" height="70">${s}<text x="${w}" y="58" font-size="12" text-anchor="end" font-family="Figtree" fill="#0a5cff">cm</text></svg>`};
+  ro=new ResizeObserver(draw);ro.observe($('#rc'));
+}
+
+function pupilTool(el){
+  el.innerHTML=`<div class="chart" id="gc" style="align-items:flex-start;padding:16px;overflow:auto"></div><p class="note pad">قارن البؤبؤ بالدواير، بالمقاس الحقيقي حسب معايرة شاشتك.</p>`;
+  const draw=()=>{$('#gc').innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:center">${[2,2.5,3,3.5,4,4.5,5,5.5,6,7,8,9].map(m=>`<div style="text-align:center;font:600 13px Figtree"><div style="width:${m*S.pxmm}px;height:${m*S.pxmm}px;border-radius:50%;background:#000;margin:0 auto 6px"></div>${m}</div>`).join('')}</div>`};draw();
+}
+
+/* ================= CAMERA / PHOTO ================= */
+const PH={
+  pd:{p:['حافة الكارت الشمال','حافة الكارت اليمين','بؤبؤ العين اليمين','بؤبؤ العين الشمال'],h:'صوّر وشّك من قدّام (أو صوّر المريض) وكارت بنكي محطوط بالعرض تحت الأنف أو على الجبهة. علّم حافتين الكارت وبعدين نص البؤبؤين.',
+    c:(P,v)=>{const k=85.6/dist(P[0],P[1]),pd=dist(P[2],P[3])*k;return[['PD',r1(pd,1)+' mm'],['Near PD (تقريبي)',r1(pd-3,1)+' mm']]},f:[]},
+  pup:{p:['حافة القزحية الشمال','حافة القزحية اليمين','حافة البؤبؤ الشمال','حافة البؤبؤ اليمين'],h:'صوّر العين قريب ومن غير فلاش. المقياس من قطر القزحية (white-to-white)، متوسطه 11.7 مم وتقدر تغيّره.',
+    c:(P,v)=>{const k=v.hv/dist(P[0],P[1]);return[['Pupil',r1(dist(P[2],P[3])*k,1)+' mm'],['Iris',v.hv+' mm']]},f:[['hv','قطر القزحية (mm)',11.7]]},
+  mrd:{p:['حافة القزحية الشمال','حافة القزحية اليمين','انعكاس النور على القرنية','حافة الجفن العلوي','حافة الجفن السفلي'],h:'صوّر بفلاش أو بكشاف والمريض باصص للكاميرا مباشرة، والراس مستقيمة. علّم حافتين القزحية، الانعكاس، وبعدين حافة الجفن فوق وتحت على نفس الخط الرأسي.',
+    c:(P,v)=>{const k=v.hv/dist(P[0],P[1]),m1=Math.abs(P[2][1]-P[3][1])*k,m2=Math.abs(P[4][1]-P[2][1])*k;return[['MRD1',r1(m1,1)+' mm'],['MRD2',r1(m2,1)+' mm'],['PFH',r1(m1+m2,1)+' mm']]},f:[['hv','قطر القزحية (mm)',11.7]],n:'MRD1 الطبيعي تقريبًا 4–5 مم. لو الانعكاس مستخبي تحت الجفن خالص، MRD1 بيتسجل صفر أو بالسالب ومحتاج قياس يدوي.'},
+  hir:{p:['حافة القزحية الشمال','حافة القزحية اليمين','نص البؤبؤ','انعكاس النور'],h:'صوّر بفلاش والطفل/المريض باصص على الكاميرا. علّم القزحية، نص البؤبؤ، وانعكاس الفلاش في العين اللي فيها الانحراف.',
+    c:(P,v)=>{const k=v.hv/dist(P[0],P[1]),dx=(P[3][0]-P[2][0])*k,dy=(P[3][1]-P[2][1])*k,mm=Math.hypot(dx,dy);return[['إزاحة الانعكاس',r1(mm,1)+' mm'],['أفقي / رأسي',`${r1(Math.abs(dx),1)} / ${r1(Math.abs(dy),1)} mm`],['انحراف تقريبي',Math.round(mm*v.f)+' Δ']]},f:[['hv','قطر القزحية (mm)',11.7],['f','Δ لكل مم',22]],n:'الانعكاس ناحية الودن = Eso، ناحية الأنف = Exo، لتحت = Hyper. خلي بالك إن كاميرا السيلفي ساعات بتقلب الصورة يمين وشمال.'}
+};
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function camTool(el,id){
+  const C=PH[id];let P=[],img=null,z=1,drag=-1;const vals=ls.get('ph_'+id,{});
+  el.innerHTML=`<div class="ctl">${fbtn('cam','صورة','image/*','environment',1)}${fbtn('self','سيلفي','image/*','user')}${fbtn('gal','المعرض','image/*')}${fbtn('vid','فيديو','video/*','environment')}<button id="live">لايف</button></div>
+  <div id="vbox" hidden style="background:#000"><video id="vd" playsinline muted style="display:block;width:100%;max-height:55vh;object-fit:contain"></video><div class="ctl" style="background:var(--bg)"><button id="vb">⏮</button><input id="vs" type="range" min="0" max="1" step=".001" value="0" style="flex:1"><button id="vf">⏭</button><button id="flip" hidden>بدّل الكاميرا</button><button id="grab" class="on">استخدم الفريم ده</button></div></div>
+  <div id="wrap" style="flex:1;min-height:260px;overflow:auto;background:#111;position:relative;touch-action:pan-x pan-y"><div id="stage" style="position:relative;display:inline-block;line-height:0"><img id="im" alt="" style="display:block;max-width:none"><svg id="ov" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"></svg></div><p id="hint" style="color:#aaa;padding:20px;line-height:1.6">${C.h}</p></div>
+  <div class="ctl"><label>تكبير<input id="zm" type="range" min="1" max="6" step=".1" value="1"></label><button id="un">تراجع</button><button id="rs">مسح</button><div class="lbl" id="nx"></div></div>
+  <div class="pad" style="padding-top:0">${C.f.length?`<div class="form">${C.f.map(([k,l,d])=>`<label>${l}<input data-f="${k}" type="number" step="any" inputmode="decimal" value="${vals[k]??d}"></label>`).join('')}</div>`:''}<div class="res" id="rs2"></div><p class="note">${C.n||''} «فيديو» بيفتح كاميرا الموبايل وتقدر تختار أوضح فريم. المقاسات من صورة واحدة تقريبية (زاوية التصوير والبُعد بيأثروا)، فكرّر القياس مرتين تلاتة وخد المتوسط.</p></div>`;
+  const im=$('#im'),ov=$('#ov'),wrap=$('#wrap');
+  const base=()=>img?Math.min(1,(wrap.clientWidth-4)/img.w):1;
+  const lay=()=>{if(!img)return;const s=base()*z;im.style.width=img.w*s+'px';draw()};
+  const draw=()=>{if(!img)return;const s=base()*z,r=Math.max(5,9/1);
+    ov.setAttribute('viewBox',`0 0 ${img.w} ${img.h}`);const u=1/s;
+    ov.innerHTML=P.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${10*u}" fill="none" stroke="#ffb400" stroke-width="${2.5*u}"/><circle cx="${p[0]}" cy="${p[1]}" r="${1.6*u}" fill="#ffb400"/><text x="${p[0]+14*u}" y="${p[1]-10*u}" font-size="${14*u}" fill="#ffb400" font-family="Figtree">${i+1}</text>`).join('')+(P.length>1&&id==='pd'?`<line x1="${P[0][0]}" y1="${P[0][1]}" x2="${P[1][0]}" y2="${P[1][1]}" stroke="#0a5cff" stroke-width="${2*u}"/>`:'');
+    $('#nx').innerHTML=P.length<C.p.length?`<b style="font-size:15px">${P.length+1}. ${C.p[P.length]}</b><span>المس المكان على الصورة</span>`:`<b style="font-size:15px">تمام</b><span>تقدر تسحب أي نقطة تظبطها</span>`;
+    const v={};el.querySelectorAll('[data-f]').forEach(i=>v[i.dataset.f]=parseFloat(i.value)||0);ls.set('ph_'+id,v);
+    if(P.length===C.p.length){const R=C.c(P,v);$('#rs2').innerHTML=R.map(([l,x])=>`<div><span>${l}</span><b>${x}</b></div>`).join('');snap=()=>R.map(([l,x])=>`${l} ${x}`).join(' · ')}else{$('#rs2').innerHTML='';snap=null}};
+  const loadImg=u=>{im.onload=()=>{img={w:im.naturalWidth,h:im.naturalHeight};P=[];z=1;$('#zm').value=1;$('#hint').hidden=true;lay()};im.src=u};
+  const load=e=>{const f=e.target.files[0];if(!f)return;$('#vbox').hidden=true;stopStream();loadImg(URL.createObjectURL(f))};
+  ['cam','self','gal'].forEach(k=>$('#'+k).onchange=load);
+  const vd=$('#vd'),vs=$('#vs');let facing=id==='pd'||id==='mrd'?'user':'environment';
+  $('#vid').onchange=e=>{const f=e.target.files[0];if(!f)return;stopStream();vd.srcObject=null;vd.src=URL.createObjectURL(f);$('#vbox').hidden=false;$('#flip').hidden=true;vd.onloadedmetadata=()=>{vs.max=vd.duration||1;vd.currentTime=.01}};
+  vs.oninput=()=>{vd.currentTime=+vs.value};$('#vb').onclick=()=>{vd.currentTime=Math.max(0,vd.currentTime-1/30);vs.value=vd.currentTime};$('#vf').onclick=()=>{vd.currentTime+=1/30;vs.value=vd.currentTime};
+  $('#live').onclick=async()=>{$('#vbox').hidden=false;if(await startLive(vd,facing))$('#flip').hidden=false;else{$('#vbox').hidden=true;toast(LIVE_MSG);$('#hint').textContent=LIVE_MSG}};
+  $('#flip').onclick=async()=>{facing=facing==='user'?'environment':'user';await startLive(vd,facing)};
+  $('#grab').onclick=()=>{if(!vd.videoWidth)return;loadImg(frameOf(vd));stopStream();$('#vbox').hidden=true};
+  if(pendingImg){loadImg(pendingImg);pendingImg=null}
+  const pt=e=>{const r=im.getBoundingClientRect();return[(e.clientX-r.left)/r.width*img.w,(e.clientY-r.top)/r.height*img.h]};
+  ov.onpointerdown=e=>{if(!img)return;const p=pt(e),s=base()*z,hitR=22/s;drag=P.findIndex(q=>dist(q,p)<hitR);if(drag<0&&P.length<C.p.length){P.push(p);draw()}else if(drag>=0){ov.setPointerCapture(e.pointerId);e.preventDefault()}};
+  ov.onpointermove=e=>{if(drag>=0){P[drag]=pt(e);draw()}};ov.onpointerup=()=>drag=-1;
+  $('#zm').oninput=e=>{z=+e.target.value;lay()};$('#un').onclick=()=>{P.pop();draw()};$('#rs').onclick=()=>{P=[];draw()};
+  el.querySelectorAll('[data-f]').forEach(i=>i.oninput=draw);
+  ro=new ResizeObserver(lay);ro.observe(wrap);draw();
+}
+
+function coverTool(el){
+  let facing='environment',chunks=[];
+  el.innerHTML=`<div class="ctl">${fbtn('vc','صوّر فيديو','video/*','environment',1)}${fbtn('vg','من المعرض','video/*')}<button id="lv">لايف + تسجيل</button><button id="rc" hidden class="on">● سجّل</button><button id="fl" hidden>بدّل الكاميرا</button></div>
+  <div style="background:#000;flex:1;min-height:240px;display:flex;align-items:center;justify-content:center;position:relative"><video id="vd" playsinline muted loop style="max-width:100%;max-height:100%"></video><p id="hint" style="position:absolute;color:#aaa;padding:20px;line-height:1.6;margin:0">صوّر الـ cover-uncover أو alternate cover والمريض باصص على هدف ثابت، وبعدين شغّله بالبطيء أو فريم بفريم.</p></div>
+  <div class="ctl"><button id="pp">▶</button><button id="b1">⏮ فريم</button><button id="f1">فريم ⏭</button>${[.1,.25,.5,1].map(r=>`<button data-r="${r}"${r===.25?' class="on"':''}>${r}×</button>`).join('')}</div>
+  <div class="ctl"><input id="sk" type="range" min="0" max="1" step=".001" value="0" style="flex:1" aria-label="مكان الفيديو"><span id="tm" class="en">0.00 s</span><button id="ms">قيس الفريم (Hirschberg)</button></div>
+  <p class="note pad">ركّز على حركة العين اللي اتشال من عليها الغطا: لو اتحركت لجوه = exo، لبرة = eso، لتحت = hyper. الفيديو مش بيتحفظ ولا بيترفع لأي حتة.</p>`;
+  const vd=$('#vd'),sk=$('#sk'),rate=()=>+(el.querySelector('[data-r].on')||{dataset:{r:.25}}).dataset.r;
+  const show=src=>{stopStream();vd.srcObject=null;vd.src=src;vd.playbackRate=rate();$('#hint').hidden=true;vd.onloadedmetadata=()=>{sk.max=isFinite(vd.duration)?vd.duration:1;vd.currentTime=.01}};
+  const file=e=>{const f=e.target.files[0];if(f)show(URL.createObjectURL(f))};$('#vc').onchange=file;$('#vg').onchange=file;
+  vd.ontimeupdate=()=>{if(!vd.srcObject){sk.value=vd.currentTime;$('#tm').textContent=vd.currentTime.toFixed(2)+' s'}};
+  sk.oninput=()=>{vd.pause();vd.currentTime=+sk.value};
+  $('#pp').onclick=()=>{if(vd.paused){vd.playbackRate=rate();vd.play().catch(()=>{})}else vd.pause()};
+  vd.onplay=()=>$('#pp').textContent='⏸';vd.onpause=()=>$('#pp').textContent='▶';
+  $('#b1').onclick=()=>{vd.pause();vd.currentTime=Math.max(0,vd.currentTime-1/30)};$('#f1').onclick=()=>{vd.pause();vd.currentTime+=1/30};
+  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{el.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b));vd.playbackRate=+b.dataset.r});
+  $('#lv').onclick=async()=>{if(await startLive(vd,facing)){$('#hint').hidden=true;$('#rc').hidden=!window.MediaRecorder;$('#fl').hidden=false}else{toast(LIVE_MSG);$('#hint').textContent=LIVE_MSG}};
+  $('#fl').onclick=()=>startLive(vd,facing=facing==='user'?'environment':'user');
+  $('#rc').onclick=e=>{if(!stream)return;if(!rec){chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=d=>chunks.push(d.data);rec.onstop=()=>{const b=new Blob(chunks,{type:rec.mimeType||'video/webm'});rec=null;e.target.textContent='● سجّل';e.target.hidden=true;$('#fl').hidden=true;show(URL.createObjectURL(b))};rec.start();e.target.textContent='■ وقّف'}else rec.stop()};
+  $('#ms').onclick=()=>{if(!vd.videoWidth){toast('مفيش فيديو لسه');return}vd.pause();pendingImg=frameOf(vd);location.hash='hrc'};
+}
+
+function remoteTool(el){
+  if(!R.st)R.st={t:'L',lm:.3,duo:false,single:false,mirror:false,cur:row('L',5)};
+  const draw=()=>{
+    if(!R.room){const code=ls.get('rcode',String(1000+Math.floor(Math.random()*9000)));
+      el.innerHTML=`<div class="pad"><p style="margin-top:0">افتح التطبيق على جهازين بنفس حسابك على Claude. اكتب نفس الكود على الاتنين، واختار مين الشاشة ومين الريموت.</p><div class="form"><label>كود الاتصال (4 لـ 6 أرقام)<input id="cd" inputmode="numeric" maxlength="6" value="${esc(code)}"></label></div><div class="ctl" style="border:0;justify-content:flex-start;padding:12px 0"><button id="bd" class="on">الجهاز ده شاشة العرض</button><button id="br">الجهاز ده ريموت</button></div><p class="note">الشاشة (تابلت أو لابتوب) بتتحط على المسافة اللي عايرتها، والريموت في إيدك. الريموت بيوريك الحروف اللي ظاهرة قدام المريض عشان تصحح عليها. لازم الجهازين يكونوا فاتحين التطبيق ده في نفس الوقت.</p></div>`;
+      const go=async role=>{const c=$('#cd').value.trim();if(!/^[0-9]{4,6}$/.test(c)){toast('الكود لازم 4 لـ 6 أرقام');return}ls.set('rcode',c);if(await rJoin(role,c)){if(role==='display')location.hash='va';else draw()}};
+      $('#bd').onclick=()=>go('display');$('#br').onclick=()=>go('remote');return}
+    if(R.role==='display'){el.innerHTML=`<div class="pad"><p style="margin-top:0">الجهاز ده شاشة عرض بالكود <b class="en">${esc(R.code)}</b>. ${R.peers?'الريموت متوصل.':'مستني الريموت يدخل بنفس الكود.'}</p><div class="ctl" style="border:0;justify-content:flex-start;padding:0"><button id="op" class="on">افتح اللوحة</button><button id="lv">قطع الاتصال</button></div></div>`;
+      $('#op').onclick=()=>location.hash='va';$('#lv').onclick=async()=>{await rLeave();draw()};return}
+    const s=R.st,n=R.shown?R.shown.n:5;
+    el.innerHTML=`<div class="pad"><p style="margin:0 0 10px;color:var(--mute)">ريموت · كود <b class="en">${esc(R.code)}</b> · ${R.peers?'<span style="color:var(--green)">الشاشة متوصلة</span>':'مستني الشاشة'}</p>
+    <div class="rprev">${s.cur.map(([c,d],i)=>`<span class="${i<n?'':'off'}">${opt(s.t,c,52,d)}</span>`).join('')}</div>
+    <div class="lbl" style="margin:10px auto"><b>${vaLabel(s.lm)}</b><span>logMAR ${s.lm.toFixed(1)} · الشاشة عارضة ${n} رموز</span></div>
+    <div class="ctl" style="border:0"><button id="up">▲ أكبر</button><button id="dn">▼ أصغر</button><button id="nx" class="on">تبديل</button></div>
+    <div class="ctl" style="border:0">${optSel(s.t)}<button id="sg" class="${s.single?'on':''}">رمز واحد</button><button id="du" class="${s.duo?'on':''}">Duochrome</button><button id="mi" class="${s.mirror?'on':''}">مراية</button></div>
+    <h3 style="font-size:16px;margin:16px 0 8px">افتح على الشاشة</h3><div style="display:flex;flex-wrap:wrap;gap:8px">${RT.map(([k,nm])=>`<button data-n="${k}">${nm}</button>`).join('')}</div>
+    <div class="ctl" style="border:0;justify-content:flex-start;padding:16px 0 0"><button id="lv">قطع الاتصال</button></div></div>`;
+    const up=(ch,fresh)=>{Object.assign(s,ch);if(fresh)s.cur=row(s.t,5);rSend();draw()};
+    $('#up').onclick=()=>up({lm:Math.min(1,+(s.lm+.1).toFixed(1))},1);$('#dn').onclick=()=>up({lm:Math.max(-.3,+(s.lm-.1).toFixed(1))},1);$('#nx').onclick=()=>up({},1);
+    $('#ot').onchange=e=>up({t:e.target.value},1);$('#sg').onclick=()=>up({single:!s.single});$('#du').onclick=()=>up({duo:!s.duo});$('#mi').onclick=()=>up({mirror:!s.mirror});
+    el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='va')rSend();rNav(b.dataset.n);toast('اتفتحت على الشاشة')});
+    $('#lv').onclick=async()=>{await rLeave();draw()};
+    keys=e=>{if(e.key==='ArrowUp')$('#up').click();else if(e.key==='ArrowDown')$('#dn').click();else if(e.key===' '){e.preventDefault();$('#nx').click()}};
+  };
+  rUI=draw;draw();
+}
+
+/* ================= SETTINGS ================= */
+function calTool(el){
+  el.innerHTML=`<div class="pad"><p style="margin-top:0">حط كارت بنكي (أو أي كارت بمقاس ID-1) على الشاشة، وحرّك الشريط لحد ما المستطيل الأزرق يبقى قد الكارت بالظبط.</p>
+  <div style="direction:ltr;padding:10px 0"><div id="cr" style="border:3px solid var(--blue);border-radius:10px;background:color-mix(in srgb,var(--blue) 12%,transparent)"></div></div>
+  <div class="ctl" style="border:0;padding:0"><button id="m">−</button><input id="r" type="range" min="2" max="9" step="0.005" style="flex:1" aria-label="حجم الكارت"><button id="p">+</button></div>
+  <div class="form" style="margin-top:18px"><label>مسافة لوحة البعيد (متر)<input id="d" type="number" inputmode="decimal" step="0.5" min="0.5" max="6" value="${S.dist}"></label><label>مسافة القراية (سم)<input id="n" type="number" inputmode="decimal" step="1" value="${S.near}"></label></div>
+  <p class="note">لو بتستخدم مراية، المسافة = من الشاشة للمراية + من المراية للعين، وشغّل وضع «مراية» في اللوحة.</p>
+  <button id="svc" class="on" style="margin-top:8px;width:100%">حفظ</button></div>`;
+  const r=$('#r');r.value=S.pxmm;
+  const draw=()=>{const p=+r.value;$('#cr').style.width=85.6*p+'px';$('#cr').style.height=53.98*p+'px'};
+  r.oninput=draw;$('#m').onclick=()=>{r.value=+r.value-.01;draw()};$('#p').onclick=()=>{r.value=+r.value+.01;draw()};draw();
+  $('#svc').onclick=()=>{S.pxmm=+r.value;S.cal=true;S.dist=+$('#d').value||3;S.near=+$('#n').value||40;save();location.hash=''};
+}
+function logTool(el){
+  let L=ls.get('log',[]),armed=false;
+  const draw=()=>{el.innerHTML=`<div class="pad"><div class="ctl" style="border:0;padding:0;justify-content:flex-start"><button id="cp">نسخ الكل</button><button id="cl">${armed?'متأكد؟ امسح':'مسح السجل'}</button></div>${L.length?`<div style="display:grid;gap:8px;margin-top:14px">${L.slice().reverse().map(e=>`<div style="background:var(--card);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center"><div><b class="en" style="display:block;text-align:right">${esc(e.n)}${e.e?` · ${esc(e.e)}`:''}</b><span class="en" style="display:block;text-align:right">${esc(e.v)}</span>${e.o?`<span style="color:var(--mute);font-size:14px">${esc(e.o)}</span>`:''}<span style="color:var(--mute);font-size:13px;display:block">${new Date(e.t).toLocaleString('ar-EG')}</span></div><button data-t="${e.t}" aria-label="حذف">✕</button></div>`).join('')}</div>`:'<p class="note">لسه مفيش نتايج. افتح أي اختبار ودوس «حفظ» فوق.</p>'}<p class="note">السجل محفوظ على الجهاز ده بس، في المتصفح. لو مسحت بيانات المتصفح هيتمسح.</p></div>`;
+    $('#cp').onclick=async()=>{const t=L.map(e=>`${new Date(e.t).toLocaleString()}\t${e.n}\t${e.e||''}\t${e.v}\t${e.o||''}`).join('\n');try{await navigator.clipboard.writeText(t);toast('اتنسخ')}catch(x){toast('النسخ مش متاح هنا')}};
+    $('#cl').onclick=()=>{if(!armed){armed=true;draw();later(()=>{armed=false;draw()},3000)}else{L=[];ls.set('log',L);armed=false;draw()}};
+    el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{L=L.filter(e=>e.t!==+b.dataset.t);ls.set('log',L);draw()})};
+  draw();
+}
+
+/* ================= CALCULATORS ================= */
+const pv=(S0,C,A)=>{const a=2*A*RAD;return[S0+C/2,-C/2*Math.cos(a),-C/2*Math.sin(a)]};
+const fromPv=(M,J0,J45)=>{const C=-2*Math.hypot(J0,J45),S0=M-C/2;let ax=Math.round(Math.atan2(J45,J0)/RAD/2);if(C!==0&&ax<=0)ax+=180;return[S0,C,ax||180]};
+const CALC={
+  vac:{f:[['num','البسط (6 أو 20 أو 1)',6],['den','المقام',12]],c:v=>{const lm=Math.log10(v.den/v.num);return[['logMAR',r1(lm)],['Decimal',r1(v.num/v.den)],['Snellen (m)','6/'+r1(6*v.den/v.num,1)],['Snellen (ft)','20/'+Math.round(20*v.den/v.num)],['ETDRS letters',Math.round(85-50*lm)]]},
+    x:()=>`<table><tr><th>logMAR</th><th>6/</th><th>20/</th><th>Dec</th><th>ETDRS</th></tr>${[1,.9,.8,.7,.6,.5,.4,.3,.2,.1,0,-.1,-.2,-.3].map((l,i)=>`<tr><td>${l.toFixed(1)}</td><td>${SN6[i]}</td><td>${SN20[i]}</td><td>${(10**-l).toFixed(2)}</td><td>${Math.round(85-50*l)}</td></tr>`).join('')}</table>`},
+  vtx:{f:[['s','Sphere (D)',-6],['cy','Cylinder (D)',-1.5],['ax','Axis (°)',180],['d','Vertex (mm)',12],['dir','الاتجاه',0,[[0,'نظارة ← عدسة لاصقة'],[1,'عدسة لاصقة ← نظارة']]]],
+    c:v=>{const d=v.d/1000,k=F=>+v.dir?F/(1+d*F):F/(1-d*F),a=k(v.s),b=k(v.s+v.cy),q=x=>Math.round(x*4)/4;return[['Sphere',sg(a)],['Cylinder',sg(b-a)],['Axis',v.ax+'°'],['لأقرب 0.25',`${sg(q(a))} / ${sg(q(b-a))} × ${v.ax}`]]},n:'الفرق بيبان من ±4.00 D وطالع.'},
+  trn:{f:[['s','Sphere (D)',-2],['cy','Cylinder (D)',-1],['ax','Axis (°)',90]],c:v=>{const ax=v.ax>90?v.ax-90:v.ax+90;return[['Transposed',`${sg(v.s+v.cy)} / ${sg(-v.cy)} × ${ax}`],['Spherical equivalent',sg(v.s+v.cy/2)],['Meridian '+v.ax+'°',sg(v.s)],['Meridian '+ax+'°',sg(v.s+v.cy)]]}},
+  cyl:{f:[['s1','Lens 1 sphere',-1],['c1','Lens 1 cyl',-1],['a1','Lens 1 axis',180],['s2','Lens 2 sphere',0],['c2','Lens 2 cyl',-1],['a2','Lens 2 axis',45]],
+    c:v=>{const p=pv(v.s1,v.c1,v.a1),q=pv(v.s2,v.c2,v.a2),[S0,C,ax]=fromPv(p[0]+q[0],p[1]+q[1],p[2]+q[2]);return[['المحصلة',`${sg(S0)} / ${sg(C)} × ${ax}`],['Plus-cyl form',`${sg(S0+C)} / ${sg(-C)} × ${ax>90?ax-90:ax+90}`]]},n:'جمع بالـ power vectors (M, J0, J45) — مضبوط للعدسات الرفيعة المتلامسة.'},
+  pre:{f:[['F','قوة العدسة (D)',-4],['c','الإزاحة عن المركز (mm)',3]],c:v=>[['Prism',r1(Math.abs(v.F*v.c/10))+' Δ'],['Prentice','Δ = c(cm) × F']],n:'العدسة السالب: القاعدة في عكس اتجاه الإزاحة؛ الموجب: في نفس الاتجاه.'},
+  prr:{f:[['h','أفقي (Δ)',4],['v','رأسي (Δ)',3]],c:v=>[['المحصلة',r1(Math.hypot(v.h,v.v))+' Δ'],['زاوية القاعدة',r1(Math.atan2(v.v,v.h)/RAD,0)+'°'],['لكل عين (تقسيم بالنص)',`${r1(v.h/2)} H / ${r1(v.v/2)} V`]],n:'الزاوية من الخط الأفقي. لو هتقسّم الرأسي: base up على عين وbase down على التانية.'},
+  pdg:{f:[['p','Prism diopters (Δ)',10],['g','Degrees (°)',5]],c:v=>[[v.p+' Δ =',r1(Math.atan(v.p/100)/RAD)+'°'],[v.g+'° =',r1(100*Math.tan(v.g*RAD))+' Δ']]},
+  hir:{f:[['mm','إزاحة الانعكاس (mm)',1],['f','Δ لكل مم',22]],c:v=>[['الانحراف',Math.round(v.mm*v.f)+' Δ'],['بالدرجات',r1(Math.atan(v.mm*v.f/100)/RAD,0)+'°']],n:'تقريبًا: حافة البؤبؤ ≈ 15°، نص القزحية ≈ 30°، حافة القزحية ≈ 45°. معامل 22 Δ/مم متوسط، وفيه مراجع بتستخدم من 12 لـ 22.'},
+  ker:{f:[['r','نصف القطر (mm)',7.8],['D','القوة (D)',43]],c:v=>[[v.r+' mm =',r1(337.5/v.r)+' D'],[v.D+' D =',r1(337.5/v.D)+' mm']],n:'معامل الانكسار القياسي 1.3375.'},
+  sia:{f:[['k1','قبل: الاستجماتيزم (D)',1],['a1','قبل: المحور (°)',90],['k2','بعد: الاستجماتيزم (D)',.5],['a2','بعد: المحور (°)',180]],
+    c:v=>{const X=(m,a)=>[m*Math.cos(2*a*RAD),m*Math.sin(2*a*RAD)],p=X(v.k1,v.a1),q=X(v.k2,v.a2),dx=q[0]-p[0],dy=q[1]-p[1];let ax=Math.round(Math.atan2(dy,dx)/RAD/2);if(ax<=0)ax+=180;return[['SIA',r1(Math.hypot(dx,dy))+' D'],['محور الـ SIA',ax+'°']]},n:'Vector analysis بالزاوية المضاعفة. حط الاستجماتيزم القرني (الفرق بين K1 وK2) ومحور الميريديان الأحدب.'},
+  iop:{f:[['p','IOP مقاس (mmHg)',18],['t','CCT (µm)',500]],c:v=>{const a=v.p+(545-v.t)/10*.7;return[['IOP بعد التصحيح',r1(a,1)+' mmHg'],['الفرق',sg((545-v.t)/10*.7,1)]]},n:'تصحيح خطي تقريبي (Ehlers: ~0.7 mmHg لكل 10 µm عن 545). العلاقة الحقيقية مش خطية تمامًا، فاستخدمه كمؤشر بس.'},
+  srk:{f:[['A','A-constant',118.4],['L','Axial length (mm)',23.5],['k1','K1 (D)',43.5],['k2','K2 (D)',44],['R','Target refraction (D)',0]],c:v=>{const K=(v.k1+v.k2)/2,e=v.A-2.5*v.L-.9*K,p=e-v.R*(e>14?1.5:1.25);return[['IOL for emmetropia',r1(e)+' D'],['IOL for target',r1(p)+' D'],['Mean K',r1(K)]]},n:'معادلة SRK I للتعلّم والمراجعة فقط. الصيغ الحديثة (SRK/T، Barrett، Haigis) أدق بكتير، خصوصًا في العيون الطويلة أو القصيرة.'},
+  acc:{f:[['age','السن (سنة)',40]],c:v=>{const a=18.5-.3*v.age;return[['Minimum',r1(Math.max(0,15-.25*v.age))+' D'],['Average',r1(Math.max(0,a))+' D'],['Maximum',r1(Math.max(0,25-.4*v.age))+' D'],['Near point (avg)',a>0?r1(100/a,0)+' cm':'—']]},n:'معادلات Hofstetter.'},
+  add:{f:[['age','السن',50],['wd','مسافة الشغل (سم)',40],['amp','Amplitude مقاس (D، اختياري)',0]],c:v=>{const amp=v.amp||Math.max(0,18.5-.3*v.age),need=100/v.wd,a=Math.max(0,Math.round((need-amp/2)*4)/4);return[['Add مقترح',sg(a)],['الطلب عند المسافة دي',r1(need)+' D'],['Amplitude المستخدم',r1(amp)+' D']]},n:'قاعدة «سيب نص التكيف احتياطي». نقطة بداية بس؛ الإضافة النهائية بتتظبط بالتجربة.'},
+  dfl:{f:[['D','القوة (D)',2.5],['f','البعد البؤري (cm)',50]],c:v=>[[v.D+' D =',r1(100/v.D,1)+' cm'],[v.f+' cm =',r1(100/v.f)+' D']]},
+  aca:{f:[['a','الانحراف من غير عدسة (Δ)',4],['b','الانحراف بالعدسة (Δ)',-2],['L','قوة العدسة (D)',1]],c:v=>[['Gradient AC/A',r1(Math.abs((v.a-v.b)/v.L),1)+' : 1']],n:'+ للإيزو، − للإكسو. الطبيعي تقريبًا 3–5 : 1.'},
+  lv:{f:[['cur','الإبصار الحالي 6/',60],['tgt','المطلوب 6/',12]],c:v=>{const dec=6/v.cur;return[['التكبير المطلوب',r1(v.cur/v.tgt,1)+'×'],['Kestenbaum add',sg(1/dec)+' D'],['مسافة القراية المكافئة',r1(100*dec,0)+' cm']]},n:'Kestenbaum: الإضافة = مقلوب الإبصار العشري، كنقطة بداية لقراية N8 تقريبًا.'},
+  vang:{f:[['s','الحجم (mm)',10],['d','المسافة (cm)',40],['deg','زاوية (°)',1]],c:v=>{const a=2*Math.atan(v.s/2/(v.d*10))/RAD;return[[`${v.s} mm على ${v.d} cm`,r1(a)+'° = '+r1(a*60,1)+'′'],[`${v.deg}° على ${v.d} cm`,r1(2*v.d*10*Math.tan(v.deg/2*RAD),1)+' mm']]}},
+  lsz:{f:[['den','الإبصار 6/',6],['d','المسافة (m)',6]],c:v=>{const h=v.d*1000*arc5*v.den/6;return[['ارتفاع الحرف',r1(h,2)+' mm'],['سُمك الخط',r1(h/5,2)+' mm'],['M units',r1(h/1.454,2)+'M']]},n:'الحرف = 5 دقائق قوسية عند الإبصار 6/6. مفيد لو هتطبع لوحة.'},
+  thk:{f:[['F','قوة العدسة (D)',-4],['dia','القطر (mm)',60],['n','معامل الانكسار',1.5],['t','أقل سُمك (mm)',2]],c:v=>{const r=Math.abs((v.n-1)/v.F*1000),h=v.dia/2,sag=r>h?r-Math.sqrt(r*r-h*h):NaN,minus=v.F<0;return[[minus?'سُمك الحافة':'سُمك المركز',r1(v.t+sag,1)+' mm'],[minus?'سُمك المركز':'سُمك الحافة',r1(v.t,1)+' mm'],['Sag',r1(sag,2)+' mm']]},n:'تقريب لعدسة سطحها التاني مسطح (thin lens sag). الأرقام الفعلية بتختلف حسب الـ base curve والتصميم.'},
+  vog:{f:[['s','Sphere (D)',-3],['cy','Cylinder (D)',-1]],c:v=>{const se=v.s+v.cy/2,bc=se>=0?se+6:se/2+6;return[['Spherical equivalent',sg(se)],['Base curve مقترح',r1(bc)+' D']]},n:'قاعدة Vogel: موجب = SE + 6، سالب = SE/2 + 6.'}
+};
+function calcTool(el,id){
+  const C=CALC[id],key='c_'+id,st=ls.get(key,{});
+  el.innerHTML=`<div class="pad"><form class="form" id="fm">${C.f.map(([k,l,d,o])=>`<label>${l}${o?`<select name="${k}">${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`:`<input name="${k}" type="number" step="any" inputmode="decimal" value="${st[k]??d}">`}</label>`).join('')}</form><div class="res" id="rs"></div>${C.n?`<p class="note">${C.n}</p>`:''}${C.x?C.x():''}</div>`;
+  const fm=$('#fm');C.f.forEach(([k,,d,o])=>{if(o)fm.elements[k].value=st[k]??d});
+  const go=()=>{const v={};C.f.forEach(([k])=>v[k]=parseFloat(fm.elements[k].value)||0);ls.set(key,v);const R=C.c(v);
+    $('#rs').innerHTML=R.map(([l,x])=>`<div><span class="en" style="text-align:right">${l}</span><b>${x}</b></div>`).join('');snap=()=>R.map(([l,x])=>`${l}: ${x}`).join(' · ')};
+  fm.oninput=go;fm.onsubmit=e=>e.preventDefault();go();
+}
+
+/* ================= REGISTRY ================= */
+const sv=(c,x='')=>`<g fill="#10131a">${c}</g>${x}`;
+const ic={
+  va:()=>`${glAt('E',14,5,20)}${glAt('F',11,28,10)}${glAt('P',27,28,10)}<rect x="10" y="42" width="28" height="2" fill="#0a5cff"/>`,
+  etd:()=>[0,1,2,3].map(i=>`<rect x="${8+i*3}" y="${8+i*9}" width="${32-i*6}" height="${6-i}" fill="#10131a"/>`).join(''),
+  hotv:()=>`${glAt('H',6,16,16)}${glAt('O',26,16,16)}`,
+  kids:()=>`<g transform="translate(4 4) scale(.4)">${opt('P','star',100).replace(/<\/?svg[^>]*>/g,'')}</g>`,
+  near:()=>`<g fill="#10131a"><rect x="8" y="10" width="32" height="5" rx="1"/><rect x="8" y="20" width="26" height="4" rx="1"/><rect x="8" y="28" width="20" height="3" rx="1"/><rect x="8" y="35" width="14" height="2" rx="1"/></g>`,
+  amsler:()=>`<rect width="48" height="48" fill="#000"/><path d="M8 8h32v32H8zM16 8v32M24 8v32M32 8v32M8 16h32M8 24h32M8 32h32" stroke="#fff" fill="none"/><circle cx="24" cy="24" r="2" fill="#fff"/>`,
+  astig:()=>`<g stroke="#10131a" stroke-width="1.5"><path d="M24 6v12M24 30v12M6 24h12M30 24h12M11 11l8 8M29 29l8 8M37 11l-8 8M19 29l-8 8"/></g>`,
+  duo:()=>`<rect width="24" height="48" fill="#d0202a"/><rect x="24" width="24" height="48" fill="#1f9a3c"/><circle cx="12" cy="24" r="6" fill="none" stroke="#000" stroke-width="2.5"/><circle cx="36" cy="24" r="6" fill="none" stroke="#000" stroke-width="2.5"/>`,
+  con:()=>`${glAt('H',4,18,12)}${glAt('S',18,18,12,'#888')}${glAt('Z',32,18,12,'#ccc')}`,
+  col:()=>`<circle cx="16" cy="16" r="5" fill="#9aae5c"/><circle cx="28" cy="14" r="4" fill="#e07b4f"/><circle cx="36" cy="24" r="5" fill="#b3b86a"/><circle cx="22" cy="26" r="5" fill="#d9693c"/><circle cx="14" cy="33" r="4" fill="#86a04f"/><circle cx="28" cy="36" r="5" fill="#e8885a"/>`,
+  d15:()=>[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${24+15*Math.cos(i*.8)}" cy="${24+15*Math.sin(i*.8)}" r="5" fill="hsl(${200-i*30} 45% 55%)"/>`).join(''),
+  w4d:()=>`<rect width="48" height="48" fill="#000"/><circle cx="24" cy="12" r="5" fill="#f22"/><circle cx="12" cy="24" r="5" fill="#0e4"/><circle cx="36" cy="24" r="5" fill="#0e4"/><circle cx="24" cy="36" r="5" fill="#fff"/>`,
+  ste:()=>`<rect width="48" height="48" fill="#000"/>${Array.from({length:40},(_,i)=>`<rect x="${(i*37)%44+2}" y="${(i*23)%44+2}" width="3" height="3" fill="${i%2?'#f00':'#0f0'}"/>`).join('')}`,
+  fld:()=>`<rect width="48" height="48" fill="#808080"/><path d="M20 24h8M24 20v8" stroke="#000" stroke-width="1.5"/>${[[10,12],[36,10],[38,34],[12,36],[30,22]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#fff"/>`).join('')}`,
+  red:()=>`<circle cx="24" cy="24" r="16" fill="#e30000"/>`,
+  pst:()=>`<circle cx="24" cy="24" r="14" fill="none" stroke="#ffb400" stroke-width="3"/><path d="M24 14v10l7 5" stroke="#10131a" stroke-width="2.5" fill="none"/>`,
+  npc:()=>`<path d="M6 24h30" stroke="#10131a" stroke-width="2"/><circle cx="40" cy="24" r="4" fill="#e6261f"/><path d="M6 18l6 6-6 6" stroke="#10131a" stroke-width="2" fill="none"/>`,
+  mem:()=>`<circle cx="24" cy="24" r="16" fill="none" stroke="#10131a" stroke-dasharray="3 3"/><circle cx="24" cy="24" r="3" fill="#10131a"/>`,
+  mot:()=>`<path d="M8 30c8-16 24-16 32 0" stroke="#10131a" stroke-width="1.5" fill="none" stroke-dasharray="3 2"/><circle cx="40" cy="30" r="5" fill="#e6261f"/>`,
+  kid:()=>[0,1,2,3,4,5].map(i=>`<path d="M24 24L40 18A17 17 0 0 1 40 30Z" transform="rotate(${i*60} 24 24)" fill="hsl(${i*60} 85% 55%)"/>`).join(''),
+  mad:()=>`<rect width="48" height="48" fill="#000"/><path d="M4 24h40M24 4v40" stroke="#fff"/><circle cx="24" cy="24" r="3" fill="#fff"/><path d="M30 4v40" stroke="#e6261f" stroke-width="2"/>`,
+  okn:()=>`<path d="M6 0v48M18 0v48M30 0v48M42 0v48" stroke="#10131a" stroke-width="6"/>`,
+  tgt:()=>`<circle cx="24" cy="24" r="14" fill="#e30000"/><path d="M24 14v20M14 24h20" stroke="#fff" stroke-width="2"/>`,
+  rul:()=>`<path d="M6 16h36v16H6z" fill="#ffb400"/><path d="M10 16v6M14 16v4M18 16v6M22 16v4M26 16v6M30 16v4M34 16v6M38 16v4" stroke="#10131a"/>`,
+  pup:()=>[3,5,8].map((r,i)=>`<circle cx="${10+i*13}" cy="24" r="${r}" fill="#10131a"/>`).join(''),
+  rsp:()=>`<g fill="#10131a"><rect x="8" y="12" width="32" height="3"/><rect x="8" y="19" width="28" height="3"/><rect x="8" y="26" width="30" height="3"/></g><circle cx="36" cy="36" r="7" fill="#ffb400"/>`,
+  cam:t=>`<rect x="6" y="14" width="36" height="24" rx="5" fill="#10131a"/><rect x="17" y="10" width="14" height="6" rx="2" fill="#10131a"/><circle cx="24" cy="26" r="7" fill="#fff"/><text x="24" y="29" font-size="7" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#0a5cff">${t}</text>`,
+  rmt:()=>`<rect x="6" y="10" width="20" height="28" rx="3" fill="none" stroke="#10131a" stroke-width="2"/><rect x="30" y="16" width="12" height="22" rx="3" fill="#0a5cff"/><path d="M33 12a7 7 0 0 1 6 0" stroke="#0a5cff" stroke-width="2" fill="none"/>`,
+  cal:()=>`<rect x="6" y="13" width="36" height="22" rx="3" fill="none" stroke="#0a5cff" stroke-width="2.5"/><rect x="10" y="19" width="8" height="6" rx="1" fill="#ffb400"/>`,
+  log:()=>`<g fill="#10131a"><rect x="10" y="10" width="28" height="4" rx="1"/><rect x="10" y="20" width="28" height="4" rx="1"/><rect x="10" y="30" width="20" height="4" rx="1"/></g>`,
+  calc:t=>`<text x="24" y="30" font-size="${t.length>3?10:14}" font-weight="800" text-anchor="middle" font-family="Figtree" fill="#00a05a">${t}</text>`
+};
+const G=[['fav','المفضلة','var(--amber)'],['charts','لوحات النظر','var(--blue)'],['tests','اختبارات','var(--red)'],['cam','الكاميرا','var(--purple)'],['calc','حاسبات','var(--green)'],['set','ريموت وإعدادات','var(--mute)']];
+/* [id, group, name, desc, fn, icon] */
+const T=[
+ ['va','charts','Distance acuity','لوحة البعيد Sloan و E و C ورمز واحد',el=>vaTool(el),'va'],
+ ['etd','charts','ETDRS chart','لوحة logMAR كاملة 5 رموز في السطر',etdrsTool,'etd'],
+ ['hotv','charts','HOTV','لوحة أطفال بأربع حروف',el=>vaTool(el,'H'),'hotv'],
+ ['kids','charts','Kids shapes','أشكال للأطفال الصغيرين',el=>vaTool(el,'P'),'kids'],
+ ['near','charts','Near vision (N)','كارت قراية N-point عربي وإنجليزي',nearTool,'near'],
+ ['nlm','charts','Near logMAR','كارت قراية logMAR و M',nearLogTool,'etd'],
+ ['rsp','charts','Reading speed','سرعة القراية كلمة/دقيقة',readTool,'rsp'],
+ ['duo','charts','Duochrome','أحمر/أخضر لضبط الكورة',duoTool,'duo'],
+ ['con','charts','Contrast','حساسية التباين زي Pelli-Robson',contrastTool,'con'],
+ ['amsler','tests','Amsler grid','شبكة أمسلر مع تعليم التشوهات',amslerTool,'amsler'],
+ ['astig','tests','Astigmatism dial','ساعة الاستجماتيزم',astigTool,'astig'],
+ ['col','tests','Color plates','لوحات نقط لفرز عمى الألوان',colorTool,'col'],
+ ['d15','tests','Color arrangement','ترتيب ألوان بفكرة D-15',d15Tool,'d15'],
+ ['ste','tests','Random-dot stereo','اختبار الرؤية المجسمة',stereoTool,'ste'],
+ ['w4d','tests','Worth 4 dot','الرؤية بالعينين',worthTool,'w4d'],
+ ['fld','tests','Central field screen','فحص مبدئي للمجال المركزي',fieldTool,'fld'],
+ ['red','tests','Red desaturation','مقارنة الأحمر بين العينين',redTool,'red'],
+ ['pst','tests','Photostress','زمن الاسترجاع بعد الإبهار',photoTool,'pst'],
+ ['npc','tests','NPC & accommodation','نقطة التقارب ومدى التكيف',npcTool,'npc'],
+ ['mem','tests','Near retinoscopy target','هدف قراية فكرة MEM',memTool,'mem'],
+ ['mot','tests','Saccades & pursuit','أهداف لحركة العين',motionTool,'mot'],
+ ['kid','tests','Kids fixation target','هدف متحرك يشد الطفل',kidsTool,'kid'],
+ ['mad','tests','Maddox tangent scale','مقياس البريزم للـ Maddox rod',maddoxTool,'mad'],
+ ['okn','tests','OKN stripes','خطوط متحركة',oknTool,'okn'],
+ ['tgt','tests','Targets & light','نقطة تثبيت، هدف أحمر، إضاءة',targetTool,'tgt'],
+ ['pup','tests','Pupil gauge','دواير البؤبؤ بالمقاس الحقيقي',pupilTool,'pup'],
+ ['rul','tests','Ruler','مسطرة بالمللي',rulerTool,'rul'],
+ ['cvt','cam','Cover test video','فيديو بطيء وفريم بفريم للحَوَل',coverTool,'cam:CT'],
+ ['pdc','cam','PD from photo','المسافة بين البؤبؤين بكارت',el=>camTool(el,'pd'),'cam:PD'],
+ ['ppc','cam','Pupil size from photo','قطر البؤبؤ من صورة',el=>camTool(el,'pup'),'cam:mm'],
+ ['mrd','cam','MRD1 / MRD2','قياس الجفن (ptosis) من صورة',el=>camTool(el,'mrd'),'cam:MRD'],
+ ['hrc','cam','Hirschberg photo','الحَوَل من انعكاس الفلاش',el=>camTool(el,'hir'),'cam:Δ'],
+ ['vac','calc','VA converter','Snellen ↔ logMAR ↔ decimal',null,'calc:VA'],
+ ['vtx','calc','Vertex distance','نظارة ↔ عدسة لاصقة',null,'calc:Vtx'],
+ ['trn','calc','Transposition & SE','قلب الوصفة والمكافئ الكروي',null,'calc:±C'],
+ ['cyl','calc','Crossed cylinders','جمع عدستين بمحاور مختلفة',null,'calc:C+C'],
+ ['pre','calc','Prentice rule','البريزم من الإزاحة',null,'calc:Δ'],
+ ['prr','calc','Prism resultant','محصلة وتقسيم البريزم',null,'calc:ΔR'],
+ ['pdg','calc','Prism ↔ degrees','تحويل البريزم للدرجات',null,'calc:Δ°'],
+ ['hir','calc','Hirschberg','الانحراف من إزاحة الانعكاس',null,'calc:Hir'],
+ ['ker','calc','Keratometry','mm ↔ diopters',null,'calc:K'],
+ ['sia','calc','SIA vector','الاستجماتيزم الجراحي',null,'calc:SIA'],
+ ['iop','calc','IOP / CCT','تصحيح الضغط بسُمك القرنية',null,'calc:IOP'],
+ ['srk','calc','IOL power (SRK)','قوة العدسة المزروعة',null,'calc:IOL'],
+ ['acc','calc','Accommodation','مدى التكيف بالسن',null,'calc:Acc'],
+ ['add','calc','Near add','الإضافة للقراية',null,'calc:Add'],
+ ['aca','calc','AC/A ratio','طريقة الـ gradient',null,'calc:AC/A'],
+ ['lv','calc','Low vision magnification','التكبير لضعاف البصر',null,'calc:LV'],
+ ['vang','calc','Visual angle','الحجم والمسافة ↔ الدرجات',null,'calc:∠'],
+ ['lsz','calc','Letter size','مقاس الحرف لأي إبصار ومسافة',null,'calc:mm'],
+ ['thk','calc','Lens thickness','سُمك الحافة والمركز',null,'calc:t'],
+ ['vog','calc','Vogel base curve','الـ base curve المقترح',null,'calc:BC'],
+ ['dfl','calc','Diopter ↔ focal','القوة والبعد البؤري',null,'calc:D'],
+ ['rmt','set','Remote control','تحكّم في اللوحة من موبايل تاني',remoteTool,'rmt'],
+ ['cal','set','Screen calibration','معايرة الشاشة والمسافات',calTool,'cal'],
+ ['log','set','Results log','سجل النتايج المحفوظة',logTool,'log']
+];
+const icon=t=>{const[k,a]=t[5].split(':');return ic[k](a)};
+
+let favs=ls.get('favs',[]),cur=null;
+function renderHome(q=''){
+  const cal=$('#cal');cal.className=S.cal?'ok':'';
+  cal.innerHTML=S.cal?`<div><b>الشاشة متعايرة</b><span class="en">${S.pxmm.toFixed(2)} px/mm · ${S.dist} m · ${S.near} cm</span></div><a href="#cal">تعديل</a>`:`<div><b>عاير الشاشة الأول</b><span>من غيرها مقاسات اللوحات مش هتبقى مضبوطة</span></div><a href="#cal"><button class="on">معايرة بكارت بنكي</button></a>`;
+  const ql=q.trim().toLowerCase();
+  $('#groups').innerHTML=G.map(([g,n,c])=>{const ts=(g==='fav'?favs.map(f=>T.find(t=>t[0]===f)).filter(Boolean):T.filter(t=>t[1]===g)).filter(t=>!ql||(t[2]+' '+t[3]).toLowerCase().includes(ql));
+    return ts.length?`<section class="grp"><h2><i style="background:${c}"></i>${n}</h2><div class="tiles">${ts.map(t=>`<a class="tile" href="#${t[0]}"><svg viewBox="0 0 48 48" aria-hidden="true">${icon(t)}</svg><div><b>${t[2]}</b><span>${t[3]}</span></div></a>`).join('')}</div></section>`:''}).join('')||'<p class="note">مفيش نتايج.</p>';
+}
+function stop(){if(rec){try{rec.stop()}catch(e){}rec=null}stopStream();remoteApply=null;rUI=null;if(ro){ro.disconnect();ro=null}cancelAnimationFrame(raf);TM.forEach(clearTimeout);TM=[];keys=null;snap=null;$('#sheet').classList.remove('show')}
+function route(){
+  stop();const id=location.hash.slice(1),t=T.find(x=>x[0]===id);cur=t;
+  if(!t){$('#tv').classList.remove('show');document.title='أدوات النظر';renderHome($('#q').value);return}
+  $('#tt').innerHTML=`${t[2]}<small>${t[3]}</small>`;document.title=t[2];$('#fav').classList.toggle('on',favs.includes(id));$('#sv').hidden=t[1]==='set';
+  const b=$('#body');b.innerHTML='';b.oninput=b.onclick=null;b.scrollTop=0;$('#tv').classList.add('show');
+  if(t[4])t[4](b);else calcTool(b,t[0]);
+  rBadge();
+}
+$('#back').onclick=()=>{location.hash=''};
+$('#fav').onclick=()=>{const id=cur[0];favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];ls.set('favs',favs);$('#fav').classList.toggle('on',favs.includes(id));toast(favs.includes(id)?'اتضافت للمفضلة':'اتشالت من المفضلة')};
+$('#sv').onclick=()=>{if(!snap){toast('مفيش نتيجة لسه في الأداة دي');return}$('#shv').textContent=snap();$('#shn').value='';$('#sheet').classList.add('show')};
+$('#shx').onclick=()=>$('#sheet').classList.remove('show');
+document.querySelectorAll('#sheet [data-e]').forEach(b=>b.onclick=()=>{const L=ls.get('log',[]);L.push({t:Date.now(),id:cur[0],n:cur[2],e:b.dataset.e,v:snap(),o:$('#shn').value.trim()});ls.set('log',L);$('#sheet').classList.remove('show');toast('اتحفظت في السجل')});
+$('#q').oninput=e=>renderHome(e.target.value);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash)location.hash='';else if(keys)keys(e)});
+addEventListener('hashchange',route);
+$('#eye').innerHTML=[[52,'E'],[34,'FP'],[22,'TOZ'],[14,'LPED'],[9,'PECFD']].map(([h,s])=>`<div style="gap:${h*.6}px">${s.split('').map(c=>opt('L',c,h)).join('')}</div>`).join('')+'<small>6/6 · 20/20 · logMAR 0.0</small>';
+route();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
