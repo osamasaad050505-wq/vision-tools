@@ -32,7 +32,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const pick=(a,n)=>{const o=[];let g=0;while(o.length<n&&g++<500){const c=rnd(a);if(o[o.length-1]!==c&&(!o.includes(c)||a.length<n))o.push(c)}return o};
 const fit=el=>Math.min(el.clientWidth,el.clientHeight);
 let ro=null,raf=0,keys=null,snap=null,TM=[],ac=null,stream=null,rec=null,pendingImg=null,remoteApply=null,rUI=null,acts=null,learnCb=null,keySpy=null,CL=[];
-const APP_VER='1.7',NOTES='كورس Glaucoma جديد في «دروس واختبارات»: 10 دروس من فصل 9 في Wills (POAG وعلاجه، NTG وOHT، angle closure الحاد والمزمن وplateau iris، pigmentary وPXF وsteroid، uveitic وangle recession، lens-related وNVG وICE، بعد العمليات وmalignant glaucoma، والـ bleb والـ hypotony) بنفس أنواع الاختبارات. ومن 1.6: دروس الأطفال والبصريات، وضع الامتحان، ومكتبة المراجع على الجهاز.';
+const APP_VER='1.8',NOTES='كورس Cornea جديد: 13 درس من فصل 4 في Wills مع 3 PPPs من الأكاديمية الأمريكية (Bacterial Keratitis وDry Eye وCorneal Ectasia)، وأي اختلاف بين المصادر مكتوب بمصدر كل رأي. ومن 1.7: كورس Glaucoma. ومن 1.6: دروس الأطفال والبصريات، ووضع الامتحان، ومكتبة المراجع.';
 const STANDALONE=/github\.io$/.test(location.hostname)||location.protocol==='file:'||location.hostname==='localhost';
 const loadJS=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const dl=(name,text,type)=>{if(STANDALONE){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();return}catch(e){}}navigator.clipboard.writeText(text).then(()=>toast('التنزيل مش متاح هنا، فاتنسخ النص بدل الملف'),()=>toast('مش قادر أنزّل أو أنسخ هنا'))};
