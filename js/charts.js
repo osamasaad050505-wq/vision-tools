@@ -1,11 +1,12 @@
 'use strict';
 /* ================= CHARTS ================= */
+const otNote=t=>t==='P'||t==='A'||t==='D'||t==='I'?t==='P'||t==='I'?'أشكال من تصميم التطبيق، مش رموز LEA ومش متجرّبة إكلينيكيًا.':t==='D'?'لوحة أرقام عربي (٢–٩) غير معيارية: ارتفاع وعرض الأرقام العربي مختلف من رقم للتاني، فاستخدمها لمن يقرأ الأرقام العربي بس ومش بيعرف الإنجليزي.':'لوحة حروف عربي غير معيارية: ارتفاع الحروف العربي مختلف من حرف للتاني، فاستخدمها للتسلية أو لمن لا يقرأ الإنجليزي فقط.':'';
 function vaTool(el,preset){
   let lm=ls.get('valm',0.3),t=preset||ls.get('vat','L'),duo=false,single=false,cur=[],src=null,lastN=0,liveD=null,ldd=0;
   el.innerHTML=`<div class="chart" id="ch" title="اضغط لتغيير الرموز"></div>
   <div class="ctl"><button id="up" aria-label="سطر أكبر">▲ أكبر</button><div class="lbl" id="lb"></div><button id="dn" aria-label="سطر أصغر">▼ أصغر</button></div>
   <div class="ctl">${optSel(t)}<button id="sg">رمز واحد</button><button id="duo">Duochrome</button><button id="mir" class="${S.mirror?'on':''}">مراية</button><button id="nx">تبديل</button>${STANDALONE?'<button id="ldb">مسافة لايف</button>':''}</div><video id="lvd" playsinline muted style="position:fixed;bottom:12px;left:12px;width:84px;border-radius:10px;z-index:6;transform:scaleX(-1);display:none"></video>
-  ${t==='P'||t==='A'||t==='I'?`<p class="note pad">${t==='P'||t==='I'?'أشكال من تصميم التطبيق، مش رموز LEA ومش متجرّبة إكلينيكيًا.':'لوحة حروف عربي غير معيارية: ارتفاع الحروف العربي مختلف من حرف للتاني، فاستخدمها للتسلية أو لمن لا يقرأ الإنجليزي فقط.'}</p>`:''}`;
+  <p class="note pad" id="otn"></p>`;
   const ch=$('#ch');
   const draw=fresh=>{
     const h=hFor(lm,liveD?liveD*10:S.dist*1000),w=ch.clientWidth||300,n=single?1:Math.max(1,Math.min(5,Math.floor(w/(2*h))));
@@ -22,7 +23,8 @@ function vaTool(el,preset){
   $('#up').onclick=()=>{src=null;lm=Math.min(1,+(lm+.1).toFixed(1));draw(1)};
   $('#dn').onclick=()=>{src=null;lm=Math.max(-.3,+(lm-.1).toFixed(1));draw(1)};
   $('#nx').onclick=ch.onclick=()=>{src=null;draw(1)};
-  $('#ot').onchange=e=>{t=e.target.value;draw(1)};
+  const setN=()=>{const n=$('#otn');if(n){n.textContent=otNote(t);n.style.display=otNote(t)?'':'none'}};setN();
+  $('#ot').onchange=e=>{t=e.target.value;setN();draw(1)};
   $('#sg').onclick=e=>{single=!single;e.target.classList.toggle('on',single);draw(1)};
   $('#duo').onclick=e=>{duo=!duo;e.target.classList.toggle('on',duo);draw()};
   $('#mir').onclick=e=>{S.mirror=!S.mirror;save();e.target.classList.toggle('on',S.mirror);draw()};
@@ -46,13 +48,15 @@ const nearLogTool=el=>pyramid(el,S.near*10,(lm,h)=>`${lm.toFixed(1)}<br>${(h/S.p
 
 const TX={ar:['النيل بيجري من الجنوب للشمال وبيعدي على مدن كتير','الشمس طلعت بدري والناس راحت شغلها','القراءة كل يوم بتريح العقل وبتفتح الخيال','الشاي بالنعناع على البلكونة أحلى حاجة','القطر وصل المحطة في معاده بالظبط'],
  en:['The river runs north through many quiet towns','Fresh bread smells best early in the morning','A short walk after lunch clears the mind','The train arrived at the station right on time','Reading every day keeps the mind active']};
-const txStyle=(ln,n)=>`dir="${ln==='ar'?'rtl':'ltr'}" style="font-family:${ln==='ar'?"'IBM Plex Sans Arabic'":"'Times New Roman',Times,serif"};font-size:${n*.3528*S.pxmm}px;line-height:1.35"`;
+TX.nu=['48 31 905 27 63', '2709 56 814 39', '65 293 47 18 0', '730 84 26 591', '19 576 302 84'];TX.an=['٤٨ ٣١ ٩٠٥ ٢٧ ٦٣', '٢٧٠٩ ٥٦ ٨١٤ ٣٩', '٦٥ ٢٩٣ ٤٧ ١٨ ٠', '٧٣٠ ٨٤ ٢٦ ٥٩١', '١٩ ٥٧٦ ٣٠٢ ٨٤'];
+const txStyle=(ln,n)=>`dir="${ln==='ar'||ln==='an'?'rtl':'ltr'}" style="font-family:${ln==='ar'||ln==='an'?"'IBM Plex Sans Arabic'":"'Times New Roman',Times,serif"};font-size:${n*.3528*S.pxmm}px;line-height:1.35"`;
 function nearTool(el){
-  let ln=ls.get('nlang','ar');const NS=[36,24,18,14,12,10,8,6,5];
+  let ln=ls.get('nlang','ar');if(!TX[ln])ln='ar';const NS=[36,24,18,14,12,10,8,6,5];
   el.innerHTML=`<div class="ctl"><button id="la">${ln==='ar'?'English':'عربي'}</button><span class="lbl" id="nl"><b>N-point</b><span>على بعد ${S.near} سم</span></span>${STANDALONE?'<button id="ldb">مسافة لايف</button>':''}</div><video id="lvd" playsinline muted style="position:fixed;bottom:12px;left:12px;width:84px;border-radius:10px;z-index:6;transform:scaleX(-1);display:none"></video><div id="nc" style="background:#fff;color:#000;padding:16px;flex:1"></div>`;
   const draw=()=>{$('#nc').innerHTML=NS.map((n,i)=>`<div style="display:flex;gap:12px;align-items:baseline;border-bottom:1px solid #eee;padding:6px 0"><span class="en" style="font:600 13px Figtree;color:#0a5cff;flex:none;width:3.2em">N${n}</span><span ${txStyle(ln,n)}>${TX[ln][i%5]}</span></div>`).join('')};
-  $('#la').onclick=e=>{ln=ln==='ar'?'en':'ar';ls.set('nlang',ln);e.target.textContent=ln==='ar'?'English':'عربي';draw()};draw();
-  snap=()=>`Near card @ ${S.near} cm`;
+  const NL={ar:'عربي',en:'English',nu:'123',an:'١٢٣'},NX={ar:'en',en:'nu',nu:'an',an:'ar'};$('#la').textContent=NL[NX[ln]]||'English';
+  $('#la').onclick=e=>{ln=NX[ln]||'ar';ls.set('nlang',ln);e.target.textContent=NL[NX[ln]];draw()};draw();
+  snap=()=>`Near card (${NL[ln]}) @ ${S.near} cm`;
   let dd=null;if($('#ldb'))$('#ldb').onclick=e=>{const v=$('#lvd');if(stream){stopStream();cancelAnimationFrame(raf);v.style.display='none';e.target.classList.remove('on');return}v.style.display='block';e.target.classList.add('on');
     faceRun(v,'user',(r,W,H)=>{const l=r.faceLandmarks&&r.faceLandmarks[0];if(!l)return;const x=faceDist(l,W,H);dd=dd?dd*.8+x*.2:x;const ok=Math.abs(dd-S.near)/S.near<.1;$('#nl').innerHTML=`<b style="color:${ok?'var(--green)':'var(--red)'}">${fmtD(dd)}</b><span>${ok?'المسافة مضبوطة':dd<S.near?'بعّد شوية':'قرّب شوية'} · المطلوب ${S.near} سم</span>`},m=>m&&toast(m))};
 }
@@ -76,12 +80,14 @@ function duoTool(el){
 }
 
 function contrastTool(el){
-  let i=0;const N=16;let cur=pick(SLOAN,3);
-  el.innerHTML=`<div class="chart" id="cc"></div><div class="ctl"><button id="up">◀ أعلى</button><div class="lbl" id="lb"></div><button id="dn">أقل ▶</button><button id="nx">تبديل</button></div><p class="note pad">زي Pelli-Robson: كل مجموعة أخف من اللي قبلها بـ 0.15 log. آخر مجموعة بتقرا منها حرفين على الأقل هي النتيجة. ارفع سطوع الشاشة للآخر.</p>`;
+  let i=0;const N=16;let t=ls.get('cst','L'),cur=row(t,3);
+  el.innerHTML=`<div class="chart" id="cc"></div><div class="ctl"><button id="up">◀ أعلى</button><div class="lbl" id="lb"></div><button id="dn">أقل ▶</button><button id="nx">تبديل</button></div><div class="ctl">${optSel(t)}</div><p class="note pad">زي Pelli-Robson: كل مجموعة أخف من اللي قبلها بـ 0.15 log. آخر مجموعة بتقرا منها حرفين على الأقل هي النتيجة. ارفع سطوع الشاشة للآخر. Pelli-Robson الأصلي بالحروف (Sloan)، والرموز التانية (E وC والأرقام والأشكال) للي مش بيقرا الإنجليزي أو للأطفال، ونتيجتها تقريبية.</p>`;
   const draw=()=>{const lcs=i*.15,C=10**-lcs,v=Math.round(255*(1-C)**(1/2.2)),col=`rgb(${v},${v},${v})`,c=$('#cc'),h=Math.min(c.clientWidth/7,c.clientHeight*.6);
-    c.style.gap=h*.5+'px';c.innerHTML=cur.map(x=>opt('L',x,h,0,col)).join('');
-    $('#lb').innerHTML=`<b>logCS ${lcs.toFixed(2)}</b><span>contrast ${(C*100).toFixed(C<.1?1:0)}%</span>`;snap=()=>`logCS ${lcs.toFixed(2)}`};
-  $('#up').onclick=()=>{i=Math.max(0,i-1);cur=pick(SLOAN,3);draw()};$('#dn').onclick=()=>{i=Math.min(N-1,i+1);cur=pick(SLOAN,3);draw()};$('#nx').onclick=()=>{cur=pick(SLOAN,3);draw()};
+    c.style.gap=h*.5+'px';c.innerHTML=cur.map(([x,d])=>opt(t,x,h,d,col)).join('');
+    $('#lb').innerHTML=`<b>logCS ${lcs.toFixed(2)}</b><span>contrast ${(C*100).toFixed(C<.1?1:0)}%</span>`;snap=()=>`logCS ${lcs.toFixed(2)} (${t})`};
+  const nw=()=>{cur=row(t,3);draw()};
+  $('#up').onclick=()=>{i=Math.max(0,i-1);nw()};$('#dn').onclick=()=>{i=Math.min(N-1,i+1);nw()};$('#nx').onclick=nw;
+  $('#ot').onchange=e=>{t=e.target.value;ls.set('cst',t);nw()};
   acts={up:()=>$('#up').click(),dn:()=>$('#dn').click(),nx:()=>$('#nx').click()};
   ro=new ResizeObserver(draw);ro.observe($('#cc'));
 }

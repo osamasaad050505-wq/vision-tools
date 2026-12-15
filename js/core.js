@@ -32,7 +32,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const pick=(a,n)=>{const o=[];let g=0;while(o.length<n&&g++<500){const c=rnd(a);if(o[o.length-1]!==c&&(!o.includes(c)||a.length<n))o.push(c)}return o};
 const fit=el=>Math.min(el.clientWidth,el.clientHeight);
 let ro=null,raf=0,keys=null,snap=null,TM=[],ac=null,stream=null,rec=null,pendingImg=null,remoteApply=null,rUI=null,acts=null,learnCb=null,keySpy=null,CL=[];
-const APP_VER='2.5',NOTES='جديد في 2.5: في الشاشة الرئيسية تقدر تعرض الأدوات «حسب التخصص» (بصريات، أطفال وحول، قرنية، كتاراكت، جلوكوما، شبكية، عصب، جفون ومحجر، ضعاف البصر، تعليم)، وتفلتر «اختبارات وقياسات» أو «قرار وحسابات». — 2.4: جديد في 2.4: 4 أدوات جديدة: Kestenbaum لضعاف البصر، وخطة علاج الـ amblyopia من الـ PPP، والـ target للعدسة عند الأطفال، وقطر القرنية من صورة. واختبار Schober بقى تقدر تحرّك فيه الصليب وتقيس الانحراف بالـ Δ وتسجّل الـ 9 اتجاهات. — 2.3: جديد في 2.3: أداة الـ Schiøtz بقت بجدول Friedenwald 1955 كامل: القراية من 0 لـ 20 كل نص درجة، والأوزان الأربعة (5.5 و7.5 و10 و15 g)، مع تنبيه الـ scleral rigidity. — 2.2: جديد: Auto VA (قياس نظر تلقائي والمريض بيجاوب بصوته أو بالزراير)، ودليل «How to use» فيه شرح ليه وإزاي لكل اختبار، ونصيحة سريعة أول مرة تفتح أي أداة. وكمان سحب على اللوحات لتغيير الرموز والمقاس، ورسومات متحركة بصوت للأطفال، ولوحات ألوان بأزرار أرقام ونتيجة، وصور الـ 9 gazes من فيديو مع إطار للعينين، و«آخر حاجات فتحتها» في الشاشة الرئيسية.';
+const APP_VER='2.6',NOTES='جديد في 2.6: لوحة أرقام عربي (٢–٩) في لوحة البعيد والـ ETDRS والقراية logMAR. لوحة الـ Contrast بقت تقدر تختار فيها الرموز (E وC وأرقام وعربي وأشكال). وكارت القراية N بقى فيه أرقام إنجليزي وأرقام عربي. — 2.5: جديد في 2.5: في الشاشة الرئيسية تقدر تعرض الأدوات «حسب التخصص» (بصريات، أطفال وحول، قرنية، كتاراكت، جلوكوما، شبكية، عصب، جفون ومحجر، ضعاف البصر، تعليم)، وتفلتر «اختبارات وقياسات» أو «قرار وحسابات». — 2.4: جديد في 2.4: 4 أدوات جديدة: Kestenbaum لضعاف البصر، وخطة علاج الـ amblyopia من الـ PPP، والـ target للعدسة عند الأطفال، وقطر القرنية من صورة. واختبار Schober بقى تقدر تحرّك فيه الصليب وتقيس الانحراف بالـ Δ وتسجّل الـ 9 اتجاهات. — 2.3: جديد في 2.3: أداة الـ Schiøtz بقت بجدول Friedenwald 1955 كامل: القراية من 0 لـ 20 كل نص درجة، والأوزان الأربعة (5.5 و7.5 و10 و15 g)، مع تنبيه الـ scleral rigidity. — 2.2: جديد: Auto VA (قياس نظر تلقائي والمريض بيجاوب بصوته أو بالزراير)، ودليل «How to use» فيه شرح ليه وإزاي لكل اختبار، ونصيحة سريعة أول مرة تفتح أي أداة. وكمان سحب على اللوحات لتغيير الرموز والمقاس، ورسومات متحركة بصوت للأطفال، ولوحات ألوان بأزرار أرقام ونتيجة، وصور الـ 9 gazes من فيديو مع إطار للعينين، و«آخر حاجات فتحتها» في الشاشة الرئيسية.';
 const STANDALONE=/github\.io$/.test(location.hostname)||location.protocol==='file:'||location.hostname==='localhost';
 const loadJS=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const dl=(name,text,type)=>{if(STANDALONE){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();return}catch(e){}}navigator.clipboard.writeText(text).then(()=>toast('التنزيل مش متاح هنا، فاتنسخ النص بدل الملف'),()=>toast('مش قادر أنزّل أو أنسخ هنا'))};
@@ -88,9 +88,9 @@ async function rJoin(role,code){
   rBadge();if(rUI)rUI();return true}
 
 /* ---------- optotypes ---------- */
-const SLOAN='CDHKNORSVZ'.split(''),HOTV='HOTV'.split(''),DIG='2345679'.split(''),KIDS=['star','tri','moon','cross'],ARL='ب ج د ر س ص ط ع ق ك م ن ه و'.split(' ');
-const SETS={L:SLOAN,H:HOTV,N:DIG,P:KIDS,A:ARL};
-const VAT=['L','H','E','C','P','N','A','I'],ALLOW=new Set([...SLOAN,...HOTV,...DIG,...KIDS,...ARL,'car','tree','fish','umb']);
+const SLOAN='CDHKNORSVZ'.split(''),HOTV='HOTV'.split(''),DIG='2345679'.split(''),KIDS=['star','tri','moon','cross'],ARL='ب ج د ر س ص ط ع ق ك م ن ه و'.split(' '),AIND='٢٣٤٥٦٧٨٩'.split('');
+const SETS={L:SLOAN,H:HOTV,N:DIG,P:KIDS,A:ARL,D:AIND};
+const VAT=['L','H','E','C','P','N','A','D','I'],ALLOW=new Set([...SLOAN,...HOTV,...DIG,...KIDS,...ARL,...AIND,'car','tree','fish','umb']);
 function cleanVA(s){if(!s||typeof s!=='object')return null;const t=VAT.includes(s.t)?s.t:'L';return{t,lm:Math.max(-.3,Math.min(1,Math.round((+s.lm||0)*10)/10)),duo:!!s.duo,single:!!s.single,mirror:!!s.mirror,cur:(Array.isArray(s.cur)?s.cur:[]).slice(0,5).map(x=>Array.isArray(x)?[ALLOW.has(x[0])?x[0]:null,[0,1,2,3].includes(x[1])?x[1]:0]:[null,0])}}
 let mid=0;
 function opt(t,ch,h,dir=0,col='#000'){
@@ -99,11 +99,12 @@ function opt(t,ch,h,dir=0,col='#000'){
   if(t==='C'){const m='m'+(++mid);return `<svg width="${h}" height="${h}" viewBox="0 0 5 5"><mask id="${m}"><rect width="5" height="5" fill="#fff"/><circle cx="2.5" cy="2.5" r="1.5" fill="#000"/><rect x="2.5" y="2" width="3" height="1" fill="#000" transform="rotate(${dir*90} 2.5 2.5)"/></mask><circle cx="2.5" cy="2.5" r="2.5" fill="${col}" mask="url(#${m})"/></svg>`}
   if(t==='P'){const s=`fill="none" stroke="${col}" stroke-width="10" stroke-linejoin="round"`;const d={star:`<polygon ${s} points="50,8 61,38 93,38 67,57 77,90 50,70 23,90 33,57 7,38 39,38"/>`,tri:`<polygon ${s} points="50,9 93,88 7,88"/>`,moon:`<path ${s} d="M62 8A42 42 0 1 0 62 92A32 32 0 1 1 62 8Z"/>`,cross:`<path ${s} d="M37 6h26v31h31v26h-31v31h-26v-31h-31v-26h31z"/>`}[ch];return `<svg width="${h}" height="${h}" viewBox="0 0 100 100">${d}</svg>`}
   if(t==='I')return `<svg width="${h}" height="${h}" viewBox="0 0 100 100"><g fill="${col}">${PICS[ch]}</g></svg>`;
+  if(t==='D')return `<svg width="${h}" height="${h}" viewBox="0 0 100 100"><text x="50" y="88" text-anchor="middle" font-family="'IBM Plex Sans Arabic',sans-serif" font-weight="700" font-size="120" fill="${col}">${ch}</text></svg>`;
   if(t==='A')return `<svg width="${h}" height="${h}" viewBox="0 0 100 100"><text x="50" y="80" text-anchor="middle" font-family="'IBM Plex Sans Arabic',sans-serif" font-weight="700" font-size="105" fill="${col}">${ch}</text></svg>`;
   return `<svg width="${h}" height="${h}" viewBox="0 0 100 100"><text x="50" y="100" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="139" fill="${col}">${ch}</text></svg>`;
 }
 const row=(t,n)=>t==='E'||t==='C'?Array.from({length:n},()=>[null,Math.floor(Math.random()*4)]):pick(t==='I'?Object.keys(PICS):SETS[t],n).map(c=>[c,0]);
-const OPTS=[['L','Sloan letters'],['H','HOTV'],['E','Tumbling E'],['C','Landolt C'],['P','أشكال أطفال'],['I','صور أطفال'],['N','Numbers'],['A','حروف عربي']];
+const OPTS=[['L','Sloan letters'],['H','HOTV'],['E','Tumbling E'],['C','Landolt C'],['P','أشكال أطفال'],['I','صور أطفال'],['N','Numbers'],['D','أرقام عربي ٢٣٤'],['A','حروف عربي']];
 const optSel=v=>`<select id="ot" aria-label="نوع الرموز">${OPTS.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${n}</option>`).join('')}</select>`;
 const hFor=(lm,dmm)=>dmm*arc5*10**lm*S.pxmm;
 
