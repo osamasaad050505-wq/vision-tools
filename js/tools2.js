@@ -83,7 +83,7 @@ PH.cd={p:['أول علامة في المقياس','آخر علامة في الم
 /* ---------- Schober: movable cross, Δ measurement, 9 gazes ---------- */
 const GZ9=['فوق يمين','فوق','فوق شمال','يمين','قدام','شمال','تحت يمين','تحت','تحت شمال'];
 function schoberTool(el){
-  let d=ls.get('schd',1),re=ls.get('schre',0),gz=4,ox=0,oy=0;const R=ls.get('sch9',{});
+  let d=ls.get('schd',1),re=ls.get('schre',VS.red),gz=4,ox=0,oy=0;const R=ls.get('sch9',{});
   el.innerHTML=`<div class="chart" id="sc" style="background:#000;touch-action:none"></div>
   <div class="ctl"><label>المسافة (م)<input id="sd" type="number" inputmode="decimal" step=".25" value="${d}" style="width:4.5em"></label><label>الأحمر على<select id="re"><option value="0">العين اليمين</option><option value="1">العين الشمال</option></select></label><label>اتجاه النظر<select id="gz">${GZ9.map((g,i)=>`<option value="${i}">${g}</option>`).join('')}</select></label></div>
   <div class="ctl"><button data-m="-1,0">◀</button><button data-m="1,0">▶</button><button data-m="0,-1">▲</button><button data-m="0,1">▼</button><button id="scz0">رجّع الصليب للنص</button><button id="scsv">سجّل</button><button id="sccl">مسح</button></div>

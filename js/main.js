@@ -144,6 +144,7 @@ const T=[
  ['cal','set','Screen calibration','معايرة الشاشة والمسافات',calTool,'cal'],
  ['log','set','Results log','سجل النتايج المحفوظة',logTool,'log'],
  ['hlp','set','How to use','شرح كل اختبار: ليه وإزاي',hlpTool,'hlp'],
+ ['vst','set','Test settings','إعدادات اللوحات والاختبارات والمسافات',vstTool,'stg'],
  ['stg','set','Settings & about','اللغة والمظهر ورقم النسخة',stgTool,'stg']
 ];
 const icon=t=>{const[k,a]=t[5].split(':');return ic[k](a)};
@@ -179,6 +180,7 @@ function route(){
   stop();const id=location.hash.slice(1),pm=/^pair-([0-9]{4,6})$/.exec(id);
   if(pm){ls.set('rcode',pm[1]);rJoin('remote',pm[1]).then(()=>{location.hash='rmt'});location.hash='rmt';return}
   const t=T.find(x=>x[0]===id);cur=t;
+  devHold(!!t&&['charts','tests'].includes(t[1]));
   if(!t){$('#tv').classList.remove('show');document.title='أدوات النظر';renderHome($('#q').value);return}
   $('#tt').innerHTML=`<span class="en">${t[2]}</span><small>${LANG==='en'&&DESC_EN[t[0]]?DESC_EN[t[0]]:t[3]}</small>`;document.title=t[2];$('#fav').classList.toggle('on',favs.includes(id));$('#sv').hidden=t[1]==='set';
   const b=$('#body');b.innerHTML='';b.oninput=b.onclick=b.onchange=null;b.scrollTop=0;$('#tv').classList.add('show');
@@ -195,11 +197,12 @@ $('#q').oninput=e=>renderHome(e.target.value);
 $('#lng').onclick=()=>{LANG=LANG==='en'?'ar':'en';ls.set('lang',LANG);location.reload()};
 addEventListener('keydown',e=>{const k='k:'+e.key;if(keySpy)keySpy(k);
   if(learnCb){e.preventDefault();learnCb(k);return}
+  if(e.key==='Escape'&&window.vtLock){toast('الاختبار مقفول: اضغط على الشاشة 3 ثواني للخروج');return}
   if(e.key==='Escape'&&location.hash){location.hash='';return}
   const tg=document.activeElement&&document.activeElement.tagName,a=keyMap()[k];
-  if(a&&acts&&acts[a]&&!/^(INPUT|SELECT|TEXTAREA)$/.test(tg)){e.preventDefault();acts[a]();return}
+  if(a&&!/^(INPUT|SELECT|TEXTAREA)$/.test(tg)&&runAct(a)){e.preventDefault();return}
   if(keys)keys(e)});
-const gpPrev={};function gpLoop(){try{for(const g of (navigator.getGamepads?navigator.getGamepads():[])){if(!g)continue;g.buttons.forEach((b,i)=>{const id=g.index+':'+i,p=b.pressed;if(p&&!gpPrev[id]){const k='g:'+i;if(keySpy)keySpy(k);if(learnCb)learnCb(k);else{const a=keyMap()[k];if(a&&acts&&acts[a])acts[a]()}}gpPrev[id]=p})}}catch(e){}requestAnimationFrame(gpLoop)}
+const gpPrev={};function gpLoop(){try{for(const g of (navigator.getGamepads?navigator.getGamepads():[])){if(!g)continue;g.buttons.forEach((b,i)=>{const id=g.index+':'+i,p=b.pressed;if(p&&!gpPrev[id]){const k='g:'+i;if(keySpy)keySpy(k);if(learnCb)learnCb(k);else runAct(keyMap()[k])}gpPrev[id]=p})}}catch(e){}requestAnimationFrame(gpLoop)}
 addEventListener('gamepadconnected',()=>{if(!gpLoop.on){gpLoop.on=1;gpLoop()}toast('دراع اتوصل')});
 addEventListener('hashchange',route);
 $('#eye').innerHTML=[[52,'E'],[34,'FP'],[22,'TOZ'],[14,'LPED'],[9,'PECFD']].map(([h,s])=>`<div style="gap:${h*.6}px">${s.split('').map(c=>opt('L',c,h)).join('')}</div>`).join('')+'<small>6/6 · 20/20 · logMAR 0.0</small>';
@@ -212,7 +215,7 @@ if(STANDALONE&&'serviceWorker' in navigator&&location.protocol==='https:')naviga
 
 function stgTool(b){
   const lang=LANG==='en'?'en':'ar',th=ls.get('theme',''),btn=(k,v,on,l)=>`<button data-${k}="${v}" style="${on?'background:var(--blue);color:#fff':''}">${l}</button>`;
-  const links=[['cal','معايرة الشاشة والمسافات'],['rgc','ظبط الأحمر والأخضر'],['btr','ريموت بلوتوث أو كيبورد'],['rmt','تحكّم من موبايل تاني'],['bak','نسخ احتياطي ونقل البيانات'],['log','سجل النتايج']];
+  const links=[['vst','إعدادات اللوحات والاختبارات (السطور، المسافات، الـ Auto VA، وضع اللوحة…)'],['cal','معايرة الشاشة والمسافات'],['rgc','ظبط الأحمر والأخضر'],['btr','ريموت بلوتوث أو كيبورد'],['rmt','تحكّم من موبايل تاني'],['bak','نسخ احتياطي ونقل البيانات'],['log','سجل النتايج']];
   b.innerHTML=`<div class="pad" style="display:grid;gap:18px;max-width:640px">
   <input id="sq" type="search" placeholder="دوّر في الإعدادات…" style="padding:12px;border-radius:12px;font-size:16px">
   <section><h3>التحديثات والمشاركة</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="upc">فيه تحديث جديد؟</button><button id="shr">شارك التطبيق</button></div><div id="upr" style="margin-top:8px"></div></section>
@@ -242,6 +245,7 @@ function stgTool(b){
     if(t){const v=t.dataset.th;ls.set('theme',v);if(v)document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme;stgTool(b)}};
 }
 {const C=window.Capacitor,A=C&&C.isNativePlatform&&C.isNativePlatform()?((C.Plugins&&C.Plugins.App)||(C.registerPlugin&&C.registerPlugin('App'))):null;if(A&&A.addListener){let last=0;A.addListener('backButton',()=>{
+  if(window.vtLock){toast('الاختبار مقفول: اضغط على الشاشة 3 ثواني للخروج');return}
   const sh=document.querySelector('#sheet.show');if(sh){sh.classList.remove('show');return}
   const bk=document.querySelector('#tv.show #body #bk');if(bk&&bk.offsetParent){bk.click();return}
   if(location.hash.length>1){location.hash='';return}

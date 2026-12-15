@@ -2,33 +2,38 @@
 /* ================= CHARTS ================= */
 const otNote=t=>t==='P'||t==='A'||t==='D'||t==='I'?t==='P'||t==='I'?'أشكال من تصميم التطبيق، مش رموز LEA ومش متجرّبة إكلينيكيًا.':t==='D'?'لوحة أرقام عربي (٢–٩) غير معيارية: ارتفاع وعرض الأرقام العربي مختلف من رقم للتاني، فاستخدمها لمن يقرأ الأرقام العربي بس ومش بيعرف الإنجليزي.':'لوحة حروف عربي غير معيارية: ارتفاع الحروف العربي مختلف من حرف للتاني، فاستخدمها للتسلية أو لمن لا يقرأ الإنجليزي فقط.':'';
 function vaTool(el,preset){
-  let lm=ls.get('valm',0.3),t=preset||ls.get('vat','L'),duo=false,single=false,cur=[],src=null,lastN=0,liveD=null,ldd=0;
+  let lm=VS.first==='last'?ls.get('valm',0.3):+VS.first,t=preset||ls.get('vat','L'),duo=false,single=VS.disp==='single',crowd=VS.crowd,mko=VS.mk,mi=0,cur=[],src=null,lastN=0,liveD=null,ldd=0;
   el.innerHTML=`<div class="chart" id="ch" title="اضغط لتغيير الرموز"></div>
   <div class="ctl"><button id="up" aria-label="سطر أكبر">▲ أكبر</button><div class="lbl" id="lb"></div><button id="dn" aria-label="سطر أصغر">▼ أصغر</button></div>
-  <div class="ctl">${optSel(t)}<button id="sg">رمز واحد</button><button id="duo">Duochrome</button><button id="mir" class="${S.mirror?'on':''}">مراية</button><button id="nx">تبديل</button>${STANDALONE?'<button id="ldb">مسافة لايف</button>':''}</div><video id="lvd" playsinline muted style="position:fixed;bottom:12px;left:12px;width:84px;border-radius:10px;z-index:6;transform:scaleX(-1);display:none"></video>
+  <div class="ctl">${optSel(t)}<button id="sg" class="${single?'on':''}">رمز واحد</button><button id="cw" class="${crowd?'on':''}">إطار</button><button id="mkb" class="${mko?'on':''}">مؤشر</button><button id="duo">Duochrome</button><button id="mir" class="${S.mirror?'on':''}">مراية</button><button id="nx">تبديل</button>${STANDALONE?'<button id="ldb">مسافة لايف</button>':''}</div><video id="lvd" playsinline muted style="position:fixed;bottom:12px;left:12px;width:84px;border-radius:10px;z-index:6;transform:scaleX(-1);display:none"></video>
   <p class="note pad" id="otn"></p>`;
   const ch=$('#ch');
   const draw=fresh=>{
-    const h=hFor(lm,liveD?liveD*10:S.dist*1000),w=ch.clientWidth||300,n=single?1:Math.max(1,Math.min(5,Math.floor(w/(2*h))));
+    const h=hFor(lm,liveD?liveD*10:S.dist*1000),w=ch.clientWidth||300,n=single?1:Math.max(1,Math.min(VS.maxN,Math.floor(w/(2*h))));
     if(src)cur=src.slice(0,n);else if(fresh||cur.length!==n)cur=row(t,n);
     ch.style.gap=h+'px';ch.style.background=duo?'linear-gradient(90deg,#d0202a 50%,#1f9a3c 50%)':'#fff';ch.style.transform=S.mirror?'scaleX(-1)':'';
-    const html=cur.map(([c,d])=>opt(t,c,h,d)).join('');
-    ch.innerHTML=single?`<div style="border:${h/5}px solid #000;padding:${h/5}px;line-height:0">${html}</div>`:html;
+    if(mi>=cur.length)mi=0;const bar=Math.max(2,h/5*VS.mkTh);
+    const html=cur.map(([c,d],i)=>`<span data-i="${i}" style="display:inline-block;position:relative;line-height:0">${opt(t,c,h,d)}${mko&&!single&&i===mi?`<i style="position:absolute;left:0;right:0;${VS.mkPos==='t'?'bottom':'top'}:${h*1.2}px;height:${bar}px;background:${VS.mkCol}"></i>`:''}</span>`).join('');
+    ch.innerHTML=single||crowd?`<div style="border:${h/5}px solid #000;padding:${single?h/5:h/2}px;line-height:0;display:flex;gap:${h}px">${html}</div>`:html;
     $('#lb').innerHTML=`<b>${vaLabel(lm)}</b><span>logMAR ${lm.toFixed(1)} · ${liveD?'لايف '+fmtD(liveD):S.dist+' m'} · ${(h/S.pxmm).toFixed(1)} mm</span>`;
     ls.set('valm',lm);if(!preset)ls.set('vat',t);
     snap=()=>`${vaLabel(lm)} (logMAR ${lm.toFixed(1)}) · ${OPTS.find(o=>o[0]===t)[1]} @ ${liveD?fmtD(liveD)+' (live)':S.dist+' m'}`;
     if(R.room&&R.role==='display'&&(src||n!==lastN)){lastN=n;R.room.emit('shown',{n}).catch(()=>{})}
   };
   remoteApply=s=>{lm=s.lm;t=s.t;duo=s.duo;single=s.single;S.mirror=s.mirror;src=s.cur;$('#ot').value=t;$('#sg').classList.toggle('on',single);$('#duo').classList.toggle('on',duo);$('#mir').classList.toggle('on',S.mirror);draw()};
-  $('#up').onclick=()=>{src=null;lm=Math.min(1,+(lm+.1).toFixed(1));draw(1)};
-  $('#dn').onclick=()=>{src=null;lm=Math.max(-.3,+(lm-.1).toFixed(1));draw(1)};
-  $('#nx').onclick=ch.onclick=()=>{src=null;draw(1)};
+  const LL=()=>{const a=(VS.lines&&VS.lines.length?VS.lines:LMALL).slice().sort((x,y)=>x-y);return a};
+  $('#up').onclick=()=>{src=null;const a=LL(),n=a.find(x=>x>lm+.001);lm=n==null?a[a.length-1]:n;draw(1)};
+  $('#dn').onclick=()=>{src=null;const a=LL(),n=a.slice().reverse().find(x=>x<lm-.001);lm=n==null?a[0]:n;draw(1)};
+  $('#nx').onclick=()=>{src=null;draw(1)};
+  ch.onclick=e=>{const sp=e.target.closest&&e.target.closest('[data-i]');if(mko&&sp){mi=+sp.dataset.i;draw();return}src=null;draw(1)};
+  $('#cw').onclick=e=>{crowd=!crowd;e.target.classList.toggle('on',crowd);draw()};
+  $('#mkb').onclick=e=>{mko=!mko;e.target.classList.toggle('on',mko);draw()};
   const setN=()=>{const n=$('#otn');if(n){n.textContent=otNote(t);n.style.display=otNote(t)?'':'none'}};setN();
   $('#ot').onchange=e=>{t=e.target.value;setN();draw(1)};
   $('#sg').onclick=e=>{single=!single;e.target.classList.toggle('on',single);draw(1)};
   $('#duo').onclick=e=>{duo=!duo;e.target.classList.toggle('on',duo);draw()};
   $('#mir').onclick=e=>{S.mirror=!S.mirror;save();e.target.classList.toggle('on',S.mirror);draw()};
-  acts={up:()=>$('#up').click(),dn:()=>$('#dn').click(),nx:()=>$('#nx').click(),sg:()=>$('#sg').click(),duo:()=>$('#duo').click()};
+  acts={up:()=>$('#up').click(),dn:()=>$('#dn').click(),nx:()=>$('#nx').click(),sg:()=>$('#sg').click(),duo:()=>$('#duo').click(),cr:()=>$('#cw').click(),mk:()=>$('#mkb').click(),mr:()=>{if(!mko)return $('#nx').click();mi=(mi+1)%Math.max(1,cur.length);draw()},ml:()=>{if(!mko)return $('#nx').click();mi=(mi-1+cur.length)%Math.max(1,cur.length);draw()}};
   if($('#ldb'))$('#ldb').onclick=e=>{const v=$('#lvd');if(stream){stopStream();cancelAnimationFrame(raf);liveD=null;v.style.display='none';e.target.classList.remove('on');draw();return}
     v.style.display='block';e.target.classList.add('on');faceRun(v,'user',(r,W,H)=>{const l=r.faceLandmarks&&r.faceLandmarks[0];if(!l)return;const d=faceDist(l,W,H);liveD=liveD?liveD*.85+d*.15:d;if(!ldd||Math.abs(liveD-ldd)/ldd>.03){ldd=liveD;draw()}},m=>m&&toast(m))};
   ro=new ResizeObserver(()=>draw());ro.observe(ch);
@@ -82,9 +87,9 @@ function duoTool(el){
 function contrastTool(el){
   let i=0;const N=16;let t=ls.get('cst','L'),cur=row(t,3);
   el.innerHTML=`<div class="chart" id="cc"></div><div class="ctl"><button id="up">◀ أعلى</button><div class="lbl" id="lb"></div><button id="dn">أقل ▶</button><button id="nx">تبديل</button></div><div class="ctl">${optSel(t)}</div><p class="note pad">زي Pelli-Robson: كل مجموعة أخف من اللي قبلها بـ 0.15 log. آخر مجموعة بتقرا منها حرفين على الأقل هي النتيجة. ارفع سطوع الشاشة للآخر. Pelli-Robson الأصلي بالحروف (Sloan)، والرموز التانية (E وC والأرقام والأشكال) للي مش بيقرا الإنجليزي أو للأطفال، ونتيجتها تقريبية.</p>`;
-  const draw=()=>{const lcs=i*.15,C=10**-lcs,v=Math.round(255*(1-C)**(1/2.2)),col=`rgb(${v},${v},${v})`,c=$('#cc'),h=Math.min(c.clientWidth/7,c.clientHeight*.6);
+  const draw=()=>{const lcs=i*.15,C=10**-lcs,v=Math.round(255*(1-C)**(1/2.2)),col=`rgb(${v},${v},${v})`,c=$('#cc'),hf=Math.min(c.clientWidth/7,c.clientHeight*.6),h=VS.cs==='fit'?hf:Math.min(hFor(+VS.cs,(VS.dCon||S.dist)*1000),c.clientWidth/4,c.clientHeight*.8);
     c.style.gap=h*.5+'px';c.innerHTML=cur.map(([x,d])=>opt(t,x,h,d,col)).join('');
-    $('#lb').innerHTML=`<b>logCS ${lcs.toFixed(2)}</b><span>contrast ${(C*100).toFixed(C<.1?1:0)}%</span>`;snap=()=>`logCS ${lcs.toFixed(2)} (${t})`};
+    $('#lb').innerHTML=`<b>logCS ${lcs.toFixed(2)}</b><span>contrast ${(C*100).toFixed(C<.1?1:0)}%${VS.cs==='fit'?'':' · '+vaLabel(+VS.cs)+' @ '+(VS.dCon||S.dist)+' m'}</span>`;snap=()=>`logCS ${lcs.toFixed(2)} (${t})`};
   const nw=()=>{cur=row(t,3);draw()};
   $('#up').onclick=()=>{i=Math.max(0,i-1);nw()};$('#dn').onclick=()=>{i=Math.min(N-1,i+1);nw()};$('#nx').onclick=nw;
   $('#ot').onchange=e=>{t=e.target.value;ls.set('cst',t);nw()};
@@ -118,7 +123,7 @@ function amslerTool(el){
 function astigTool(el){
   el.innerHTML=`<div class="chart" id="ac"></div><p class="note pad">غطّي عين. لو فيه خطوط شايفها أغمق أو أوضح من الباقي، الرقم اللي جنبها بيدّي فكرة عن محور الاستجماتيزم (المحور ≈ أصغر رقم × 30).</p>`;
   const draw=()=>{const c=$('#ac'),w=fit(c)-16;let s='';
-    for(let k=0;k<12;k++)s+=`<g transform="rotate(${-k*15} 50 50)"><line x1="14" y1="50" x2="44" y2="50" stroke="#000" stroke-width="1.6"/><line x1="56" y1="50" x2="86" y2="50" stroke="#000" stroke-width="1.6"/></g>`;
+    const st=VS.fan||15;for(let k=0;k<180/st;k++)s+=`<g transform="rotate(${-k*st} 50 50)"><line x1="14" y1="50" x2="44" y2="50" stroke="#000" stroke-width="1.6"/><line x1="56" y1="50" x2="86" y2="50" stroke="#000" stroke-width="1.6"/></g>`;
     for(let h=1;h<=12;h++){const a=(h*30-90)*RAD;s+=`<text x="${50+43*Math.cos(a)}" y="${50+43*Math.sin(a)+2.2}" font-size="6" font-family="Figtree" text-anchor="middle">${h}</text>`}
     c.innerHTML=`<svg width="${w}" height="${w}" viewBox="0 0 100 100">${s}<circle cx="50" cy="50" r="2" fill="#e6261f"/></svg>`};
   ro=new ResizeObserver(draw);ro.observe($('#ac'));
@@ -158,7 +163,7 @@ function d15Tool(el){
 }
 
 function worthTool(el){
-  el.innerHTML=`<div class="chart" id="wc" style="background:#000"></div><p class="note pad">محتاج نضارة أحمر/أخضر (الأحمر على العين اليمين). 4 نقط = طبيعي، 2 = كبت اليمين، 3 = كبت الشمال، 5 = رؤية مزدوجة.</p>`;
+  el.innerHTML=`<div class="chart" id="wc" style="background:#000"></div><p class="note pad">محتاج نضارة أحمر/أخضر (الأحمر على العين ${VS.red?'الشمال':'اليمين'}). 4 نقط = طبيعي، 2 (أحمر بس) = كبت العين ${VS.red?'اليمين':'الشمال'}، 3 (أخضر بس) = كبت العين ${VS.red?'الشمال':'اليمين'}، 5 = رؤية مزدوجة.</p>`;
   const draw=()=>{const c=$('#wc'),w=fit(c)*.7;const k=RG();c.innerHTML=`<svg width="${w}" height="${w}" viewBox="0 0 100 100"><circle cx="50" cy="18" r="12" fill="${rgb(k.r)}"/><circle cx="18" cy="50" r="12" fill="${rgb(k.g)}"/><circle cx="82" cy="50" r="12" fill="${rgb(k.g)}"/><circle cx="50" cy="82" r="12" fill="#fff"/></svg>`};
   ro=new ResizeObserver(draw);ro.observe($('#wc'));
 }
@@ -269,17 +274,17 @@ function oknTool(el){
   const oc=$('#oc'),set=(a,d)=>{ax=a;dir=d};
   $('#dl').onclick=()=>set('x',-1);$('#dr').onclick=()=>set('x',1);$('#du').onclick=()=>set('y',-1);$('#dd').onclick=()=>set('y',1);
   $('#sp').oninput=e=>{sp=+e.target.value;ls.set('oknsp',sp)};$('#sw').oninput=e=>{sw=+e.target.value;ls.set('oknsw',sw)};
-  const f=t=>{const dt=last?(t-last)/1000:0;last=t;pos+=dir*sp*dt;oc.style.background=`repeating-linear-gradient(${ax==='x'?90:180}deg,#000 0 ${sw}px,#fff ${sw}px ${2*sw}px)`;oc.style.backgroundPosition=ax==='x'?`${pos}px 0`:`0 ${pos}px`;raf=requestAnimationFrame(f)};
+  const f=t=>{const dt=last?(t-last)/1000:0;last=t;pos+=dir*sp*dt;oc.style.background=`repeating-linear-gradient(${ax==='x'?90:180}deg,#000 0 ${sw}px,#fff ${sw}px ${2*sw}px)`;oc.style.backgroundPosition=ax==='x'?`${pos}px 0`:`0 ${pos}px`;raf=requestAnimationFrame(f)};const cpd=()=>{const mm=2*sw/S.pxmm,deg=Math.atan(mm/(VS.dOkn*10))*180/Math.PI;return (1/deg).toFixed(2)};const ol=document.createElement('p');ol.className='note pad';el.appendChild(ol);const ou=()=>{ol.textContent=`على بعد ${VS.dOkn} سم: الخط الواحد (أسود + أبيض) ≈ ${cpd()} cycle/degree.`};ou();$('#sw').addEventListener('input',ou);
   raf=requestAnimationFrame(f);
 }
 
 function targetTool(el){
-  const T=[['fix','Fixation +'],['red','Red target'],['dot','Small dot'],['white','White light'],['blue','Blue light']];let t='fix';
+  const T=[['fix','Fixation +'],['dig','Fixation رقم'],['red','Red target'],['dot','Small dot'],['lt','Light spot'],['white','White light'],['blue','Blue light']];let t='fix',dg=pick(DIG,1)[0],dgt=null;
   el.innerHTML=`<div class="chart" id="tc"></div><div class="ctl">${T.map(([k,n])=>`<button data-k="${k}" class="en">${n}</button>`).join('')}</div>`;
-  const draw=()=>{const c=$('#tc'),w=fit(c);c.style.background=t==='blue'?'#0033ff':'#fff';
+  const draw=()=>{const c=$('#tc'),w=fit(c);c.style.background=t==='blue'?'#0033ff':t==='lt'?'#000':'#fff';if(t==='lt'){c.innerHTML=`<div style="width:${VS.ltS}px;height:${VS.ltS}px;border-radius:50%;background:#fff;box-shadow:0 0 ${VS.ltS/3}px #fff;${VS.ltP==='pulse'?'animation:ltp 1.2s ease-in-out infinite':''}"></div><style>@keyframes ltp{50%{opacity:.25;transform:scale(.85)}}</style>`;el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===t));return}if(t==='dig'){const h=hFor(VS.fxVA,S.dist*1000);c.innerHTML=`<div style="position:relative;width:${w*.6}px;height:${w*.6}px;display:flex;align-items:center;justify-content:center"><svg style="position:absolute;inset:0" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.6" fill="none" stroke="#0a5cff" stroke-width=".3"/><path d="M5 0v2.2M5 7.8v2.2M0 5h2.2M7.8 5h2.2" stroke="#0a5cff" stroke-width=".3"/></svg>${opt('N',dg,h)}</div>`;el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===t));return}
     c.innerHTML=t==='fix'?`<svg width="${w*.3}" height="${w*.3}" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="#000" stroke-width="1.2"/></svg>`:t==='red'?`<div style="width:${w*.45}px;height:${w*.45}px;border-radius:50%;background:#e30000"></div>`:t==='dot'?`<div style="width:${3*S.pxmm}px;height:${3*S.pxmm}px;border-radius:50%;background:#000"></div>`:'';
     el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===t))};
-  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{t=b.dataset.k;draw()});
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{t=b.dataset.k;clearInterval(dgt);if(t==='dig'){dgt=setInterval(()=>{dg=pick(DIG.filter(x=>x!==dg),1)[0];draw()},VS.fxInt*1000);CL.push(()=>clearInterval(dgt))}draw()});
   ro=new ResizeObserver(draw);ro.observe($('#tc'));
 }
 
