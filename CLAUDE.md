@@ -18,7 +18,7 @@ Owner: an Egyptian ophthalmologist. Reply to him in Egyptian Arabic, short (mobi
 - Claude artifact slug 1d5797a7-b79e-4380-a137-88deb8cd3d4a (multi-file, same files).
 
 ## Structure (classic scripts, shared globals, load order matters)
-index.html loads: js/core.js, charts.js, camera.js, calc.js, ext.js, ref.js, plus.js (overrides/extends tools: swipe, kids, color keypad, g9 video, Auto VA voice), guide.js (GD why/how per tool id, hlpTool, toolTip), learn.js, learn-peds.js, learn-optics.js, learn-glc.js, learn-cor.js, main.js (last).
+index.html loads: js/core.js, charts.js, camera.js, calc.js, ext.js, ref.js, plus.js (overrides/extends tools: swipe, kids, color keypad, g9 video, Auto VA voice), guide.js (GD why/how per tool id, hlpTool, toolTip), tools2.js (v2.4: kst calc, ambTool, piolTool, PH.cd, schoberTool override; adds GD entries), learn.js, learn-peds.js, learn-optics.js, learn-glc.js, learn-cor.js, main.js (last).
 - core.js: helpers ($, esc, ls = localStorage wrapper with `vt_` prefix, toast, beep, later, fbtn), APP_VER + NOTES (what's new).
 - main.js: registry `T` = [id, group, nameEN, descAR, fn, icon]; groups G (fav, charts, tests, cam, clin, learn, calc, set); route() by location.hash.
 - ext.js: EN translations (EN, DESC_EN) and specialty home lists (SPT).
@@ -46,3 +46,4 @@ Pages are 1-based PDF pages of the owner's files (Wills 9th: ch1 p40, ch2 50, ch
    `git -c push.negotiate=true push origin HEAD`. Check builds with `gh run list -R osamasaad050505-wq/vision-tools`.
    Do NOT use the old Composio/xz+base64 method (it wastes tokens).
 5. Check Actions: "Android APK" and "pages build and deployment" succeed.
+- Element ids inside tools must not clash with global ids in index.html (top,lng,eye,home,cal,q,groups,verl,tv,bar,back,tt,rb,fav,sv,body,sheet,shv,shn,shx,toast,upd,updt,updx,print) because $() is document-wide.

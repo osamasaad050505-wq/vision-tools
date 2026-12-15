@@ -74,7 +74,7 @@ function libTool(el){
     $('#bk').onclick=()=>{LIBSTATE.hl='';list()};
     let pdf;try{pdf=await openDoc(id)}catch(e){$('#pg').innerHTML=`<p style="color:#fff;padding:20px">${/fetch|import|module/i.test(String(e))?'عارض الـ PDF محتاج نت أول مرة.':'مقدرتش أفتح الملف.'}</p>`;return}
     let rendering=null;
-    const draw=async()=>{const n=Math.max(1,Math.min(d.pages,LIBSTATE.page));LIBSTATE.page=n;$('#pn').value=n;const p=await pdf.getPage(n),W=Math.max(280,$('#pg').clientWidth-20),v0=p.getViewport({scale:1}),sc=W/v0.width*LIBSTATE.zoom,v=p.getViewport({scale:sc}),dpr=Math.min(2,devicePixelRatio||1);
+    const draw=async()=>{const n=Math.max(1,Math.min(d.pages,LIBSTATE.page));LIBSTATE.page=n;$('#pn').value=n;const p=await pdf.getPage(n);if(!$('#pg'))return;const W=Math.max(280,$('#pg').clientWidth-20),v0=p.getViewport({scale:1}),sc=W/v0.width*LIBSTATE.zoom,v=p.getViewport({scale:sc}),dpr=Math.min(2,devicePixelRatio||1);
       const c=document.createElement('canvas');c.width=v.width*dpr;c.height=v.height*dpr;c.style.width=v.width+'px';c.style.height=v.height+'px';c.style.background='#fff';
       if(rendering)try{rendering.cancel()}catch(e){}rendering=p.render({canvasContext:c.getContext('2d'),viewport:v,transform:[dpr,0,0,dpr,0,0]});try{await rendering.promise}catch(e){return}
       const box=document.createElement('div');box.style.cssText='position:relative;display:inline-block';box.appendChild(c);
