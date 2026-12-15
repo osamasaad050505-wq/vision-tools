@@ -14,7 +14,7 @@ const CJC={id:'cj',t:'Conjunctiva وExternal',lessons:[
  <li><b>HSV:</b> في عين واحدة، وfollicles، وvesicles على الجفن. Antiviral.</li></ul>
  <p><b>Bacterial:</b> إفرازات صديدية، وpapillae. الخفيف غالبًا بيخف لوحده. وantibiotic واسع (trimethoprim/polymyxin أو fluoroquinolone).</p>
  <p><b>Gonococcal (hyperacute):</b> صديد كتير جدًا بيرجع بسرعة بعد ما نمسحه، وchemosis، وخطر <b>perforation</b> القرنية. طوارئ: Gram stain وculture، و<b>ceftriaxone systemic</b> مع تغطية الـ chlamydia، وغسيل بالمحلول، ونفحص القرنية كل يوم.</p>
- <p><b>Neonatal:</b> chemical (أول يوم)، وgonococcal (2–4 أيام)، وchlamydia (5–14 يوم، وعلاجها systemic erythromycin عشان الـ pneumonia)، وHSV. والوقاية: erythromycin 0.5% ointment.</p>
+ <p><b>Neonatal:</b> chemical (أول يوم)، وgonococcal (3–4 أيام، Wills 8.9)، وchlamydia (5–14 يوم، وعلاجها systemic erythromycin عشان الـ pneumonia)، وHSV. والوقاية: erythromycin 0.5% ointment.</p>
  <p><b>الـ Conjunctivitis PPP:</b> ماينفعش نستخدم antibiotic أو ستيرويد عشوائي. والـ conjunctivitis المزمنة أو اللي مش بتستجيب ممكن تكون ورم، أو MMP، أو chlamydia. والتعقيم بـ <b>bleach مخفف 1:10</b> (الـ alcohol والـ hydrogen peroxide مش كفاية). وفيه تطعيم zoster لكل اللي عندهم 50 سنة أو أكتر.</p>
  ${DIFF('<b>مدة العدوى في الـ viral conjunctivitis:</b> Wills بيقول حوالي <b>10–12 يوم</b> من البداية. والـ Conjunctivitis PPP بيقول غالبًا <b>10–14 يوم</b>.')}
  ${DIFF('<b>جرعة الـ ceftriaxone في الـ gonococcal conjunctivitis عند الكبار:</b> Wills بيدّي <b>1 جم IM</b> مرة واحدة مع azithromycin 1 جم بالبُق. والـ Conjunctivitis PPP بيدّي <b>500 مج IM</b> مرة واحدة، وغالبًا مع azithromycin أو doxycycline. ولو القرنية متأثرة، Wills بيدخّل المريض المستشفى ويدّي 1 جم IV.')}`,

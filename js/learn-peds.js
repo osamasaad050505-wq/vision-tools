@@ -107,7 +107,7 @@ const PEDS={id:'peds',t:'Pediatric Ophthalmology',lessons:[
  match:{title:'وصّل الاختبار باللي بيقيسه',pairs:[['Cover–uncover','وجود tropia'],['Alternate cover','الانحراف الكلي من غير قياس'],['Prism + alternate cover','مقدار الانحراف الكلي'],['Simultaneous prism cover','الانحراف الظاهر']],src:EX('Binocular alignment',14)}},
 
 {id:'p-eso',t:'Esotropia',k:'esotropia infantile accommodative ac/a bifocal convergence excess',src:[EX('Section I',10),W('8.6',495)],tool:'stq',
- body:`<p><b>Infantile:</b> قبل 6 شهور، زاوية كبيرة (غالبًا أكتر من 40 PD) وثابتة، وكتير cross-fixation. ممكن يظهر بعدين DVD أو latent nystagmus أو IO overaction. الحول المتقطع في أول 3 شهور ممكن يختفي لوحده، خصوصًا لو متغيّر أو أقل من 40 PD. الجراحة بدري بتحسّن النتيجة الحسية، والوصول لحدود 10 PD قبل سنتين بيزوّد فرصة الـ binocularity.</p>
+ body:`<p><b>Infantile:</b> قبل 6 شهور، زاوية كبيرة (غالبًا أكتر من 40 PD) وثابتة، وكتير cross-fixation. ممكن يظهر بعدين DVD أو latent nystagmus أو IO overaction. الحول تحت 4 شهور ممكن يختفي لوحده، خصوصًا لو متقطع أو متغيّر أو أقل من 40 PD (Esotropia PPP). الجراحة بدري بتحسّن النتيجة الحسية، والوصول لحدود 10 PD قبل سنتين بيزوّد فرصة الـ binocularity.</p>
  <p><b>Accommodative:</b> غالبًا من سنة لـ 4 سنين (متوسط حوالي سنتين ونص في Wills)، ومعاها hyperopia (في Wills من +3 لـ +10، والمتوسط +4.75). <b>Refractive</b> (AC/A طبيعي): النضارة الكاملة بتعدّل الحول. <b>High AC/A</b>: البعيد مظبوط بالنضارة، بس فيه eso للقريب أكتر بـ 10 PD أو أكتر (convergence excess)، وممكن bifocal +2.50 لـ +3.00.</p>
  <p><b>Partially accommodative:</b> النضارة بتحسّن بس مش بتعدّل كله، والباقي غالبًا جراحة.</p>
  <p><b>Acquired nonaccommodative:</b> نفس الزاوية بعيد وقريب. لو حادة ومعاها علامات عصبية، تقييم وأشعة بسرعة. وWills بيقول في طفل أكبر من 6 سنين نعتبرها posterior fossa لحد ما يثبت العكس.</p>
@@ -175,7 +175,7 @@ const PEDS={id:'peds',t:'Pediatric Ophthalmology',lessons:[
  <p><b>الفحص:</b> ≤ 1500 جم أو ≤ 30 أسبوع. أول فحص عند 31–32 أسبوع postmenstrual أو 4 أسابيع بعد الولادة، أيهما أبعد. <b>العلاج:</b> ليزر خلال 48–72 ساعة، أو anti-VEGF خصوصًا للـ aggressive في Zone I أو posterior Zone II، مع متابعة أطول بسبب الرجوع المتأخر.</p>
  <p><b>FEVR</b> شبهها بس وراثية، وغالبًا مش متماثلة، ومن غير تاريخ ولادة مبكرة.</p>`,
  keys:[['Screening','≤ 1500 g أو ≤ 30 أسبوع'],['أول فحص','31–32 أسبوع PMA أو 4 أسابيع بعد الولادة (الأبعد)'],['Type 1','يتعالج خلال 48–72 ساعة'],['Zone I','ضعف مسافة الديسك–الفوفيا حوالين الديسك']],
- mcq:[{q:'مولود 27 أسبوع. أول فحص ROP:',o:['بعد 4 أسابيع من الولادة (31 أسبوع PMA)','عند 31–32 أسبوع PMA أو 4 أسابيع بعد الولادة، أيهما أبعد','عند الخروج من الحضانة','عند 40 أسبوع'],a:1,src:W('8.2',483)},
+ mcq:[{q:'مولود 27 أسبوع. أول فحص ROP:',o:['بعد أسبوعين من الولادة','عند 31–32 أسبوع PMA أو 4 أسابيع بعد الولادة، أيهما أبعد','عند الخروج من الحضانة','عند 40 أسبوع'],a:1,src:W('8.2',483)},
   {q:'أنهي حالة Type 1 ROP؟',o:['Zone II stage 3 من غير plus','Zone I stage 1 من غير plus','Zone II stage 2 مع plus','Zone III stage 2'],a:2,src:W('8.2',482)},
   {q:'Stage 4B معناها:',o:['انفصال جزئي من غير الفوفيا','انفصال جزئي فيه الفوفيا','انفصال كامل','Ridge مع neovascularization'],a:1,src:W('8.2',479)},
   {q:'حاجة بتفرّق FEVR عن ROP:',o:['وجود neovascularization','تاريخ عائلي ومفيش ولادة مبكرة','الإصابة من ناحية الودن','ممكن تعمل انفصال'],a:1,src:W('8.3',486)}],
