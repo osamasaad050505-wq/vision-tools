@@ -154,9 +154,24 @@ function renderHome(q=''){
   cal.innerHTML=S.cal?`<div><b>الشاشة متعايرة</b><span class="en">${S.pxmm.toFixed(2)} px/mm · ${S.dist} m · ${S.near} cm</span></div><a href="#cal">تعديل</a>`:`<div><b>عاير الشاشة الأول</b><span>من غيرها مقاسات اللوحات مش هتبقى مضبوطة</span></div><a href="#cal"><button class="on">معايرة بكارت بنكي</button></a>`;
   const ql=q.trim().toLowerCase(),sp=ls.get('spec','all'),dsc=t=>LANG==='en'&&DESC_EN[t[0]]?DESC_EN[t[0]]:t[3];
   const chips=`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px"><span style="color:var(--mute);font-size:14px">${tr('تخصصك:')}</span>${SPEC.map(([k,a,e])=>`<button data-sp="${k}" class="${sp===k?'on':''}" style="min-height:38px;border-radius:99px">${LANG==='en'?e:a}</button>`).join('')}</div>`;
+  const vw=ls.get('view','type'),fk=ql?'all':ls.get('vkind','all'),sb=ql?'all':ls.get('vsub','all');
+  const pill=(a,k,v,on)=>`<button ${a}="${k}" class="${on?'on':''}" style="min-height:38px;border-radius:99px">${v}</button>`;
+  const vrow=`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px"><span style="color:var(--mute);font-size:14px">${tr('اعرض:')}</span>${pill('data-vw','type',tr('حسب النوع'),vw==='type')}${pill('data-vw','sub',tr('حسب التخصص'),vw==='sub')}</div>`;
+  const tile=t=>`<a class="tile" href="#${t[0]}"><svg viewBox="0 0 48 48" aria-hidden="true">${icon(t)}</svg><div><b>${t[2]}</b><span>${dsc(t)}</span></div></a>`;
+  const qf=t=>!ql||(t[2]+' '+t[3]+' '+(DESC_EN[t[0]]||'')).toLowerCase().includes(ql);
+  const sec=(n,c,ts)=>ts.length?`<section class="grp"><h2><i style="background:${c}"></i>${tr(n)}</h2><div class="tiles">${ts.map(tile).join('')}</div></section>`:'';
+  if(vw==='sub'){
+    const srow=`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${pill('data-sb','all',tr('الكل'),sb==='all')}${SUB.map(([k,a,e])=>pill('data-sb',k,LANG==='en'?e:a,sb===k)).join('')}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${[['all','الكل'],['t','اختبارات وقياسات'],['d','قرار وحسابات']].map(([k,v])=>pill('data-fk',k,tr(v),fk===k)).join('')}</div>`;
+    const cols=['var(--blue)','var(--red)','var(--purple)','var(--green)','#c1121f','var(--amber)','#0a5cff','var(--purple)','var(--green)','var(--mute)'];
+    const seen=new Set();$('#groups').innerHTML=vrow+srow+(SUB.map(([k,a,e,L],i)=>sb!=='all'&&sb!==k?'':sec(LANG==='en'?e:a,cols[i],L.map(id=>T.find(t=>t[0]===id)).filter(t=>t&&qf(t)&&(!ql||!seen.has(t[0])&&seen.add(t[0]))&&(fk==='all'||KIND[t[1]]===fk||KIND[t[1]]==='l')))).join('')+(sb==='all'&&fk==='all'?sec('ريموت وإعدادات','var(--mute)',T.filter(t=>t[1]==='set'&&qf(t))):'')||'<p class="note">مفيش نتايج.</p>');
+  }else{
   const RC=ls.get('recent',[]).filter(id=>T.some(t=>t[0]===id));const GG=[...(RC.length?[['rec',tr('آخر حاجات فتحتها'),'var(--mute)']]:[]),...(sp!=='all'&&SPT[sp]?[['you',tr('ليك'),'var(--blue)'],...G]:G)];
-  $('#groups').innerHTML=chips+(GG.map(([g,n,c])=>{const ts=(g==='rec'?RC.map(f=>T.find(t=>t[0]===f)):g==='you'?SPT[sp].map(f=>T.find(t=>t[0]===f)).filter(Boolean):g==='fav'?favs.map(f=>T.find(t=>t[0]===f)).filter(Boolean):T.filter(t=>t[1]===g)).filter(t=>!ql||(t[2]+' '+t[3]+' '+(DESC_EN[t[0]]||'')).toLowerCase().includes(ql));
-    return ts.length?`<section class="grp"><h2><i style="background:${c}"></i>${tr(n)}</h2><div class="tiles">${ts.map(t=>`<a class="tile" href="#${t[0]}"><svg viewBox="0 0 48 48" aria-hidden="true">${icon(t)}</svg><div><b>${t[2]}</b><span>${dsc(t)}</span></div></a>`).join('')}</div></section>`:''}).join('')||'<p class="note">مفيش نتايج.</p>');
+  $('#groups').innerHTML=vrow+chips+(GG.map(([g,n,c])=>sec(n,c,(g==='rec'?RC.map(f=>T.find(t=>t[0]===f)):g==='you'?SPT[sp].map(f=>T.find(t=>t[0]===f)).filter(Boolean):g==='fav'?favs.map(f=>T.find(t=>t[0]===f)).filter(Boolean):T.filter(t=>t[1]===g)).filter(qf))).join('')||'<p class="note">مفيش نتايج.</p>');
+  }
+  const G2=$('#groups'),rr=()=>renderHome($('#q').value);
+  G2.querySelectorAll('[data-vw]').forEach(b=>b.onclick=()=>{ls.set('view',b.dataset.vw);rr()});
+  G2.querySelectorAll('[data-sb]').forEach(b=>b.onclick=()=>{ls.set('vsub',b.dataset.sb);rr()});
+  G2.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ls.set('vkind',b.dataset.fk);rr()});
   $('#groups').querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{ls.set('spec',b.dataset.sp);renderHome($('#q').value)});
 }
 function stop(){CL.forEach(f=>{try{f()}catch(e){}});CL=[];if(rec){try{rec.stop()}catch(e){}rec=null}stopStream();remoteApply=null;rUI=null;acts=null;learnCb=null;keySpy=null;if(ro){ro.disconnect();ro=null}cancelAnimationFrame(raf);TM.forEach(clearTimeout);TM=[];keys=null;snap=null;$('#sheet').classList.remove('show')}

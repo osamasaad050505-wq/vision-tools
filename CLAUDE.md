@@ -47,3 +47,4 @@ Pages are 1-based PDF pages of the owner's files (Wills 9th: ch1 p40, ch2 50, ch
    Do NOT use the old Composio/xz+base64 method (it wastes tokens).
 5. Check Actions: "Android APK" and "pages build and deployment" succeed.
 - Element ids inside tools must not clash with global ids in index.html (top,lng,eye,home,cal,q,groups,verl,tv,bar,back,tt,rb,fav,sv,body,sheet,shv,shn,shx,toast,upd,updt,updx,print) because $() is document-wide.
+- Home has two views (ls 'view': type|sub). SUB in ext.js maps subspecialties → tool ids; KIND maps group → t (test) / d (decision) / l / s. Add every new tool id to at least one SUB list.
