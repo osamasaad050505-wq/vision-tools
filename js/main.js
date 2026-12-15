@@ -214,12 +214,29 @@ function stgTool(b){
   const lang=LANG==='en'?'en':'ar',th=ls.get('theme',''),btn=(k,v,on,l)=>`<button data-${k}="${v}" style="${on?'background:var(--blue);color:#fff':''}">${l}</button>`;
   const links=[['cal','معايرة الشاشة والمسافات'],['rgc','ظبط الأحمر والأخضر'],['btr','ريموت بلوتوث أو كيبورد'],['rmt','تحكّم من موبايل تاني'],['bak','نسخ احتياطي ونقل البيانات'],['log','سجل النتايج']];
   b.innerHTML=`<div class="pad" style="display:grid;gap:18px;max-width:640px">
+  <input id="sq" type="search" placeholder="دوّر في الإعدادات…" style="padding:12px;border-radius:12px;font-size:16px">
+  <section><h3>التحديثات والمشاركة</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="upc">فيه تحديث جديد؟</button><button id="shr">شارك التطبيق</button></div><div id="upr" style="margin-top:8px"></div></section>
   <section><h3>اللغة</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${btn('lg','ar',lang==='ar','العربية')}${btn('lg','en',lang==='en','English')}</div></section>
   <section><h3>المظهر</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${btn('th','',!th,'تلقائي')}${btn('th','light',th==='light','فاتح')}${btn('th','dark',th==='dark','غامق')}</div></section>
   <section><h3>إعدادات تانية</h3><div style="display:grid;gap:6px">${links.map(([id,l])=>`<a href="#${id}" style="padding:10px 12px;border-radius:10px;background:var(--card);color:inherit;text-decoration:none">${l}</a>`).join('')}</div></section>
   <section><h3>حول التطبيق</h3><p><b>أدوات النظر</b> · نسخة <b dir="ltr">${APP_VER}</b></p><p style="color:var(--mute)">الجديد في النسخة دي: ${NOTES}</p>
   <p style="color:var(--mute)">المصادر: The Wills Eye Manual، وأدلة AAO Preferred Practice Patterns المجانية، ومذكرة البصريات للنشار. المحتوى معاد صياغته للتعليم، وملفات الـ PDF بتفضل على جهازك بس.</p>
   <p style="color:var(--mute)">للاستخدام الشخصي والتعليمي، ومش بديل عن كشف عند دكتور عيون.</p></section></div>`;
+  const PG='https://osamasaad050505-wq.github.io/vision-tools/',APK='https://github.com/osamasaad050505-wq/vision-tools/releases/download/android-latest/vision-tools.apk',nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+  const vnum=v=>String(v).split('.').map(Number),newer=(a,c)=>{const x=vnum(a),y=vnum(c);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
+  $('#upc').onclick=async()=>{const r=$('#upr');r.textContent='بدوّر…';
+    try{const t=await(await fetch(PG+'js/core.js?t='+Date.now(),{cache:'no-store'})).text(),m=t.match(/APP_VER='([\d.]+)'/);if(!m)throw 0;const v=m[1];
+      r.innerHTML=newer(v,APP_VER)?`<p>فيه نسخة جديدة <b dir="ltr">${v}</b> (عندك <span dir="ltr">${APP_VER}</span>).</p><div style="display:flex;gap:8px;flex-wrap:wrap">${nat?`<a class="btn" href="${APK}" target="_blank" rel="noopener"><button>نزّل الـ APK الجديد</button></a>`:'<button id="rld">حدّث الصفحة</button>'}</div><p class="note">على الموبايل: نزّل الـ APK وسطّبه فوق القديم، وبياناتك هتفضل زي ما هي.</p>`:`<p>عندك آخر نسخة <b dir="ltr">${APP_VER}</b>.</p>`;
+      const rl=$('#rld');if(rl)rl.onclick=async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(x=>x.update()))}catch(e){}location.reload()}}
+    catch(e){r.innerHTML=`<p>مقدرتش أوصل للسيرفر. اتأكد من النت، أو افتح صفحة التطبيق على GitHub.</p><a href="${PG}" target="_blank" rel="noopener">${PG}</a>`}};
+  $('#shr').onclick=async()=>{const txt='أدوات النظر: لوحات واختبارات ودروس عيون بالعربي.\nعلى المتصفح: '+PG+'\nتطبيق أندرويد: '+APK;
+    if(navigator.share){try{await navigator.share({title:'أدوات النظر',text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
+    try{await navigator.clipboard.writeText(txt);toast('اتنسخ اللينك')}catch(e){}
+    $('#upr').innerHTML=`<p style="white-space:pre-line">${txt}</p><a href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener"><button>ابعته واتساب</button></a>`};
+  const SYN={'اللغة':'language lang english عربي انجليزي','المظهر':'theme dark light غامق فاتح ليلي','التحديثات والمشاركة':'update share version apk تحديث مشاركة نسخة واتساب','إعدادات تانية':'calibration remote bluetooth backup log معايرة ريموت','حول التطبيق':'about version نسخة مصادر'};
+  $('#sq').oninput=e=>{const q=e.target.value.trim().toLowerCase();b.querySelectorAll('section').forEach(sc=>{const h=sc.querySelector('h3').textContent,hm=!q||(h+' '+(SYN[h]||'')).toLowerCase().includes(q);let any=hm;
+    sc.querySelectorAll(':scope>div>a').forEach(a=>{const m=hm||a.textContent.toLowerCase().includes(q);a.style.display=m?'':'none';if(m)any=true});
+    if(!any&&sc.textContent.toLowerCase().includes(q))any=true;sc.style.display=any?'':'none'})};
   b.onclick=e=>{const l=e.target.closest('[data-lg]'),t=e.target.closest('[data-th]');
     if(l&&l.dataset.lg!==lang){LANG=l.dataset.lg;ls.set('lang',LANG);location.reload()}
     if(t){const v=t.dataset.th;ls.set('theme',v);if(v)document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme;stgTool(b)}};
