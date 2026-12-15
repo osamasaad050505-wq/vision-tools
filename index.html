@@ -112,7 +112,7 @@ th{font-size:13px;color:var(--mute)}
 .rprev span.ok{outline:3px solid var(--green);outline-offset:4px;border-radius:6px}.rprev span.no{outline:3px solid var(--red);outline-offset:4px;border-radius:6px}
 .qr{background:#fff;padding:12px;border-radius:16px;display:inline-block;line-height:0}.qr svg{width:min(60vw,240px);height:auto}
 .big{font:800 40px/1 Figtree,sans-serif;letter-spacing:.15em;direction:ltr}
-#print{display:none}
+#print{display:none}#top,#home,#tv .pad{zoom:var(--zm,1)}#tv .pad .pad{zoom:1}
 @media print{body>*{display:none!important}#print{display:block!important;color:#000;font:12pt/1.4 "IBM Plex Sans Arabic",sans-serif}#print table{font-size:10pt}#print td,#print th{border:1px solid #999}}
 #toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#10131a;color:#fff;padding:10px 16px;border-radius:12px;z-index:10;display:none}
 </style>
@@ -122,7 +122,8 @@ th{font-size:13px;color:var(--mute)}
 </section>
 <div id="sheet" role="dialog" aria-label="حفظ النتيجة">
   <b>حفظ النتيجة في السجل</b><div id="shv" class="en" style="color:var(--mute);font-size:14px;text-align:right"></div>
-  <input id="shn" placeholder="ملاحظة (اختياري، بلاش أسماء)">
+  <select id="shp" aria-label="المريض" hidden></select>
+  <input id="shn" placeholder="ملاحظة (اختياري)">
   <div class="row"><button data-e="OD">OD يمين</button><button data-e="OS">OS شمال</button><button data-e="OU">OU</button><button data-e="">بدون</button><button id="shx">إلغاء</button></div>
 </div>
 <div id="toast"></div>
@@ -139,6 +140,7 @@ th{font-size:13px;color:var(--mute)}
 <script src="js/guide.js"></script>
 <script src="js/tools2.js"></script>
 <script src="js/opts.js"></script>
+<script src="js/pt.js"></script>
 <script src="js/learn.js"></script>
 <script src="js/learn-peds.js"></script>
 <script src="js/learn-optics.js"></script>

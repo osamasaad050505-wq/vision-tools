@@ -142,6 +142,7 @@ const T=[
  ['btr','set','Bluetooth remote','ريموت بلوتوث أو كيبورد أو دراع',btTool,'btr'],
  ['bak','set','Backup & restore','نقل الإعدادات والسجل',bakTool,'bak'],
  ['cal','set','Screen calibration','معايرة الشاشة والمسافات',calTool,'cal'],
+ ['pt','set','Patient files','ملفات المرضى وتقارير PDF',ptTool,'log'],
  ['log','set','Results log','سجل النتايج المحفوظة',logTool,'log'],
  ['hlp','set','How to use','شرح كل اختبار: ليه وإزاي',hlpTool,'hlp'],
  ['vst','set','Test settings','إعدادات اللوحات والاختبارات والمسافات',vstTool,'stg'],
@@ -190,9 +191,9 @@ function route(){
 }
 $('#back').onclick=()=>{location.hash=''};
 $('#fav').onclick=()=>{const id=cur[0];favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];ls.set('favs',favs);$('#fav').classList.toggle('on',favs.includes(id));toast(favs.includes(id)?'اتضافت للمفضلة':'اتشالت من المفضلة')};
-$('#sv').onclick=()=>{if(!snap){toast('مفيش نتيجة لسه في الأداة دي');return}$('#shv').textContent=snap();$('#shn').value='';$('#sheet').classList.add('show')};
+$('#sv').onclick=()=>{if(!snap){toast('مفيش نتيجة لسه في الأداة دي');return}$('#shv').textContent=snap();$('#shn').value='';ptFill();$('#sheet').classList.add('show')};
 $('#shx').onclick=()=>{logAs=null;$('#sheet').classList.remove('show')};
-document.querySelectorAll('#sheet [data-e]').forEach(b=>b.onclick=()=>{const L=ls.get('log',[]),lc=logAs||cur;logAs=null;L.push({t:Date.now(),id:lc[0],n:lc[2],e:b.dataset.e,v:snap(),o:$('#shn').value.trim()});ls.set('log',L);$('#sheet').classList.remove('show');toast('اتحفظت في السجل')});
+document.querySelectorAll('#sheet [data-e]').forEach(b=>b.onclick=()=>{const L=ls.get('log',[]),lc=logAs||cur;logAs=null;L.push({t:Date.now(),id:lc[0],n:lc[2],e:b.dataset.e,v:snap(),o:$('#shn').value.trim(),...($('#shp').value?{p:$('#shp').value}:{})});ls.set('log',L);$('#sheet').classList.remove('show');toast('اتحفظت في السجل')});
 $('#q').oninput=e=>renderHome(e.target.value);
 $('#lng').onclick=()=>{LANG=LANG==='en'?'ar':'en';ls.set('lang',LANG);location.reload()};
 addEventListener('keydown',e=>{const k='k:'+e.key;if(keySpy)keySpy(k);
@@ -215,12 +216,13 @@ if(STANDALONE&&'serviceWorker' in navigator&&location.protocol==='https:')naviga
 
 function stgTool(b){
   const lang=LANG==='en'?'en':'ar',th=ls.get('theme',''),btn=(k,v,on,l)=>`<button data-${k}="${v}" style="${on?'background:var(--blue);color:#fff':''}">${l}</button>`;
-  const links=[['vst','إعدادات اللوحات والاختبارات (السطور، المسافات، الـ Auto VA، وضع اللوحة…)'],['cal','معايرة الشاشة والمسافات'],['rgc','ظبط الأحمر والأخضر'],['btr','ريموت بلوتوث أو كيبورد'],['rmt','اعرض على تابلت أو تليفزيون (QR)'],['bak','نسخ احتياطي ونقل البيانات'],['log','سجل النتايج']];
+  const links=[['vst','إعدادات اللوحات والاختبارات (السطور، المسافات، الـ Auto VA، وضع اللوحة…)'],['cal','معايرة الشاشة والمسافات'],['rgc','ظبط الأحمر والأخضر'],['btr','ريموت بلوتوث أو كيبورد'],['rmt','اعرض على تابلت أو تليفزيون (QR)'],['pt','ملفات المرضى وبيانات العيادة للتقرير'],['bak','نسخ احتياطي ونقل البيانات'],['log','سجل النتايج']];
   b.innerHTML=`<div class="pad" style="display:grid;gap:18px;max-width:640px">
   <input id="sq" type="search" placeholder="دوّر في الإعدادات…" style="padding:12px;border-radius:12px;font-size:16px">
   <section><h3>التحديثات والمشاركة</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="upc">فيه تحديث جديد؟</button><button id="shr">شارك التطبيق</button></div><div id="upr" style="margin-top:8px"></div></section>
   <section><h3>اللغة</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${btn('lg','ar',lang==='ar','العربية')}${btn('lg','en',lang==='en','English')}</div></section>
   <section><h3>المظهر</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${btn('th','',!th,'تلقائي')}${btn('th','light',th==='light','فاتح')}${btn('th','dark',th==='dark','غامق')}</div></section>
+  ${uiSec()}
   <section><h3>إعدادات تانية</h3><div style="display:grid;gap:6px">${links.map(([id,l])=>`<a href="#${id}" style="padding:10px 12px;border-radius:10px;background:var(--card);color:inherit;text-decoration:none">${l}</a>`).join('')}</div></section>
   <section><h3>حول التطبيق</h3><p><b>أدوات النظر</b> · نسخة <b dir="ltr">${APP_VER}</b></p><p style="color:var(--mute)">الجديد في النسخة دي: ${NOTES}</p>
   <p style="color:var(--mute)">المصادر: The Wills Eye Manual، وأدلة AAO Preferred Practice Patterns المجانية، ومذكرة البصريات للنشار. المحتوى معاد صياغته للتعليم، وملفات الـ PDF بتفضل على جهازك بس.</p>

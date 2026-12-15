@@ -102,6 +102,8 @@ function colorTool(el){
 /* ---------- Auto VA (tumbling E) with voice ---------- */
 const AVW={ar:{up:['فوق','اعلى','أعلى','لفوق','فوء'],down:['تحت','اسفل','أسفل','لتحت'],right:['يمين','اليمين'],left:['شمال','يسار','الشمال','اليسار'],skip:['مش شايف','مش عارف','مش واضح','تخطي','سكيب','مشوفتش','مش باين','لا']},
  en:{up:['up','op','app'],down:['down','dawn','town'],right:['right','write','ride','rite'],left:['left','lift','laughed'],skip:['skip','pass','next',"can't",'cannot','dont know',"don't know"]}};
+const AVN={ar:{'0':['صفر','زيرو'],'1':['واحد'],'2':['اتنين','اثنين','إتنين'],'3':['تلاته','تلاتة','ثلاثة','ثلاثه'],'4':['اربعه','اربعة','أربعة','أربعه'],'5':['خمسه','خمسة'],'6':['سته','ستة'],'7':['سبعه','سبعة'],'8':['تمانيه','تمانية','ثمانية','ثمانيه'],'9':['تسعه','تسعة']},en:{'0':['zero','oh'],'1':['one'],'2':['two','to','too'],'3':['three','tree'],'4':['four','for'],'5':['five'],'6':['six'],'7':['seven'],'8':['eight'],'9':['nine']}};
+const AVI={ar:{C:'بص على الدايرة، وقول الفتحة بتاعتها فين: فوق، تحت، يمين، ولا شمال. ولو مش شايفها قول مش شايف.',N:'بص على الرقم وقوله. ولو مش شايفه قول مش شايف.'},en:{C:'Look at the ring and say where the gap is: up, down, left or right. If you cannot see it, say skip.',N:'Read the number out loud. If you cannot see it, say skip.'}};
 const AVT={ar:{intro:'بص على حرف E، وقول هو بيشاور فين: فوق، تحت، يمين، ولا شمال. ولو مش شايفه قول مش شايف.',try:'تجربة',start:'يلا نبدأ',again:'قول تاني',done:'خلصنا، شكرًا'},
  en:{intro:'Look at the E and say which way it points: up, down, left or right. If you cannot see it, say skip.',try:'Practice',start:"Let's start",again:'Say it again',done:'All done, thank you'}};
 const CAP=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?Capacitor:null;
@@ -114,13 +116,14 @@ async function listen(lang){const L=lang==='ar'?'ar-EG':'en-US',P=capPl('SpeechR
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)throw 'nosr';
   return new Promise(res=>{const r=new SR();r.lang=L;r.maxAlternatives=5;r.interimResults=false;let got=[];r.onresult=e=>{got=[...e.results[0]].map(x=>x.transcript)};r.onend=()=>res(got);r.onerror=()=>res([]);rec=r;try{r.start()}catch(e){res([])}})}
 const voiceOK=()=>!!(capPl('SpeechRecognition')||window.SpeechRecognition||window.webkitSpeechRecognition);
-function parseAns(ms,lang){const W=AVW[lang],norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').trim();
+function parseAns(ms,lang,num){const W=AVW[lang],norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+  if(num){for(const m of ms){const s=norm(m);if(W.skip.some(w=>s.includes(norm(w))))return 'skip';const d=s.match(/\d/);if(d)return d[0];for(const k in AVN[lang])if(AVN[lang][k].some(w=>s.split(/\s+/).includes(norm(w))))return k}return null}
   for(const m of ms){const s=norm(m);for(const k of ['skip','up','down','right','left'])if(W[k].some(w=>s.includes(norm(w))))return k}return null}
 function avaTool(el){
-  const st=Object.assign({eye:'OD',gl:VS.avaGl==='none'?'without':VS.avaGl,mode:VS.avaKey?'both':'voice',lang:'ar',tts:true,dist:VS.avaDist,lock:VS.avaLock},ls.get('ava',{}));
+  const st=Object.assign({ot:'E',eye:'OD',gl:VS.avaGl==='none'?'without':VS.avaGl,mode:VS.avaKey?'both':'voice',lang:'ar',tts:true,dist:VS.avaDist,lock:VS.avaLock},ls.get('ava',{}));
   const sel=(id,lab,opts,v)=>`<label>${lab}<select id="${id}">${opts.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${n}</option>`).join('')}</select></label>`;
-  el.innerHTML=`<div class="pad" style="max-width:640px"><p style="margin-top:0">اختبار نظر تلقائي بحرف E: التطبيق بيعرض الحرف، والمريض يجاوب بصوته أو بالزراير، والتطبيق بيصغّر المقاس لوحده ويحسب النتيجة.</p>
-  <div class="form">${sel('ae','العين',[['OD','يمين (OD)'],['OS','شمال (OS)'],['OU','الاتنين (OU)']],st.eye)}${sel('ag','النضارة',[['without','من غير نضارة'],['with','بالنضارة'],['both','من غير وبعدين بالنضارة'],['ph','Pinhole']],st.gl)}
+  el.innerHTML=`<div class="pad" style="max-width:640px"><p style="margin-top:0">اختبار نظر تلقائي (حرف E، أو حلقة Landolt C، أو أرقام): التطبيق بيعرض الرمز، والمريض يجاوب بصوته أو بالزراير، والتطبيق بيصغّر المقاس لوحده ويحسب النتيجة.</p>
+  <div class="form">${sel('aot','الرموز',[['E','Tumbling E'],['C','Landolt C'],['N','أرقام (Numbers)']],st.ot)}${sel('ae','العين',[['OD','يمين (OD)'],['OS','شمال (OS)'],['OU','الاتنين (OU)']],st.eye)}${sel('ag','النضارة',[['without','من غير نضارة'],['with','بالنضارة'],['both','من غير وبعدين بالنضارة'],['ph','Pinhole']],st.gl)}
   ${sel('am','المريض بيجاوب',[['voice','بالصوت'],['keys','بالزراير'],['both','الاتنين']],st.mode)}${sel('al','لغة المريض',[['ar','عربي'],['en','English']],st.lang)}
   <label style="display:flex;gap:8px;align-items:center;flex-direction:row"><input id="at" type="checkbox" style="width:22px;height:22px;min-height:0"${st.tts?' checked':''}>تعليمات بالصوت</label>
   ${STANDALONE?`<label style="display:flex;gap:8px;align-items:center;flex-direction:row"><input id="adm" type="checkbox" style="width:22px;height:22px;min-height:0"${st.dist?' checked':''}>قيس مسافة المريض بالكاميرا الأمامية في الأول</label>`:''}
@@ -128,7 +131,7 @@ function avaTool(el){
   <p class="note">المسافة: <b dir="ltr">${S.dist} m</b> (من <a href="#cal">المعايرة</a>). ${S.cal?'':'<b style="color:var(--red)">الشاشة مش متعايرة، فالمقاسات مش مضبوطة.</b>'} كل مقاس فيه 5 محاولات، ولو المريض جاوب 3 صح بننزل للأصغر.</p>
   ${voiceOK()?'':'<p class="note" style="color:var(--red)">التعرّف على الصوت مش متاح على الجهاز ده، فاستخدم الزراير.</p>'}
   <div class="ctl" style="border:0;padding:0"><button id="ago" class="on" style="min-width:140px">▶ ابدأ</button></div></div>`;
-  $('#ago').onclick=async()=>{const o={eye:$('#ae').value,gl:$('#ag').value,mode:$('#am').value,lang:$('#al').value,tts:$('#at').checked,dist:!!($('#adm')&&$('#adm').checked),lock:$('#alk').checked};ls.set('ava',o);
+  $('#ago').onclick=async()=>{const o={ot:$('#aot').value,eye:$('#ae').value,gl:$('#ag').value,mode:$('#am').value,lang:$('#al').value,tts:$('#at').checked,dist:!!($('#adm')&&$('#adm').checked),lock:$('#alk').checked};ls.set('ava',o);
     if(o.gl==='both'){o.gl='without';o.chain=true}
     if(o.dist){const d=await measureD();if(d)o.dmm=d*10}
     run(o)};
@@ -142,25 +145,25 @@ function avaTool(el){
     if(o.mode!=='keys'&&!voiceOK())o.mode='keys';
     const T=AVT[o.lang];let alive=true;CL.push(()=>{alive=false;try{const P=capPl('SpeechRecognition');P&&P.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}});
     el.innerHTML=`<div class="chart" id="avc" style="flex-direction:column;gap:14px"><div id="avt" style="font-size:15px;color:#555;text-align:center"></div><div id="avo"></div><div id="avs" style="font-size:14px;color:#777;min-height:20px"></div></div>
-    <div class="ctl" id="avk"${o.mode==='voice'?' hidden':''}><button data-a="up">▲ فوق</button><button data-a="left">◀ شمال</button><button data-a="right">يمين ▶</button><button data-a="down">▼ تحت</button><button data-a="skip">مش شايف</button></div>
+    <div class="ctl" id="avk"${o.mode==='voice'?' hidden':''}>${o.ot==='N'?SETS.N.map(d=>`<button data-a="${d}" class="en">${d}</button>`).join(''):'<button data-a="up">▲ فوق</button><button data-a="left">◀ شمال</button><button data-a="right">يمين ▶</button><button data-a="down">▼ تحت</button>'}<button data-a="skip">مش شايف</button></div>
     <div class="ctl"><div class="lbl" id="avl"></div><button id="avq">إيقاف</button></div>`;
     const c=$('#avc'),dmm=o.dmm||S.dist*1000,maxLm=(()=>{for(let l=1;l>=-.3;l=+(l-.1).toFixed(1))if(hFor(l,dmm)<=fit(c)*.55)return l;return -.3})();
-    let lm=maxLm,dir=0,pend=null,lvl={n:0,ok:0},hist=[],total=0;
+    let ch=null,lm=maxLm,dir=0,pend=null,lvl={n:0,ok:0},hist=[],total=0;
     const DIRS=['right','down','left','up'];
-    const draw=(L,label)=>{dir=Math.floor(Math.random()*4);const h=hFor(L,dmm);$('#avo').innerHTML=`<div style="border:${h/5}px solid transparent;line-height:0">${opt('E',null,h,dir)}</div>`;$('#avt').textContent=label||'';
+    const ot=o.ot||'E',draw=(L,label)=>{dir=Math.floor(Math.random()*4);if(ot==='N'){let c;do c=SETS.N[Math.floor(Math.random()*SETS.N.length)];while(c===ch&&SETS.N.length>1);ch=c}const h=hFor(L,dmm);$('#avo').innerHTML=`<div style="border:${h/5}px solid transparent;line-height:0">${opt(ot,ch,h,dir)}</div>`;$('#avt').textContent=label||'';
       $('#avl').innerHTML=`<b>${vaLabel(L)}</b><span>logMAR ${L.toFixed(1)} · ${o.eye}</span>`};
     const ask=()=>new Promise(res=>{pend=res;
-      if(o.mode!=='keys')(async()=>{for(let k=0;k<2&&alive&&pend===res;k++){$('#avs').textContent='🎙️ بسمع…';try{const ms=await listen(o.lang);const a=parseAns(ms,o.lang);if(a&&pend===res){pend=null;$('#avs').textContent='';res(a);return}$('#avs').textContent=T.again;if(o.tts&&k===0)await say(T.again,o.lang)}catch(e){$('#avs').textContent=e==='perm'?'مفيش إذن للمايك، استخدم الزراير':'الصوت مش متاح، استخدم الزراير';$('#avk').hidden=false;return}}})()});
+      if(o.mode!=='keys')(async()=>{for(let k=0;k<2&&alive&&pend===res;k++){$('#avs').textContent='🎙️ بسمع…';try{const ms=await listen(o.lang);const a=parseAns(ms,o.lang,ot==='N');if(a&&pend===res){pend=null;$('#avs').textContent='';res(a);return}$('#avs').textContent=T.again;if(o.tts&&k===0)await say(T.again,o.lang)}catch(e){$('#avs').textContent=e==='perm'?'مفيش إذن للمايك، استخدم الزراير':'الصوت مش متاح، استخدم الزراير';$('#avk').hidden=false;return}}})()});
     el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(pend){const r=pend;pend=null;r(b.dataset.a)}});
-    keys=e=>{const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',' ':'skip'}[e.key];if(m&&pend){const r=pend;pend=null;r(m)}};
+    keys=e=>{const m=ot==='N'?(/^\d$/.test(e.key)?e.key:e.key===' '?'skip':null):{ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',' ':'skip'}[e.key];if(m&&pend){const r=pend;pend=null;r(m)}};
     if(o.lock){window.vtLock=true;CL.push(()=>{window.vtLock=false});let ht=null;const hold=e=>{ht=setTimeout(()=>{window.vtLock=false;alive=false;finish(true)},3000)},rel=()=>clearTimeout(ht);[c,$('#avq')].forEach(x=>{x.addEventListener('pointerdown',hold);x.addEventListener('pointerup',rel);x.addEventListener('pointerleave',rel)});$('#avq').textContent='إيقاف (اضغط 3 ث)'}
     $('#avq').onclick=()=>{if(o.lock){toast('الاختبار مقفول: اضغط على الشاشة 3 ثواني للخروج');return}alive=false;finish(true)};
-    const correct=a=>{let want=DIRS[dir];if(S.mirror)want=want==='left'?'right':want==='right'?'left':want;return a===want};
+    const correct=a=>{if(ot==='N')return a===ch;let want=DIRS[dir];if(S.mirror)want=want==='left'?'right':want==='right'?'left':want;return a===want};
     function finish(stopped){alive=false;pend=null;window.vtLock=false;
       const passed=hist.filter(x=>x.ok>=3),best=passed.length?Math.min(...passed.map(x=>x.lm)):null;
       const lbl=best===null?`أقل من ${vaLabel(maxLm)}`:vaLabel(best),lbl2=hist.length?(maxLm+.1-.02*total).toFixed(2):'—';
       const dtx=o.dmm?fmtD(o.dmm/10)+' (camera)':S.dist+' m',one=`${o.gl}: ${lbl}${best!==null?` (logMAR ${best.toFixed(1)}; letter score ${lbl2})`:''}`;
-      snap=()=>`Auto VA ${o.eye} ${o.prev?o.prev.one+' | ':''}${one} @ ${dtx}, tumbling E`;
+      snap=()=>`Auto VA ${o.eye} ${o.prev?o.prev.one+' | ':''}${one} @ ${dtx}, ${{E:'tumbling E',C:'Landolt C',N:'numbers'}[ot]}`;
       if(o.chain&&!stopped){const o2={...o,gl:'with',chain:false,prev:{one,lbl}};el.innerHTML=`<div class="pad" style="text-align:center;max-width:640px"><div class="res"><div><span>من غير نضارة</span><b>${lbl}</b></div></div><p style="font-size:20px">خلّي المريض يلبس النضارة</p><div class="ctl" style="border:0"><button id="avc2" class="on">كمّل بالنضارة ▶</button></div></div>`;$('#avc2').onclick=()=>run(o2);if(o.tts)say(o.lang==='ar'?'البس النضارة دلوقتي':'Please put on your glasses now',o.lang);return}
       el.innerHTML=`<div class="pad" style="max-width:640px"><div class="res">${o.prev?`<div><span>${o.eye} · من غير نضارة</span><b>${o.prev.lbl}</b></div>`:''}<div><span>${o.eye} · ${{without:'من غير نضارة',with:'بالنضارة',ph:'Pinhole'}[o.gl]}</span><b>${lbl}</b><span>${best!==null?'logMAR '+best.toFixed(1):'قرّب المسافة وأعد الاختبار'}</span></div><div><span>بالحرف (letter score)</span><b dir="ltr">${lbl2}</b><span>logMAR</span></div></div>
       ${tbl(['المقاس','صح من المحاولات'],hist.map(x=>[`${vaLabel(x.lm)} (${x.lm.toFixed(1)})`,`${x.ok}/${x.n}`]))}
@@ -168,7 +171,7 @@ function avaTool(el){
       <div class="ctl" style="border:0;padding:0"><button id="avr" class="on">اختبار تاني</button></div></div>`;
       $('#avr').onclick=()=>avaTool(el);if(o.tts)say(T.done,o.lang)}
     (async()=>{
-      draw(maxLm,T.try);if(o.tts)await say(T.intro,o.lang);if(!alive)return;
+      draw(maxLm,T.try);if(o.tts)await say(ot==='E'?T.intro:AVI[o.lang][ot],o.lang);if(!alive)return;
       await ask();if(!alive)return;
       if(o.tts)await say(T.start,o.lang);
       while(alive){lvl={lm,n:0,ok:0};
