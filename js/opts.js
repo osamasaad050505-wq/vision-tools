@@ -35,7 +35,7 @@ body.cm.hc #tv #body .ctl,body.cm.hc #tv #body .note{display:none}#cmb{position:
 {const b=document.createElement('button');b.id='cmb';b.textContent='☰';b.title='إظهار/إخفاء الأزرار';b.onclick=cmToggle;document.body.appendChild(b);
  const sv=document.createElement('div');sv.id='cmsv';sv.innerHTML='<svg width="120" height="120" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#0a5cff" stroke-width="3"/><circle cx="24" cy="24" r="8" fill="#0a5cff" opacity=".7"/></svg>';document.body.appendChild(sv);
  let idle=Date.now();const wake=()=>{idle=Date.now();if(sv.classList.contains('on'))sv.classList.remove('on')};['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,wake,true));
- setInterval(()=>{if(VS.cmode&&VS.cmIdle>0&&Date.now()-idle>VS.cmIdle*60000)sv.classList.add('on');b.classList.toggle('sh',!!(VS.cmode&&location.hash.length>1))},5000)}
+ setInterval(()=>{document.body.classList.toggle('cm',!!(VS.cmode||(typeof R!=='undefined'&&R.role==='display')));if(VS.cmode&&VS.cmIdle>0&&Date.now()-idle>VS.cmIdle*60000)sv.classList.add('on');b.classList.toggle('sh',!!(VS.cmode&&location.hash.length>1))},5000)}
 
 /* ---------- retinoscopy default working distance ---------- */
 const retWD=()=>{try{const f=CALC.ret.f.find(x=>x[0]==='wd');if(f)f[2]=VS.rWD}catch(e){}};retWD();
@@ -153,3 +153,33 @@ EDU.push(
  ['fpap','ورم العصب البصري (papilledema)','العصب البصري بيبان منفوخ وحدوده مش واضحة، بسبب ضغط عالي جوه الجمجمة. ده محتاج تقييم عاجل وأحيانًا أشعة على المخ.',{k:'fpap',ns:1},'']
 );
 GD.vst=['كل إعدادات الاختبارات في مكان واحد: اللوحات، والمسافات، والحول، والـ Auto VA، والـ 9 اتجاهات، والتطبيق.','غيّر أي إعداد وبيتحفظ على طول. استعمل البحث فوق عشان توصل لإعداد معين.','«رجّع للأصل» تحت محتاجة دوستين للتأكيد.'];
+
+/* ---------- v2.9: show on tablet / TV — QR scan inside the app, fullscreen display ---------- */
+const SITE='https://osamasaad050505-wq.github.io/vision-tools/';
+async function qrScan(onCode){
+  const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px';
+  ov.innerHTML='<video playsinline muted style="width:100%;max-height:70vh;object-fit:contain"></video><p style="color:#fff;margin:0;text-align:center">وجّه الكاميرا على الـ QR اللي ظاهر على التابلت أو التليفزيون</p><button>إلغاء</button>';
+  document.body.appendChild(ov);const v=ov.querySelector('video');let live=true,t=0;
+  const end=()=>{live=false;clearTimeout(t);stopStream();ov.remove()};ov.querySelector('button').onclick=end;CL.push(end);
+  if(!await startLive(v,'environment')){end();toast('الكاميرا مش متاحة هنا، اكتب الكود بإيدك');return}
+  let det=null;try{if('BarcodeDetector' in window)det=new BarcodeDetector({formats:['qr_code']})}catch(e){}
+  if(!det){try{if(!window.jsQR)await loadJS('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js')}catch(e){}}
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  const tick=async()=>{if(!live)return;try{let txt=null;
+      if(det){const r=await det.detect(v);if(r&&r[0])txt=r[0].rawValue}
+      else if(window.jsQR&&v.videoWidth){const w=480,h=Math.round(v.videoHeight*w/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);const r=jsQR(cx.getImageData(0,0,w,h).data,w,h);if(r)txt=r.data}
+      const m=txt&&/#?pair-([0-9]{4,6})/.exec(txt)||(txt&&/^[0-9]{4,6}$/.test(txt.trim())?[0,txt.trim()]:null);
+      if(m){end();beep(880,.08);onCode(m[1]);return}}catch(e){}
+    t=setTimeout(tick,250)};tick();
+}
+{const _rt=remoteTool;remoteTool=function(el){_rt(el);const fix=()=>{
+  const br=el.querySelector('#br');
+  if(br&&!el.querySelector('#qrs')){const b=document.createElement('button');b.id='qrs';b.className='on';b.textContent='📷 امسح الـ QR من الشاشة';br.after(b);
+    b.onclick=()=>qrScan(c=>{ls.set('rcode',c);rJoin('remote',c).then(ok=>{if(ok)remoteTool(el)})});
+    const bd=el.querySelector('#bd');if(bd)bd.addEventListener('click',()=>{try{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}});
+    const p=document.createElement('p');p.className='note';p.innerHTML=`<b>على تليفزيون أو تابلت:</b> افتح المتصفح عليه واكتب <span class="en" dir="ltr" style="user-select:all">${SITE}</span>، وبعدين «الجهاز ده شاشة العرض». على الموبايل دوس «امسح الـ QR» وصوّر الكود اللي ظهر على الشاشة. ولازم تعاير الشاشة الكبيرة مرة من «معايرة الشاشة» عليها.`;el.querySelector('.pad').appendChild(p)}
+  const qr=el.querySelector('#qr');
+  if(qr&&!el.querySelector('#fsb')){const c=el.querySelector('.ctl');const f=document.createElement('button');f.id='fsb';f.textContent='ملء الشاشة';f.onclick=()=>{try{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}};if(c)c.appendChild(f);
+    qr.style.maxWidth='260px';qr.style.margin='8px auto';document.body.classList.add('cm')}};
+  fix();new MutationObserver(fix).observe(el,{childList:true})}}
+GD.rmt=['تعرض اللوحات على تابلت أو تليفزيون قدام المريض، وتتحكم فيها من موبايلك كريموت.','على الشاشة الكبيرة افتح الموقع من المتصفح ودوس «الجهاز ده شاشة العرض» فيظهر كود وQR. على الموبايل دوس «امسح الـ QR» أو اكتب الكود ودوس «ريموت». الاتنين لازم يكونوا على النت.','عاير الشاشة الكبيرة مرة عليها، وحطها على المسافة اللي عايرتها. من الريموت تقدر تسجّل إجابات المريض حرف بحرف.'];

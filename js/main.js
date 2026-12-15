@@ -137,7 +137,7 @@ const T=[
  ['thk','calc','Lens thickness','سُمك الحافة والمركز',null,'calc:t'],
  ['vog','calc','Vogel base curve','الـ base curve المقترح',null,'calc:BC'],
  ['dfl','calc','Diopter ↔ focal','القوة والبعد البؤري',null,'calc:D'],
- ['rmt','set','Remote control','تحكّم في اللوحة من موبايل تاني',remoteTool,'rmt'],
+ ['rmt','set','TV / tablet display (QR)','اعرض على تابلت أو تليفزيون والموبايل ريموت',remoteTool,'rmt'],
  ['rgc','set','Red/green calibration','ظبط الألوان على نضارتك',rgcTool,'rgc'],
  ['btr','set','Bluetooth remote','ريموت بلوتوث أو كيبورد أو دراع',btTool,'btr'],
  ['bak','set','Backup & restore','نقل الإعدادات والسجل',bakTool,'bak'],
@@ -215,7 +215,7 @@ if(STANDALONE&&'serviceWorker' in navigator&&location.protocol==='https:')naviga
 
 function stgTool(b){
   const lang=LANG==='en'?'en':'ar',th=ls.get('theme',''),btn=(k,v,on,l)=>`<button data-${k}="${v}" style="${on?'background:var(--blue);color:#fff':''}">${l}</button>`;
-  const links=[['vst','إعدادات اللوحات والاختبارات (السطور، المسافات، الـ Auto VA، وضع اللوحة…)'],['cal','معايرة الشاشة والمسافات'],['rgc','ظبط الأحمر والأخضر'],['btr','ريموت بلوتوث أو كيبورد'],['rmt','تحكّم من موبايل تاني'],['bak','نسخ احتياطي ونقل البيانات'],['log','سجل النتايج']];
+  const links=[['vst','إعدادات اللوحات والاختبارات (السطور، المسافات، الـ Auto VA، وضع اللوحة…)'],['cal','معايرة الشاشة والمسافات'],['rgc','ظبط الأحمر والأخضر'],['btr','ريموت بلوتوث أو كيبورد'],['rmt','اعرض على تابلت أو تليفزيون (QR)'],['bak','نسخ احتياطي ونقل البيانات'],['log','سجل النتايج']];
   b.innerHTML=`<div class="pad" style="display:grid;gap:18px;max-width:640px">
   <input id="sq" type="search" placeholder="دوّر في الإعدادات…" style="padding:12px;border-radius:12px;font-size:16px">
   <section><h3>التحديثات والمشاركة</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="upc">فيه تحديث جديد؟</button><button id="shr">شارك التطبيق</button></div><div id="upr" style="margin-top:8px"></div></section>
